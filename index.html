@@ -2,47 +2,74 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>iikoFront v.9.4.6046.0 — Касса симулятор (MaxWay)</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
-    html, body {
+    html {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: #111; overflow: hidden !important;
+    }
+    body {
       margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
       font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
       background-color: #16161a;
     }
-    .iiko-btn { transition: transform 0.06s ease, filter 0.08s ease; cursor: pointer; }
-    .iiko-btn:hover { filter: brightness(1.06); }
-    .iiko-btn:active { transform: scale(0.97); filter: brightness(0.92); }
+    body.mobile-scaled {
+      position: fixed !important;
+      top: 0; left: 0;
+      margin: 0 !important; padding: 0 !important;
+      overflow: hidden !important;
+      transform-origin: top left !important;
+    }
+    body.mobile-scaled .h-screen,
+    body.mobile-scaled .min-h-screen {
+      height: 100% !important;
+      min-height: 100% !important;
+    }
+    /* Принудительно сохраняем 3-колоночную ПК-вёрстку при масштабировании на телефоне */
+    body.mobile-scaled #screen-login { flex-direction: row !important; }
+    body.mobile-scaled #screen-login > div:nth-child(1) { width: 62% !important; height: 100% !important; }
+    body.mobile-scaled #screen-login > div:nth-child(2) { width: 38% !important; height: 100% !important; }
+    body.mobile-scaled #screen-order > div.flex-1 { flex-direction: row !important; }
+    body.mobile-scaled #screen-order > div.flex-1 > div:nth-child(1) { width: 32% !important; height: 100% !important; }
+    body.mobile-scaled #screen-order > div.flex-1 > div:nth-child(2) { width: 31% !important; height: 100% !important; }
+    body.mobile-scaled #screen-order > div.flex-1 > div:nth-child(3) { width: 37% !important; height: 100% !important; }
+    body.mobile-scaled #screen-payment > div.flex-1 { flex-direction: row !important; }
+    body.mobile-scaled #screen-payment > div.flex-1 > div:nth-child(1) { width: 32% !important; height: 100% !important; }
+    body.mobile-scaled #screen-payment > div.flex-1 > div:nth-child(2) { width: 30% !important; height: 100% !important; }
+    body.mobile-scaled #screen-payment > div.flex-1 > div:nth-child(3) { width: 38% !important; height: 100% !important; }
+    body.mobile-scaled #screen-stoplist > div.flex-1 { flex-direction: row !important; }
+    body.mobile-scaled #screen-stoplist > div.flex-1 > div:nth-child(1) { width: 60% !important; height: 100% !important; }
+    body.mobile-scaled #screen-stoplist > div.flex-1 > div:nth-child(2) { width: 40% !important; height: 100% !important; }
+
+    .iiko-btn { transition: transform 0.08s ease, filter 0.12s ease; cursor: pointer; }
+    .iiko-btn:active { transform: scale(0.97); }
 
     .maxway-logo {
-      font-family: 'Inter', sans-serif; font-weight: 900; color: #f9d423;
-      line-height: 0.84; letter-spacing: -0.04em; text-transform: uppercase;
-      text-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      font-weight: 900; line-height: 0.78; letter-spacing: -0.05em;
+      color: #f9d423; text-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
 
     /* 2.5D Counter Stage */
     .stage-bg {
-      background:
-        radial-gradient(circle at 22% 15%, rgba(255, 224, 130, 0.20) 0%, transparent 45%),
-        radial-gradient(circle at 78% 12%, rgba(167, 139, 250, 0.20) 0%, transparent 48%),
-        linear-gradient(180deg, #281e36 0%, #3a2a4f 48%, #493659 78%, #261e2e 100%);
+      background: radial-gradient(circle at 22% 30%, #4b3170 0%, #2b1d42 48%, #1a1426 100%);
     }
     .counter-ledge {
-      background: linear-gradient(180deg, #e7dfd3 0%, #d4c8b8 28%, #9b8e7e 31%, #5c534c 100%);
-      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+      background: linear-gradient(180deg, #e7dfd5 0%, #c9bfb2 52%, #9e9386 100%);
+      border-top: 2px solid #f7f3ee;
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.35);
     }
     .char-actor {
-      position: absolute; bottom: 14px; transform-origin: bottom center;
-      transition: left 0.85s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.85s ease, opacity 0.55s ease;
-      pointer-events: none;
+      position: absolute; bottom: 8px; transform-origin: bottom center;
+      transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease, opacity 0.35s ease;
     }
     @keyframes walkBob {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      25% { transform: translateY(-6px) rotate(-1.8deg); }
-      75% { transform: translateY(-6px) rotate(1.8deg); }
+      50% { transform: translateY(-5px) rotate(-1.5deg); }
     }
     @keyframes idleBreathe {
       0%, 100% { transform: translateY(0px) scaleY(1); }
@@ -116,6 +143,42 @@
     }
     .pulse-detroit { animation: urgentPulse 1.5s infinite; }
   </style>
+  <script>
+    function fitDesktopLayout() {
+      const minW = 1280;
+      const minH = 720;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      if (vw < minW || vh < minH) {
+        const scale = Math.min(vw / minW, vh / minH);
+        const realW = Math.max(minW, Math.round(vw / scale));
+        const realH = Math.max(minH, Math.round(vh / scale));
+
+        document.body.classList.add('mobile-scaled');
+        document.body.style.width = realW + 'px';
+        document.body.style.height = realH + 'px';
+        document.body.style.transform = `scale(${scale})`;
+      } else {
+        document.body.classList.remove('mobile-scaled');
+        document.body.style.width = '100vw';
+        document.body.style.height = '100vh';
+        document.body.style.transform = '';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.Telegram && window.Telegram.WebApp) {
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+      }
+      fitDesktopLayout();
+    });
+
+    window.addEventListener('resize', fitDesktopLayout);
+    window.addEventListener('orientationchange', () => setTimeout(fitDesktopLayout, 250));
+  </script>
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden bg-[#16161a]">
 
@@ -839,8 +902,7 @@
     /* ==========================================================================
        1. CONSTANTS, BRANCHES, ACHIEVEMENTS & REAL MAXWAY MENU (MAPPED TO FAMILIES)
        ========================================================================== */
-    const PROFILE_STORAGE_KEY = "maxway_iiko_profile_v6";
-
+    const PROFILE_STORAGE_KEY = "maxway_iiko_profile_v7";
     const BRANCHES = [
       "Касса симулятор",
       "MW01-UNIVERSAM",
@@ -2384,15 +2446,18 @@
       playSound("click");
       document.getElementById("detroit-client-quote").textContent = `${c.profile.name}: ${c.currentSpeech}`;
       const grid = document.getElementById("detroit-choices-grid");
+      const opts = getActiveDetroitOptions(c);
       const toneStyles = {
         recipe_quiz: "border-slate-500/60 bg-slate-800/80 hover:bg-slate-700/90 text-slate-100",
         polite: "border-emerald-400/60 bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-100",
         cashless_polite: "border-emerald-400/60 bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-100",
         rec_fries_sauce: "border-emerald-400/60 bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-100",
+        pref_opt1: "border-emerald-400/60 bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-100",
         repeat: "border-emerald-400/60 bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-100",
         polite_apology: "border-sky-400/60 bg-sky-500/10 hover:bg-sky-500/25 text-sky-100",
         cashless_neutral: "border-sky-400/60 bg-sky-500/10 hover:bg-sky-500/25 text-sky-100",
         rec_nuggets_drink: "border-sky-400/60 bg-sky-500/10 hover:bg-sky-500/25 text-sky-100",
+        pref_opt2: "border-sky-400/60 bg-sky-500/10 hover:bg-sky-500/25 text-sky-100",
         apologize_wait: "border-sky-400/60 bg-sky-500/10 hover:bg-sky-500/25 text-sky-100",
         persuade_keep: "border-purple-400/70 bg-purple-500/15 hover:bg-purple-500/30 text-purple-100",
         offer_set: "border-amber-400/80 bg-amber-500/15 hover:bg-amber-500/30 text-amber-100 sm:col-span-2",
@@ -2404,6 +2469,35 @@
         rude: "border-red-500/70 bg-red-500/15 hover:bg-red-500/30 text-red-100",
         cashless_rude: "border-red-500/70 bg-red-500/15 hover:bg-red-500/30 text-red-100"
       };
+
+      grid.innerHTML = opts.map((opt, idx) => `
+        <button type="button" onclick="selectDetroitChoice(${idx})" class="detroit-choice text-left p-3 rounded-xl border ${toneStyles[opt.tone] || toneStyles.neutral}">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs font-black px-1.5 py-0.5 rounded bg-black/30">${opt.shape}</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-wide opacity-90">${opt.label}</span>
+          </div>
+          <div class="text-xs leading-snug opacity-95">«${opt.text}»</div>
+        </button>
+      `).join("");
+
+      document.getElementById("detroit-overlay").classList.remove("hidden");
+    }
+
+    function closeDetroitDialogue() {
+      const ov = document.getElementById("detroit-overlay");
+      if (ov) ov.classList.add("hidden");
+    }
+
+    function selectDetroitChoice(idx) {
+      const c = state.activeCustomer;
+      if (!c) return;
+      const opts = getActiveDetroitOptions(c);
+      const opt = opts[idx];
+      closeDetroitDialogue();
+      if (!opt) return;
+
+      c.dialogCount += 1;
+
       if (opt.tone === "rude" || opt.tone === "cashless_rude") {
         playSound("error");
         const isCashlessRude = opt.tone === "cashless_rude";
@@ -2464,43 +2558,39 @@
         return;
       }
 
-      if (["cashless_polite", "cashless_neutral", "cashless_mistake", "cashless_rude"].includes(opt.tone)) {
-        stopAllTimers();
-        if (opt.tone === "cashless_polite") {
-          playSound("success");
-          state.bonusPoints += 3;
-          userProfile.stats.politeReplies += 1;
-          if (userProfile.stats.politeReplies >= 5) unlockAchievement("diplomat");
-          saveProfile();
-          updateActiveCustomerMood("happy");
-          c.currentSpeech = c.lang === "uz" ? "«Tushunarli, rahmat! Menejerni kutaman.»" : "«Понял(а), спасибо! Подожду менеджера.»";
-          showToast("✅ Отлично! Вежливо объяснили регламент безнала (+3 бонуса)", "success");
-        } else if (opt.tone === "cashless_neutral") {
-          playSound("click");
-          state.bonusPoints += 1;
-          updateActiveCustomerMood("neutral");
-          c.currentSpeech = c.lang === "uz" ? "«Xo'p, tushunarli.»" : "«Хорошо, понятно.»";
-          showToast("👍 Верно по сути (+1 бонус)", "info");
-        } else if (opt.tone === "cashless_mistake") {
+      if (opt.tone === "offer_set") {
+        if (customerAlreadyHasSet(c) || c.offeredSet) {
           playSound("error");
-          state.currentClientPoints = Math.max(0, state.currentClientPoints - 3);
-          state.mistakes.push({ client: c.seqNum, message: "Попытка вернуть безналичную оплату наличными из кассы", penalty: -3 });
+          c.redundantOfferCount += 1;
+          const pen = Math.min(5, 1 + c.redundantOfferCount);
+          state.currentClientPoints = Math.max(0, state.currentClientPoints - pen);
+          state.mistakes.push({ client: c.seqNum, message: "Повторное предложение сета", penalty: -pen });
           updateActiveCustomerMood("impatient");
-          c.currentSpeech = c.lang === "uz" ? "«Naqd qilib bersangiz ham mayli...»" : "«Ну давайте наличными...»";
-          showToast("❌ Ошибка! Запрещено возвращать безнал наличными (−3 б.)", "error");
-        } else {
-          playSound("error");
-          state.currentClientPoints = Math.max(0, state.currentClientPoints - 4);
-          state.mistakes.push({ client: c.seqNum, message: "Грубый отказ при безналичной отмене", penalty: -4 });
-          updateActiveCustomerMood("angry");
-          c.currentSpeech = c.lang === "uz" ? "«Bu qanaqa muomala?! Shikoyat qilaman!»" : "«Что за хамство?! Я напишу жалобу!»";
-          showToast("❌ Грубый ответ клиенту (−4 б.)", "error");
+          c.currentSpeech = c.lang === "uz" ? "«Set haqida aytdingiz-ku!»" : "«Вы же уже предлагали сет!»";
+          updateStageTelemetry();
+          updateCustomerHUD(true);
+          return showToast(`⚠️ Невнимательность! (−${pen} б.)`, "error");
         }
-        state.clientsServed += 1;
-        state.score += state.currentClientPoints;
-        updateStageTelemetry();
-        updateCustomerHUD(true);
-        setTimeout(() => { if (checkContinueOrFinish()) spawnNextCustomer(); }, 1100);
+        c.offeredSet = true;
+        const setMatch = findMatchingSetForCustomer(c);
+        if (setMatch && setMatch.box && Math.random() < 0.65) {
+          playSound("success");
+          const modSauce = pickRand(menuConfig.modifiers.sauce).name;
+          const modDrink = pickRand(menuConfig.modifiers.drink).name;
+          c.wantedItems = [{ item: setMatch.box, qty: 1, mods: { sauce: modSauce, drink: modDrink } }];
+          c.fullSummaryBody = buildOrderSummaryText(c.wantedItems, c.lang, c.typeUz, c.typeRu, c.payMethod);
+          c.currentSpeech = c.lang === "uz"
+            ? `«Zo'r taklif! Unda ${humanizeItemName(setMatch.box.name, "uz")} bering. Ichimlikka ${modDrink}, sousga ${modSauce.split('/')[0].trim()}.»`
+            : `«Отличное предложение! Тогда ${humanizeItemName(setMatch.box.name, "ru")}. Напиток — ${modDrink}, соус — ${modSauce.split('/')[1]?.trim()}.»`;
+          state.bonusPoints += 3;
+          unlockAchievement("upsell_master");
+          updateStageTelemetry();
+          updateCustomerHUD(true);
+          showToast(`🚀 Допродажа! Клиент перешёл на ${setMatch.box.name} (+3 бонуса)`, "success");
+        } else {
+          c.currentSpeech = c.lang === "uz" ? "«Yo'q, rahmat, oddiy buyurtmam qolsin.»" : "«Нет, спасибо, оставьте обычный заказ.»";
+          updateCustomerHUD(true);
+        }
         return;
       }
 
@@ -3088,14 +3178,6 @@
         const isSelected = state.activePaymentMethod === id;
         return `<button type="button" onclick="selectSubPayMethod('${id}')" class="iiko-btn flex-1 py-1.5 rounded text-xs font-bold uppercase transition-colors ${isSelected ? 'bg-[#dde896] text-black' : 'bg-[#444] text-white hover:bg-[#555]'}">${id}</button>`;
       }).join("");
-    }
-
-    function selectSubPayMethod(id) {
-      playSound("click");
-      state.activePaymentMethod = id;
-      const list = state.payGroup === "card" ? ["uzcard", "humo"] : ["click", "payme", "uzum"];
-      renderPaySubmethods(list);
-      renderPaymentScreen();
     }
 
     function appendPayDigit(d) {
@@ -3701,6 +3783,20 @@
         totalPoints: totalCombined
       });
       saveProfile();
+
+      if (state.mode === "exam" && window.Telegram && window.Telegram.WebApp) {
+        try {
+          window.Telegram.WebApp.sendData(JSON.stringify({
+            cashier: userProfile.name,
+            branch: userProfile.branch,
+            mode: state.subMode === "timed" ? `Экзамен (${state.targetParam} мин)` : `Экзамен (${state.targetParam} чел.)`,
+            score: avgScore10,
+            totalPoints: totalCombined,
+            clients: state.clientsServed,
+            errors: state.mistakes.length
+          }));
+        } catch (e) {}
+      }
 
       openModal(`
         <div class="bg-[#42325c] px-4 py-3 flex justify-between"><h3 class="font-bold text-sm uppercase">🏁 Итоги смены — ${userProfile.name}</h3><button onclick="returnToLobby()">✕</button></div>
