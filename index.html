@@ -1324,7 +1324,7 @@
       checkBtn.textContent = "Проверка...";
 
       try {
-        const res = await fetch(`${EXAM_API_URL}?action=check_participant&id=${encodeURIComponent(participantId)}`);
+        const res = await fetch(`${EXAM_API_URL}?action=verify&id=${encodeURIComponent(participantId)}`);
         const data = await res.json();
 
         if (!data.ok) {
@@ -1333,51 +1333,25 @@
           return;
         }
 
-        const p = data.participant;
-        const s = data.settings || {};
-
-        if (s.exam_enabled === false || String(s.exam_enabled).toLowerCase() === "false") {
-          playSound("error");
-          errEl.textContent = "Экзамен сейчас закрыт администратором.";
-          return;
-        }
-        if (p.allowed === false || String(p.allowed).toLowerCase() === "false") {
-          playSound("error");
-          errEl.textContent = "Доступ к экзамену для этого ID закрыт.";
-          return;
-        }
-        const maxAttempts = Number(s.max_attempts || 0);
-        const attemptsUsed = Number(p.attempts_used || 0);
-        if (maxAttempts > 0 && attemptsUsed >= maxAttempts) {
-          playSound("error");
-          errEl.textContent = `Лимит попыток исчерпан (${attemptsUsed} из ${maxAttempts}).`;
-          return;
-        }
-        if ((s.require_training === true || String(s.require_training).toLowerCase() === "true") && userProfile.stats.totalClients < 1) {
-          playSound("error");
-          errEl.textContent = "Перед экзаменом нужно обслужить хотя бы 1 клиента в режиме Тренировка.";
-          return;
-        }
-
         verifiedExamSession = {
-          id: p.id || participantId,
-          fullName: p.full_name || p.name || participantId,
-          branch: p.branch || userProfile.branch,
-          position: p.position || "Кассир",
-          attemptsUsed,
-          maxAttempts,
-          examType: (s.exam_type === "timed" ? "timed" : "count"),
-          examParam: Number(s.exam_value || s.clients_count || 5),
-          passPercent: Number(s.pass_percent || 80)
+          id: data.id || participantId,
+          fullName: data.fio || participantId,
+          branch: data.branch || userProfile.branch,
+          attemptsUsed: Number(data.usedAttempts || 0),
+          maxAttempts: Number(data.maxAttempts || 1),
+          examType: data.examType === "timed" ? "timed" : "count",
+          examParam: Number(data.examParam || 10),
+          passPercent: Number(data.passPercent || 80),
+          examTitle: data.examTitle || "Экзамен MaxWay"
         };
 
         playSound("success");
         cardEl.classList.remove("hidden");
         cardEl.innerHTML = `
-          <div class="text-emerald-400 font-extrabold">✅ Участник подтверждён</div>
+          <div class="text-emerald-400 font-extrabold">✅ ${verifiedExamSession.examTitle}</div>
           <div>ФИО: <b class="text-white">${verifiedExamSession.fullName}</b></div>
-          <div>Филиал: <b class="text-amber-300">${verifiedExamSession.branch}</b> • Попытка: <b>${attemptsUsed + 1}${maxAttempts > 0 ? ' / ' + maxAttempts : ''}</b></div>
-          <div>Режим экзамена: <b>${verifiedExamSession.examType === 'timed' ? verifiedExamSession.examParam + ' мин' : verifiedExamSession.examParam + ' клиентов'}</b> • Проходной балл: <b>${verifiedExamSession.passPercent}%</b></div>
+          <div>Филиал: <b class="text-amber-300">${verifiedExamSession.branch}</b> • Попытка: <b>${verifiedExamSession.attemptsUsed + 1} / ${verifiedExamSession.maxAttempts}</b></div>
+          <div>Режим: <b>${verifiedExamSession.examType === 'timed' ? verifiedExamSession.examParam + ' мин' : verifiedExamSession.examParam + ' клиентов'}</b> • Проходной балл: <b>${verifiedExamSession.passPercent}%</b></div>
         `;
         startBtn.disabled = false;
       } catch (e) {
@@ -1411,7 +1385,7 @@
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "submit_exam", ...payload })
+          body: JSON.stringify(payload)
         });
         showToast("☁️ Результат экзамена отправлен в Google Таблицу!", "success");
       } catch (e) {
@@ -3781,22 +3755,21 @@
           </div>
         `;
         sendExamResultToSheet({
-          participant_id: verifiedExamSession.id,
-          full_name: verifiedExamSession.fullName,
+          id: verifiedExamSession.id,
+          fio: verifiedExamSession.fullName,
           branch: verifiedExamSession.branch,
-          position: verifiedExamSession.position,
+          modeLabel: verifiedExamSession.examType === "timed"
+            ? `Экзамен (${verifiedExamSession.examParam} мин)`
+            : `Экзамен (${verifiedExamSession.examParam} клиентов)`,
           score: state.score,
-          max_score: maxPossibleScore,
-          bonus_points: state.bonusPoints,
-          total_points: totalCombined,
+          maxScore: maxPossibleScore,
+          bonusPoints: state.bonusPoints,
           percent: scorePercent,
-          passed: passed ? "СДАН" : "НЕ СДАН",
-          clients_served: state.clientsServed,
-          clients_failed: state.clientsFailed,
-          duration_sec: state.elapsedSec,
-          avg_sec: avgSec,
-          mistakes_count: state.mistakes.length,
-          mistakes_details: state.mistakes.map(m => `#${m.client}: ${m.message} (${m.penalty})`).join("; ")
+          served: state.clientsServed,
+          timeSec: state.elapsedSec,
+          mistakesText: state.mistakes.length
+            ? state.mistakes.map(m => `#${m.client}: ${m.message} (${m.penalty})`).join("; ")
+            : "Ошибок нет"
         });
       }
 
