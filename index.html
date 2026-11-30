@@ -325,29 +325,19 @@
                 <span class="text-xl">🎓</span>
                 <h2 class="text-white font-extrabold text-base sm:text-lg">Режим: ЭКЗАМЕН</h2>
               </div>
-              <p class="text-xs text-slate-400 mt-0.5">Требуется логин и пароль платформы. Полная фиксация ошибок, диалогов и отчёт JSON.</p>
+              <p class="text-xs text-slate-400 mt-0.5">Вход строго по персональному ID. Параметры экзамена и дедлайн задаёт администратор.</p>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-400/30">🔒 Авторизация</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-400/30">🔒 По ID</span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
-            <button id="exam-type-count" onclick="selectExamType('count')" class="iiko-btn p-2.5 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-left">
-              <div class="text-sm font-extrabold text-white">👥 На количество клиентов</div>
-              <div class="text-[11px] text-emerald-200/80">5 / 10 / 15 клиентов на время</div>
-            </button>
-            <button id="exam-type-timed" onclick="selectExamType('timed')" class="iiko-btn p-2.5 rounded-xl border-2 border-white/10 bg-[#18181f] text-left hover:border-white/30">
-              <div class="text-sm font-extrabold text-white">⏱ Партия на время</div>
-              <div class="text-[11px] text-slate-400">5 / 10 / 15 / 20 минут</div>
-            </button>
-          </div>
-
-          <div class="flex items-center gap-2 mb-3 flex-wrap">
-            <span id="exam-param-label" class="text-xs text-slate-300 font-semibold">Количество клиентов:</span>
-            <div id="exam-param-chips" class="flex gap-1.5"></div>
+          <div class="bg-[#18181f] border border-white/10 rounded-xl p-3 mb-3 text-xs text-slate-300 space-y-1">
+            <div>• ФИО и филиал подтягиваются автоматически по вашему ID.</div>
+            <div>• Количество клиентов / время и число попыток настроены администратором.</div>
+            <div>• После завершения результат автоматически сохраняется для выгрузки в iSpring.</div>
           </div>
 
           <button onclick="openExamAuthModal()" class="iiko-btn w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm uppercase tracking-wide shadow-lg">
-            🔒 Войти и начать экзамен →
+            🔒 Ввести ID и начать экзамен →
           </button>
         </div>
       </div>
@@ -902,6 +892,8 @@
        1. CONSTANTS, BRANCHES, ACHIEVEMENTS & REAL MAXWAY MENU (MAPPED TO FAMILIES)
        ========================================================================== */
     const PROFILE_STORAGE_KEY = "maxway_iiko_profile_v7";
+    // Вставьте сюда URL веб-приложения Google Apps Script (заканчивается на /exec)
+    const EXAM_API_URL = "https://docs.google.com/spreadsheets/d/16O3j2gBmkizJmgn_5qwFXxp-hEZ8sY3cTe7if-4pKgk/edit?gid=509764246#gid=509764246";
     const BRANCHES = [
       "Касса симулятор",
       "MW01-UNIVERSAM",
@@ -1357,723 +1349,123 @@
     }
 
     function selectExamType(type) {
-      playSound("click");
       lobbySelection.examType = type;
-      ["count", "timed"].forEach(t => {
-        const el = document.getElementById("exam-type-" + t);
-        el.className = t === type
-          ? "iiko-btn p-2.5 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-left"
-          : "iiko-btn p-2.5 rounded-xl border-2 border-white/10 bg-[#18181f] text-left hover:border-white/30";
-      });
-      const opts = type === "timed" ? [5, 10, 15, 20] : [5, 10, 15];
-      if (!opts.includes(lobbySelection.examParam)) lobbySelection.examParam = opts[0];
-      document.getElementById("exam-param-label").textContent = type === "timed" ? "Время экзамена (мин):" : "Количество клиентов:";
-      document.getElementById("exam-param-chips").innerHTML = opts.map(v => `
-        <button onclick="setLobbyParam('exam', ${v})" class="iiko-btn px-3 py-1 rounded-lg text-xs font-bold ${lobbySelection.examParam === v ? 'bg-emerald-500 text-white' : 'bg-[#18181f] text-slate-300 border border-white/15'}">
-          ${v} ${type === 'timed' ? 'мин' : 'чел.'}
-        </button>
-      `).join("");
     }
 
     function setLobbyParam(kind, val) {
       playSound("click");
       if (kind === "train") { lobbySelection.trainParam = val; selectTrainType(lobbySelection.trainType); }
-      else { lobbySelection.examParam = val; selectExamType(lobbySelection.examType); }
+      else { lobbySelection.examParam = val; }
     }
 
     function openExamAuthModal() {
       playSound("click");
       openModal(`
         <div class="bg-emerald-700 px-4 py-3 flex items-center justify-between">
-          <h3 class="font-bold text-sm uppercase">🔒 Авторизация на экзамен</h3>
+          <h3 class="font-bold text-sm uppercase">🔒 Вход на экзамен по персональному ID</h3>
           <button onclick="closeModal()" class="text-white text-lg">✕</button>
         </div>
         <div class="p-4 space-y-3 text-xs">
           <div>
-            <label class="block text-slate-400 font-bold uppercase text-[10px] mb-1">Логин / Имя сотрудника</label>
-            <input id="exam-auth-login" type="text" value="${userProfile.examLogin || userProfile.name}" class="w-full px-3 py-2 rounded bg-[#18181f] border border-slate-600 text-white text-sm" />
+            <label class="block text-slate-400 font-bold uppercase text-[10px] mb-1">Персональный ID экзамена</label>
+            <input id="exam-auth-id" type="text" placeholder="Например: MW-001" value="${userProfile.examLogin || ''}" class="w-full px-3 py-2.5 rounded bg-[#18181f] border border-slate-600 text-white text-sm font-bold uppercase tracking-wider focus:outline-none focus:border-emerald-400" />
           </div>
-          <div>
-            <label class="block text-slate-400 font-bold uppercase text-[10px] mb-1">Пароль (демо: 1234)</label>
-            <input id="exam-auth-pass" type="password" value="1234" class="w-full px-3 py-2 rounded bg-[#18181f] border border-slate-600 text-white text-sm" />
-          </div>
-          <div id="exam-auth-err" class="text-red-400 font-semibold min-h-[14px]"></div>
+          ${!EXAM_API_URL ? `<div class="p-2 rounded bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[11px]">⚠️ Ссылка Google Таблицы (<code>EXAM_API_URL</code>) ещё не указана. Для локального теста введите <b>DEMO</b>.</div>` : ''}
+          <div id="exam-auth-err" class="text-red-400 font-semibold min-h-[16px]"></div>
           <div class="flex justify-end gap-2 pt-1">
             <button onclick="closeModal()" class="iiko-btn px-4 py-2 rounded bg-[#444] font-bold uppercase">Отмена</button>
-            <button onclick="submitExamAuth()" class="iiko-btn px-5 py-2 rounded bg-emerald-600 hover:bg-emerald-500 font-bold uppercase text-white">Войти и начать</button>
+            <button id="btn-submit-exam-id" onclick="submitExamAuth()" class="iiko-btn px-5 py-2 rounded bg-emerald-600 hover:bg-emerald-500 font-bold uppercase text-white">Проверить ID и начать</button>
           </div>
         </div>
       `, "max-w-sm");
+      setTimeout(() => document.getElementById("exam-auth-id")?.focus(), 80);
     }
 
-    function submitExamAuth() {
-      const login = document.getElementById("exam-auth-login").value.trim();
-      const pass = document.getElementById("exam-auth-pass").value.trim();
-      if (!login || pass.length < 4) {
+    async function submitExamAuth() {
+      const idInput = document.getElementById("exam-auth-id");
+      const errEl = document.getElementById("exam-auth-err");
+      const btn = document.getElementById("btn-submit-exam-id");
+      const examId = (idInput ? idInput.value : "").trim().toUpperCase();
+
+      if (!examId) {
         playSound("error");
-        document.getElementById("exam-auth-err").textContent = "Введите логин и пароль (1234)";
+        errEl.textContent = "Введите ваш персональный ID экзамена.";
         return;
       }
-      userProfile.examLogin = login;
-      userProfile.name = login;
-      saveProfile();
-      playSound("success");
-      closeModal();
-      launchSelectedMode("exam");
-    }
 
-    /* ==========================================================================
-       4. PROCEDURAL 2.5D SVG CHARACTER GENERATOR (GENDER-ACCURATE)
-       ========================================================================== */
-    const AVATAR_PALETTES = {
-      skins: [
-        { base: "#f8d5b8", shadow: "#dca882" }, { base: "#f1c29b", shadow: "#cf966b" },
-        { base: "#e0ac80", shadow: "#b88055" }, { base: "#c68b59", shadow: "#9a6338" },
-        { base: "#ffdfc4", shadow: "#e4b895" }
-      ],
-      hairColors: ["#1f1b18", "#4a3222", "#7c4c28", "#b98744", "#2b2b36"],
-      outfitStyles: ["hoodie", "tshirt", "collared", "jacket"],
-      outfitColors: [
-        { main: "#3b82f6", dark: "#1d4ed8", accent: "#93c5fd" },
-        { main: "#ef4444", dark: "#b91c1c", accent: "#fca5a5" },
-        { main: "#10b981", dark: "#047857", accent: "#6ee7b7" },
-        { main: "#8b5cf6", dark: "#5b21b6", accent: "#c4b5fd" },
-        { main: "#f59e0b", dark: "#b45309", accent: "#fde68a" },
-        { main: "#334155", dark: "#0f172a", accent: "#94a3b8" }
-      ],
-      headAcc: ["none", "none", "cap", "beanie", "headphones"],
-      faceAcc: ["none", "none", "glasses", "sunglasses"],
-      namesUzMale: ["Aziz", "Timur", "Sardor", "Jasur", "Bobur", "Sherzod", "Farrux", "Umid"],
-      namesUzFemale: ["Madina", "Dilnoza", "Nigora", "Sevara", "Malika", "Zarina", "Kamola", "Shahnoza"],
-      namesRuMale: ["Алексей", "Дмитрий", "Артём", "Максим"],
-      namesRuFemale: ["Анна", "Елена", "Ольга", "Наталья"]
-    };
-
-    function pickRand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-
-    function generateRandomCustomerProfile(lang = "uz") {
-      const gender = Math.random() < 0.5 ? "male" : "female";
-      const name = lang === "uz"
-        ? pickRand(gender === "male" ? AVATAR_PALETTES.namesUzMale : AVATAR_PALETTES.namesUzFemale)
-        : pickRand(gender === "male" ? AVATAR_PALETTES.namesRuMale : AVATAR_PALETTES.namesRuFemale);
-      const allowedHair = gender === "female" ? ["bob", "ponytail", "curly", "short"] : ["short", "curly", "spiky", "bald"];
-      const allowedExtra = gender === "female" ? ["none", "none", "scarf"] : ["none", "none", "beard", "scarf"];
-      return {
-        uid: "av_" + Math.random().toString(36).slice(2, 8),
-        gender, name,
-        skin: pickRand(AVATAR_PALETTES.skins),
-        hairStyle: pickRand(allowedHair),
-        hairColor: pickRand(AVATAR_PALETTES.hairColors),
-        outfitStyle: pickRand(AVATAR_PALETTES.outfitStyles),
-        outfit: pickRand(AVATAR_PALETTES.outfitColors),
-        headAcc: pickRand(AVATAR_PALETTES.headAcc),
-        faceAcc: pickRand(AVATAR_PALETTES.faceAcc),
-        extraAcc: pickRand(allowedExtra)
-      };
-    }
-
-    function buildCharacterSVG(profile, mood = "happy", holdingBag = false) {
-      const id = profile.uid;
-      const { skin, hairStyle, hairColor, outfitStyle, outfit, headAcc, faceAcc, extraAcc } = profile;
-
-      let backHair = "";
-      if (hairStyle === "bob") backHair = `<path d="M26 42 C24 62, 27 78, 34 80 L86 80 C93 78, 96 62, 94 42 Z" fill="${hairColor}" />`;
-      else if (hairStyle === "ponytail") backHair = `<ellipse cx="92" cy="54" rx="11" ry="18" transform="rotate(18 92 54)" fill="${hairColor}" /><circle cx="85" cy="40" r="4" fill="${outfit.accent}" />`;
-      else if (hairStyle === "curly") backHair = `<circle cx="32" cy="46" r="13" fill="${hairColor}" /><circle cx="88" cy="46" r="13" fill="${hairColor}" />`;
-
-      let frontHair = "";
-      if (hairStyle === "short") frontHair = `<path d="M32 45 C32 23, 88 23, 88 45 C82 35, 68 33, 60 35 C50 32, 38 36, 32 45 Z" fill="${hairColor}" />`;
-      else if (hairStyle === "spiky") frontHair = `<path d="M32 46 L34 30 L44 34 L52 21 L62 32 L72 22 L78 33 L88 29 L88 46 C78 36, 42 36, 32 46 Z" fill="${hairColor}" />`;
-      else if (hairStyle === "bob" || hairStyle === "ponytail") frontHair = `<path d="M31 48 C31 22, 89 22, 89 48 C81 36, 68 34, 58 37 C47 39, 38 38, 31 48 Z" fill="${hairColor}" />`;
-      else if (hairStyle === "curly") frontHair = `<circle cx="42" cy="31" r="12" fill="${hairColor}" /><circle cx="60" cy="27" r="13" fill="${hairColor}" /><circle cx="78" cy="31" r="12" fill="${hairColor}" />`;
-
-      let outfitDetail = outfitStyle === "hoodie"
-        ? `<path d="M44 92 Q60 106 76 92" fill="none" stroke="${outfit.dark}" stroke-width="5" stroke-linecap="round"/><line x1="53" y1="99" x2="53" y2="118" stroke="#fff" stroke-width="2" opacity="0.85"/><line x1="67" y1="99" x2="67" y2="118" stroke="#fff" stroke-width="2" opacity="0.85"/>`
-        : `<path d="M47 91 Q60 101 73 91" fill="none" stroke="${outfit.dark}" stroke-width="3.5" stroke-linecap="round"/>`;
-
-      let scarfSvg = extraAcc === "scarf" ? `<rect x="42" y="84" width="36" height="12" rx="6" fill="${outfit.accent}" stroke="${outfit.dark}" stroke-width="1.2"/>` : "";
-      let beardSvg = (extraAcc === "beard" && profile.gender !== "female") ? `<path d="M36 62 C36 81, 48 86, 60 86 C72 86, 84 81, 84 62 C80 72, 71 76, 60 76 C49 76, 40 72, 36 62 Z" fill="${hairColor}" opacity="0.82"/>` : "";
-
-      let browsSvg = "", eyesSvg = "", mouthSvg = "", moodFxSvg = "";
-      if (mood === "happy") {
-        browsSvg = `<path d="M43 49 Q49 46 54 49" fill="none" stroke="${hairColor}" stroke-width="2.2"/><path d="M66 49 Q71 46 77 49" fill="none" stroke="${hairColor}" stroke-width="2.2"/>`;
-        eyesSvg = `<circle cx="49" cy="56" r="3.4" fill="#1e293b"/><circle cx="50.2" cy="54.8" r="1.2" fill="#fff"/><circle cx="71" cy="56" r="3.4" fill="#1e293b"/><circle cx="72.2" cy="54.8" r="1.2" fill="#fff"/>`;
-        mouthSvg = `<path d="M51 68 Q60 76 69 68" fill="none" stroke="#7c2d12" stroke-width="2.6" stroke-linecap="round"/>`;
-      } else if (mood === "neutral") {
-        browsSvg = `<line x1="43" y1="49" x2="54" y2="49" stroke="${hairColor}" stroke-width="2.2"/><line x1="66" y1="49" x2="77" y2="49" stroke="${hairColor}" stroke-width="2.2"/>`;
-        eyesSvg = `<circle cx="49" cy="56" r="3.2" fill="#1e293b"/><circle cx="71" cy="56" r="3.2" fill="#1e293b"/>`;
-        mouthSvg = `<path d="M53 70 Q60 71 67 70" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/>`;
-      } else if (mood === "impatient") {
-        browsSvg = `<path d="M43 48 L54 51" stroke="${hairColor}" stroke-width="2.3"/><path d="M77 48 L66 51" stroke="${hairColor}" stroke-width="2.3"/>`;
-        eyesSvg = `<circle cx="49" cy="56" r="3.1" fill="#1e293b"/><circle cx="71" cy="56" r="3.1" fill="#1e293b"/>`;
-        mouthSvg = `<path d="M53 72 Q60 68 67 72" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/>`;
-        moodFxSvg = `<path d="M84 42 Q88 49 84 52 Q80 49 84 42 Z" fill="#38bdf8"/>`;
-      } else {
-        browsSvg = `<path d="M42 47 L55 52" stroke="${hairColor}" stroke-width="2.8"/><path d="M78 47 L65 52" stroke="${hairColor}" stroke-width="2.8"/>`;
-        eyesSvg = `<circle cx="49" cy="57" r="3.1" fill="#1e293b"/><circle cx="71" cy="57" r="3.1" fill="#1e293b"/>`;
-        mouthSvg = `<path d="M51 73 Q60 65 69 73" fill="none" stroke="#7f1d1d" stroke-width="2.8" stroke-linecap="round"/>`;
-        moodFxSvg = `<path d="M82 32 L86 36 M86 32 L82 36" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>`;
+      // Локальный тест, пока админ не вставил URL Google Apps Script
+      if (!EXAM_API_URL) {
+        if (examId === "DEMO") {
+          state.examSession = {
+            id: "DEMO",
+            fio: userProfile.name,
+            branch: userProfile.branch,
+            examType: "count",
+            examParam: 5,
+            passPercent: 80,
+            maxAttempts: 99,
+            usedAttempts: 0,
+            examTitle: "Демо-экзамен"
+          };
+          lobbySelection.examType = "count";
+          lobbySelection.examParam = 5;
+          playSound("success");
+          closeModal();
+          launchSelectedMode("exam");
+          return;
+        }
+        playSound("error");
+        errEl.textContent = "Сначала вставьте URL Google Таблицы в EXAM_API_URL (или введите DEMO для теста).";
+        return;
       }
 
-      let faceAccSvg = faceAcc === "glasses"
-        ? `<circle cx="49" cy="56" r="7.5" fill="rgba(255,255,255,0.22)" stroke="#334155" stroke-width="2"/><circle cx="71" cy="56" r="7.5" fill="rgba(255,255,255,0.22)" stroke="#334155" stroke-width="2"/><line x1="56.5" y1="56" x2="63.5" y2="56" stroke="#334155" stroke-width="2"/>`
-        : faceAcc === "sunglasses"
-        ? `<rect x="40" y="50" width="17" height="11" rx="4" fill="#0f172a"/><rect x="63" y="50" width="17" height="11" rx="4" fill="#0f172a"/><line x1="57" y1="54" x2="63" y2="54" stroke="#334155" stroke-width="2"/>`
-        : "";
+      errEl.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Проверка ID...";
 
-      let headAccSvg = headAcc === "cap"
-        ? `<path d="M30 42 C30 20, 90 20, 90 42 Z" fill="${outfit.dark}" /><path d="M28 41 Q60 36 99 42 Q88 47 28 43 Z" fill="${outfit.main}"/>`
-        : headAcc === "beanie"
-        ? `<path d="M31 44 C31 18, 89 18, 89 44 Z" fill="${outfit.dark}" /><rect x="29" y="37" width="62" height="9" rx="4.5" fill="${outfit.main}" /><circle cx="60" cy="18" r="6" fill="${outfit.accent}" />`
-        : headAcc === "headphones"
-        ? `<path d="M29 56 C29 19, 91 19, 91 56" fill="none" stroke="#1e293b" stroke-width="5"/><rect x="24" y="48" width="9" height="19" rx="4.5" fill="#334155" stroke="${outfit.accent}" stroke-width="1.5"/><rect x="87" y="48" width="9" height="19" rx="4.5" fill="#334155" stroke="${outfit.accent}" stroke-width="1.5"/>`
-        : "";
+      try {
+        const url = `${EXAM_API_URL}?action=verify&id=${encodeURIComponent(examId)}`;
+        const resp = await fetch(url, { method: "GET" });
+        const data = await resp.json();
 
-      let bagSvg = holdingBag ? `
-        <g transform="translate(76, 86)">
-          <path d="M8 8 C8 -2, 24 -2, 24 8" fill="none" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
-          <rect x="2" y="8" width="28" height="32" rx="3" fill="#facc15" stroke="#ca8a04" stroke-width="1.4"/>
-          <text x="16" y="24" font-size="6.5" font-weight="900" text-anchor="middle" fill="#5b21b6">MAX</text>
-          <text x="16" y="31" font-size="6.5" font-weight="900" text-anchor="middle" fill="#5b21b6">WAY</text>
-        </g>` : "";
+        if (!data || !data.ok) {
+          playSound("error");
+          errEl.textContent = (data && data.error) ? data.error : "Не удалось проверить ID.";
+          btn.disabled = false;
+          btn.textContent = "Проверить ID и начать";
+          return;
+        }
 
-      return `
-        <svg viewBox="0 0 120 135" class="w-[94px] h-[105px] drop-shadow-[0_8px_10px_rgba(0,0,0,0.45)] overflow-visible">
-          <defs>
-            <radialGradient id="skin_${id}" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="${skin.base}"/><stop offset="100%" stop-color="${skin.shadow}"/></radialGradient>
-            <linearGradient id="outfit_${id}" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="${outfit.main}"/><stop offset="100%" stop-color="${outfit.dark}"/></linearGradient>
-          </defs>
-          ${backHair}
-          <path d="M18 134 C19 102, 34 89, 60 89 C86 89, 101 102, 102 134 Z" fill="url(#outfit_${id})"/>
-          ${outfitDetail}
-          <rect x="51" y="77" width="18" height="17" rx="6" fill="${skin.shadow}"/>
-          ${scarfSvg}
-          <circle cx="32" cy="58" r="6" fill="${skin.shadow}"/><circle cx="88" cy="58" r="6" fill="${skin.shadow}"/>
-          <ellipse cx="60" cy="55" rx="28" ry="30" fill="url(#skin_${id})"/>
-          ${beardSvg}${browsSvg}${eyesSvg}
-          <path d="M60 58 L58 63 L62 63" fill="none" stroke="${skin.shadow}" stroke-width="2" stroke-linecap="round"/>
-          ${mouthSvg}${faceAccSvg}${moodFxSvg}${frontHair}${headAccSvg}${bagSvg}
-        </svg>
-      `;
-    }
-
-    /* ==========================================================================
-       5. UZBEK-FIRST (90/10) SPEECH & RANDOMIZED CUSTOMER GENERATOR
-       ========================================================================== */
-    function humanizeItemName(rawName, lang = "uz") {
-      if (!rawName) return "";
-      const n = rawName.toUpperCase().trim();
-      let size = "";
-      if (/\bS\b|\(MINI\)|\bMINI\b/.test(n)) size = "S";
-      else if (/\bM\b/.test(n)) size = "M";
-      else if (/\bL\b/.test(n)) size = "L";
-      else if (/\bMAX\b/.test(n)) size = "MAX";
-
-      const isChicken = /TOVUQLI/.test(n);
-      const isSpicy   = /ACHCHIQ/.test(n);
-      const isCheese  = /PISHLOQLI/.test(n);
-      const isDraft   = /QUYMA/.test(n);
-
-      const szRU_fem = { S: "маленькую", M: "среднюю", L: "большую", MAX: "макси" };
-      const szRU_pl  = { S: "маленькие", M: "средние", L: "большие", MAX: "макси" };
-      const szRU     = { S: "маленький", M: "средний", L: "большой", MAX: "макси" };
-      const szUZ     = { S: "kichkina", M: "o'rtacha", L: "katta", MAX: "katta (maksi)" };
-
-      if (n.startsWith("FRI ")) return lang === "uz" ? `${szUZ[size] || ""} fri`.trim() : `${szRU_fem[size] || ""} картошку фри`.trim();
-      if (n.startsWith("NAGGETS ") && !n.includes("BOX")) return lang === "uz" ? `${szUZ[size] || ""} naggets`.trim() : `${szRU_pl[size] || ""} наггетсы`.trim();
-      if (n.startsWith("STRIPS ")) return lang === "uz" ? `${szUZ[size] || ""} strips`.trim() : `${szRU_pl[size] || ""} стрипсы`.trim();
-      if (n.startsWith("LAVASH") && !n.includes("+")) {
-        return lang === "uz"
-          ? [szUZ[size], isSpicy ? "achchiq" : "", isChicken ? "tovuqli" : "", isCheese ? "pishloqli" : "", "lavash"].filter(Boolean).join(" ")
-          : [szRU[size], isSpicy ? "острый" : "", isChicken ? "куриный" : "", isCheese ? "сырный" : "", "лаваш"].filter(Boolean).join(" ");
-      }
-      if (n.includes("SHAURMA") && !n.includes("BOX")) {
-        return lang === "uz"
-          ? [szUZ[size], isSpicy ? "achchiq" : "", isChicken ? "tovuqli" : "", isCheese ? "pishloqli" : "", "shaurma"].filter(Boolean).join(" ")
-          : [szRU_fem[size], isSpicy ? "острую" : "", isChicken ? "куриную" : "", isCheese ? "сырную" : "", "шаурму"].filter(Boolean).join(" ");
-      }
-      if (n.includes("COCA COLA") || n.includes("FANTA") || n.includes("SPRITE")) {
-        const vol = (n.match(/0\.\d|1\.5/) || [""])[0];
-        const drinkUZ = n.includes("COLA") ? "Kola" : (n.includes("FANTA") ? "Fanta" : "Sprayt");
-        const drinkRU = n.includes("COLA") ? "Колу" : (n.includes("FANTA") ? "Фанту" : "Спрайт");
-        return lang === "uz" ? `${vol} ${isDraft ? "quyma " : ""}${drinkUZ}`.trim() : `${drinkRU} ${vol}${isDraft ? " разливную" : ""}`.trim();
-      }
-      const clean = rawName.replace(/\(ORIGINAL\)|\(MINI\)|PET|QUYMA/gi, "")
-        .replace(/\bS\b/g, lang === "uz" ? "kichkina" : "маленький")
-        .replace(/\bM\b/g, lang === "uz" ? "o'rtacha" : "средний")
-        .replace(/\bL\b/g, lang === "uz" ? "katta" : "большой")
-        .replace(/\s+/g, " ").trim();
-      return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
-    }
-
-    function formatSpokenQtyItem(itemName, qty, lang) {
-      const base = humanizeItemName(itemName, lang);
-      if (qty <= 1) return base;
-      return lang === "uz" ? `${qty} ta ${base}` : `${qty} шт. (${base})`;
-    }
-
-    function rollItemQty(isBox = false) {
-      const r = Math.random();
-      if (isBox) return r < 0.72 ? 1 : 2;
-      return r < 0.55 ? 1 : (r < 0.85 ? 2 : 3);
-    }
-
-    function generateRandomizedCustomer(seqNum) {
-      // Редкая частота отмен: минимум 8 обычных клиентов подряд, затем ~11% (1 из 9-10)
-      const uncancelledOrders = (state.closedOrders || []).filter(o => !o.cancelled);
-      const canCancel = state.clientsSinceLastCancel >= 8;
-      if (uncancelledOrders.length > 0 && canCancel && Math.random() < 0.11) {
-        state.clientsSinceLastCancel = 0;
-        const targetOrder = pickRand(uncancelledOrders);
-        const lang = targetOrder.lang || (Math.random() < 0.9 ? "uz" : "ru");
-        const profile = targetOrder.customerProfile || generateRandomCustomerProfile(lang);
-        const reasonText = lang === "uz"
-          ? pickRand(["shoshilib qoldim", "rejalarim o'zgardi", "boshqa joyga ketishim kerak"])
-          : pickRand(["срочно нужно уйти", "изменились планы", "не успеваю подождать"]);
-
-        const initialSpeech = lang === "uz"
-          ? `«Kechirasiz, men hozirgina #${targetOrder.checkNumber} chek bilan (${targetOrder.payName}) buyurtma bergandim. Bekor qilib pulimni qaytarib bera olasizmi?»`
-          : `«Извините, я только что оформлял(а) заказ по чеку #${targetOrder.checkNumber} (${targetOrder.payName}). Можно отменить его и вернуть деньги?»`;
-
-        const clarifiedSpeech = lang === "uz"
-          ? `«Ha, chek raqami #${targetOrder.checkNumber} (${formatUZS(targetOrder.total)}, ${targetOrder.payName}), ${reasonText}. Iltimos, bekor qilib pulimni qaytaring.»`
-          : `«Да, чек #${targetOrder.checkNumber} на сумму ${formatUZS(targetOrder.total)} (${targetOrder.payName}), ${reasonText}. Оформите возврат денег, пожалуйста.»`;
-
-        return {
-          seqNum, lang, profile,
-          flavor: "cancel_order",
-          targetCancelOrder: targetOrder,
-          orderType: "dinein",
-          typeUz: "Bekor qilish", typeRu: "Отмена заказа",
-          payMethod: paymentsConfig[0],
-          wantedItems: [],
-          stoppedItemAsked: null,
-          needsClarification: true,
-          hasResolvedQuestion: false,
-          hasRevealedLogistics: true,
-          revealsDetailsSpontaneously: true,
-          triedPersuadeCancel: false,
-          triedUpsellBox: false,
-          upsellBoxTarget: null,
-          isCashCancel: !!targetOrder.isCash,
-          dialogCount: 0,
-          apologyRewarded: false,
-          initialSpeech,
-          clarifiedSpeech,
-          detailsSpeech: clarifiedSpeech,
-          fullSummaryBody: clarifiedSpeech,
-          currentSpeech: initialSpeech,
-          detroitOptions: buildDetroitChoices(lang, "cancel_order", null, null, targetOrder),
-          detailsOptions: buildDetroitChoices(lang, "post_cancel", null, null, targetOrder),
-          postOptions: buildDetroitChoices(lang, "post_cancel", null, null, targetOrder),
-          patienceSec: 120,
-          wrongPayStrikes: 0
+        // Применяем данные сотрудника и настройки экзамена от администратора
+        state.examSession = {
+          id: data.id,
+          fio: data.fio || userProfile.name,
+          branch: data.branch || userProfile.branch,
+          examType: data.examType === "timed" ? "timed" : "count",
+          examParam: Number(data.examParam) || 10,
+          passPercent: Number(data.passPercent) || 80,
+          maxAttempts: Number(data.maxAttempts) || 1,
+          usedAttempts: Number(data.usedAttempts) || 0,
+          examTitle: data.examTitle || "Экзамен MaxWay"
         };
-      }
 
-      state.clientsSinceLastCancel += 1;
-      const lang = Math.random() < 0.9 ? "uz" : "ru";
-      const profile = generateRandomCustomerProfile(lang);
+        userProfile.examLogin = data.id;
+        userProfile.name = state.examSession.fio;
+        if (data.branch) userProfile.branch = data.branch;
+        saveProfile();
 
-      const available = menuConfig.items.filter(i => !i.stoplist && i.category !== "LAZZA STAFF" && i.category !== "BIR MARTALIK MAHSULOTLAR");
-      const stopped = menuConfig.items.filter(i => i.stoplist);
-      const boxes = available.filter(i => i.hasBoxMods);
-      const mains = available.filter(i => !i.hasBoxMods && ["LAVASH", "SHAURMA", "BURGERLAR", "SENDVICH", "HOT-DOGLAR"].includes(i.category));
-      const chickenMains = mains.filter(i => /TOVUQLI|KLAB|LONGER/.test(i.name));
-      const beefMains = mains.filter(i => !/TOVUQLI|KLAB|LONGER/.test(i.name));
-      const extras = available.filter(i => ["SNEKLAR", "SALQIN ICHIMLIKLAR", "QAYNOQLI ICHIMLIKLAR", "DESERTLAR"].includes(i.category));
-      const drinks = available.filter(i => i.category === "SALQIN ICHIMLIKLAR");
-      const recipeItems = available.filter(i => recipesConfig[i.name]);
-      const upsellMains = available.filter(i => UPSELL_BOX_MAP[i.name] && available.some(b => b.name === UPSELL_BOX_MAP[i.name]));
+        lobbySelection.examType = state.examSession.examType;
+        lobbySelection.examParam = state.examSession.examParam;
 
-      // Every 3rd-4th customer (~30%) focuses on Club Sandwich / Klabjon
-      const isClubFocused = Math.random() < 0.30;
-      const clubMains = mains.filter(i => /KLAB/.test(i.name));
-      const clubBoxes = boxes.filter(i => /KLAB|TRADITSIYA|SENDVICH/.test(i.name));
-      const clubRecipes = recipeItems.filter(i => /KLAB|TRADITSIYA/.test(i.name));
-      const clubUpsells = upsellMains.filter(i => /KLAB/.test(i.name));
-
-      const activeMains = (isClubFocused && clubMains.length) ? clubMains : mains;
-      const activeBoxes = (isClubFocused && clubBoxes.length) ? clubBoxes : boxes;
-      const activeRecipes = (isClubFocused && clubRecipes.length) ? clubRecipes : recipeItems;
-      const activeUpsells = (isClubFocused && clubUpsells.length) ? clubUpsells : upsellMains;
-
-      const orderType = Math.random() < 0.5 ? "dinein" : "takeaway";
-      const payMethod = pickRand(paymentsConfig);
-      const revealsDetailsSpontaneously = Math.random() < 0.15;
-
-      const typeUz = orderType === "dinein" ? "Shu yerda yeyman" : "Olib ketaman";
-      const typeRu = orderType === "dinein" ? "Буду в зале" : "С собой";
-      const typeUzShort = orderType === "dinein" ? "shu yerda" : "olib ketishga";
-      const typeRuShort = orderType === "dinein" ? "в зале" : "с собой";
-
-      const detailsSpeech = lang === "uz"
-        ? `«${typeUz}. ${payMethod.uzName} orqali to'layman.»`
-        : `«${typeRu}. Оплачу: ${payMethod.name}.»`;
-
-      const roll = Math.random();
-      let flavor = "direct";
-      if (roll < 0.18 && chickenMains.length && beefMains.length) flavor = "ask_preference";
-      else if (roll < 0.38 && activeRecipes.length) flavor = "ask_ingredients";
-      else if (roll < 0.56 && activeMains.length) flavor = "ask_recommend";
-      else if (roll < 0.72 && activeUpsells.length && drinks.length) flavor = "upsell_box";
-      else if (roll < 0.84 && activeBoxes.length) flavor = "incomplete_box";
-      else if (roll < 0.92 && stopped.length && activeMains.length) flavor = "stoplist_ask";
-
-      const wantedItems = [];
-      let initialSpeech = "", clarifiedSpeech = "";
-      let needsClarification = false, stoppedItemAsked = null, wantedMods = null, recipeTargetItem = null, upsellBoxTarget = null, prefOptions = null;
-
-      if (flavor === "ask_preference") {
-        const prefProtein = Math.random() < 0.5 ? "chicken" : "beef";
-        const pool = prefProtein === "chicken" ? chickenMains : beefMains;
-        const opt1 = pickRand(pool);
-        const opt2 = pickRand(pool.filter(i => i.id !== opt1.id)) || opt1;
-        const qty = rollItemQty(false);
-        prefOptions = { opt1, opt2, qty };
-        wantedItems.push({ item: opt1, qty });
-        needsClarification = true;
-
-        initialSpeech = prefProtein === "chicken"
-          ? (lang === "uz" ? `«Assalomu alaykum! Tovuqli biror mazali narsa yemoqchi edim, nima tavsiya qilasiz?»` : `«Здравствуйте! Хочу что-нибудь вкусное с курицей, что посоветуете?»`)
-          : (lang === "uz" ? `«Assalomu alaykum! Mol go'shtli to'yimli biror narsa bering, nima tavsiya qilasiz?»` : `«Здравствуйте! Хочу что-нибудь сытное с говядиной, что посоветуете?»`);
-
-        const opt1Spoken = formatSpokenQtyItem(opt1.name, qty, lang);
-        clarifiedSpeech = lang === "uz" ? `«Zo'r! Unda ${opt1Spoken} bering.»` : `«Отлично! Тогда давайте ${opt1Spoken}.»`;
-
-      } else if (flavor === "ask_ingredients") {
-        recipeTargetItem = pickRand(activeRecipes);
-        const isBox = !!recipeTargetItem.hasBoxMods;
-        const qty = rollItemQty(isBox);
-        const targetSpoken = formatSpokenQtyItem(recipeTargetItem.name, qty, lang);
-        const targetNameOnly = humanizeItemName(recipeTargetItem.name, lang);
-        if (isBox) {
-          wantedMods = { sauce: pickRand(menuConfig.modifiers.sauce).name, drink: pickRand(menuConfig.modifiers.drink).name };
-          wantedItems.push({ item: recipeTargetItem, qty, mods: wantedMods });
-        } else {
-          wantedItems.push({ item: recipeTargetItem, qty });
-        }
-        needsClarification = true;
-
-        initialSpeech = lang === "uz"
-          ? `«Assalomu alaykum! ${targetNameOnly} ${isBox ? 'ichida' : 'tarkibida'} nima bor?»`
-          : `«Здравствуйте! Подскажите, какой состав у ${targetNameOnly}?»`;
-
-        const boxModSuffix = wantedMods ? (lang === "uz" ? ` Ichimlikka ${wantedMods.drink}, sousga ${wantedMods.sauce.split('/')[0].trim()} bo'lsin.` : ` Напиток — ${wantedMods.drink}, соус — ${wantedMods.sauce.split('/')[1]?.trim()}.`) : "";
-        clarifiedSpeech = lang === "uz"
-          ? `«Zo'r! Unda ${targetSpoken} bering.${boxModSuffix}${revealsDetailsSpontaneously ? ` ${typeUz}. To'lov: ${payMethod.uzName}.` : ''}»`
-          : `«Отлично! Тогда давайте ${targetSpoken}.${boxModSuffix}${revealsDetailsSpontaneously ? ` ${typeRu}. Оплата: ${payMethod.name}.` : ''}»`;
-
-      } else if (flavor === "ask_recommend") {
-        const mainItem = pickRand(activeMains);
-        const qty = rollItemQty(false);
-        wantedItems.push({ item: mainItem, qty });
-        needsClarification = true;
-        const mainSpoken = formatSpokenQtyItem(mainItem.name, qty, lang);
-
-        initialSpeech = lang === "uz"
-          ? `«Assalomu alaykum! Menga ${mainSpoken} bering. Oldiga nima olsam bo'ladi?»`
-          : `«Здравствуйте! Мне ${mainSpoken}. Подскажите, что лучше взять к нему?»`;
-        clarifiedSpeech = lang === "uz"
-          ? `«Mayli, unda faqat ${mainSpoken} bering.${revealsDetailsSpontaneously ? ` ${typeUz}. ${payMethod.uzName} orqali to'layman.` : ''}»`
-          : `«Ладно, тогда только ${mainSpoken}.${revealsDetailsSpontaneously ? ` ${typeRu}. Оплачу: ${payMethod.name}.` : ''}»`;
-
-      } else if (flavor === "upsell_box") {
-        const mainItem = pickRand(activeUpsells);
-        const drinkItem = pickRand(drinks);
-        wantedItems.push({ item: mainItem, qty: 1 }, { item: drinkItem, qty: 1 });
-        upsellBoxTarget = available.find(b => b.name === UPSELL_BOX_MAP[mainItem.name]) || null;
-
-        const mainSpoken = humanizeItemName(mainItem.name, lang);
-        const drinkSpoken = humanizeItemName(drinkItem.name, lang);
-        initialSpeech = lang === "uz"
-          ? `«Assalomu alaykum! Menga ${mainSpoken} va ${drinkSpoken} bering${revealsDetailsSpontaneously ? `, ${typeUzShort}. To'lov: ${payMethod.uzName}` : ''}.»`
-          : `«Здравствуйте! Мне ${mainSpoken} и ${drinkSpoken}${revealsDetailsSpontaneously ? `, ${typeRuShort}. Оплата: ${payMethod.name}` : ''}.»`;
-        clarifiedSpeech = initialSpeech;
-
-      } else if (flavor === "incomplete_box") {
-        const boxItem = pickRand(activeBoxes);
-        const qty = rollItemQty(true);
-        const modSauce = pickRand(menuConfig.modifiers.sauce);
-        const modDrink = pickRand(menuConfig.modifiers.drink);
-        wantedMods = { sauce: modSauce.name, drink: modDrink.name };
-        wantedItems.push({ item: boxItem, qty, mods: wantedMods });
-        needsClarification = true;
-
-        const boxSpoken = formatSpokenQtyItem(boxItem.name, qty, lang);
-        initialSpeech = lang === "uz" ? `«Assalomu alaykum! Menga ${boxSpoken} bering.»` : `«Здравствуйте! Мне ${boxSpoken}, пожалуйста.»`;
-        clarifiedSpeech = lang === "uz"
-          ? `«Ichimlikka ${modDrink.name}, sousga ${modSauce.name.split('/')[0].trim()} bo'lsin.${revealsDetailsSpontaneously ? ` ${typeUz}. To'lov: ${payMethod.uzName}.` : ''}»`
-          : `«Напиток — ${modDrink.name}, соус — ${modSauce.name.split('/')[1]?.trim()}. ${revealsDetailsSpontaneously ? `${typeRu}. Оплата: ${payMethod.name}.` : ''}»`;
-
-      } else if (flavor === "stoplist_ask") {
-        stoppedItemAsked = pickRand(stopped);
-        const altItem = pickRand(activeMains);
-        const altQty = rollItemQty(false);
-        wantedItems.push({ item: altItem, qty: altQty });
-        needsClarification = true;
-
-        const stopSpoken = humanizeItemName(stoppedItemAsked.name, lang);
-        const altSpoken = formatSpokenQtyItem(altItem.name, altQty, lang);
-        initialSpeech = lang === "uz" ? `«Salom! ${stopSpoken} bormi?»` : `«Добрый день! У вас есть ${stopSpoken}?»`;
-        clarifiedSpeech = lang === "uz"
-          ? `«Ha mayli, unda o'rniga ${altSpoken} bering${revealsDetailsSpontaneously ? `, ${typeUzShort}. To'lov: ${payMethod.uzName}` : ''}.»`
-          : `«Понял(а), тогда вместо него ${altSpoken}${revealsDetailsSpontaneously ? `, ${typeRuShort}. Оплата: ${payMethod.name}` : ''}.»`;
-
-      } else {
-        const mainItem = pickRand(activeMains.length ? activeMains : available);
-        const mainQty = rollItemQty(false);
-        const extraItem = Math.random() < 0.7 && extras.length ? pickRand(extras) : null;
-        const extraQty = extraItem ? rollItemQty(false) : 1;
-        wantedItems.push({ item: mainItem, qty: mainQty });
-        if (extraItem) wantedItems.push({ item: extraItem, qty: extraQty });
-
-        if (mainQty === 1 && extraQty === 1 && UPSELL_BOX_MAP[mainItem.name] && extraItem && extraItem.isDrink) {
-          upsellBoxTarget = available.find(b => b.name === UPSELL_BOX_MAP[mainItem.name]) || null;
-        }
-        const mainSpoken = formatSpokenQtyItem(mainItem.name, mainQty, lang);
-        const extraSpoken = extraItem ? formatSpokenQtyItem(extraItem.name, extraQty, lang) : "";
-        initialSpeech = lang === "uz"
-          ? `«Assalomu alaykum! Menga ${mainSpoken}${extraItem ? ' va ' + extraSpoken : ''} bering${revealsDetailsSpontaneously ? `, ${typeUzShort}. To'lov: ${payMethod.uzName}` : ''}.»`
-          : `«Здравствуйте! Мне ${mainSpoken}${extraItem ? ' и ' + extraSpoken : ''}${revealsDetailsSpontaneously ? `, ${typeRuShort}. Оплата: ${payMethod.name}` : ''}.»`;
-        clarifiedSpeech = initialSpeech;
-      }
-
-      const detroitOptions = flavor === "ask_ingredients"
-        ? buildIngredientQuizChoices(lang, recipeTargetItem)
-        : buildDetroitChoices(lang, flavor, stoppedItemAsked, wantedItems[0]?.item, null, prefOptions);
-
-      const hasResolvedQuestion = !needsClarification;
-      const hasRevealedLogistics = revealsDetailsSpontaneously && hasResolvedQuestion;
-
-      const fallbackMethods = paymentsConfig.filter(p => p.id !== payMethod.id);
-      const switchPayMethod = (payMethod.id !== "cash" && fallbackMethods.length > 0 && Math.random() < 0.25)
-        ? pickRand(fallbackMethods) : null;
-
-      return {
-        seqNum, lang, profile, flavor, orderType, typeUz, typeRu, payMethod,
-        switchPayMethod, switchedPaymentDone: false,
-        cashHandedInitialized: false, cashHandedAmount: 0, cashShortageAsked: false,
-        wantedItems, stoppedItemAsked, recipeTargetItem, prefOptions, upsellBoxTarget,
-        triedUpsellBox: false, offeredSet: false, offeredDrink: false, offeredFries: false, redundantOfferCount: 0,
-        needsClarification, hasResolvedQuestion, hasRevealedLogistics, revealsDetailsSpontaneously,
-        dialogCount: 0, apologyRewarded: false,
-        initialSpeech, clarifiedSpeech, detailsSpeech,
-        fullSummaryBody: buildOrderSummaryText(wantedItems, lang, typeUz, typeRu, payMethod),
-        currentSpeech: initialSpeech,
-        detroitOptions,
-        detailsOptions: buildDetroitChoices(lang, "ask_details", null, null),
-        postOptions: buildDetroitChoices(lang, "post_clarified", null, null),
-        patienceSec: 115,
-        wrongPayStrikes: 0
-      };
-    }
-
-    function buildOrderSummaryText(wantedItems, lang, typeUz, typeRu, payMethod) {
-      const spokenList = wantedItems.map(w => formatSpokenQtyItem(w.item.name, w.qty, lang)).join(lang === "uz" ? " va " : " и ");
-      return lang === "uz" ? `${spokenList}. ${typeUz}, to'lov: ${payMethod.uzName}.` : `${spokenList}. ${typeRu}, оплата: ${payMethod.name}.`;
-    }
-
-    function buildIngredientQuizChoices(lang, targetItem) {
-      const correctRec = recipesConfig[targetItem.name];
-      const correctText = correctRec ? (correctRec[lang] || correctRec.uz) : "";
-      const isBox = !!targetItem.hasBoxMods;
-      const otherKeys = Object.keys(recipesConfig).filter(k => k !== targetItem.name && (isBox ? k.includes("BOX") : !k.includes("BOX")));
-      const fallbackKeys = Object.keys(recipesConfig).filter(k => k !== targetItem.name && !otherKeys.includes(k));
-      const pool = otherKeys.sort(() => Math.random() - 0.5).concat(fallbackKeys.sort(() => Math.random() - 0.5));
-      const distractors = pool.slice(0, 3).map(k => recipesConfig[k][lang] || recipesConfig[k].uz);
-
-      const rawOpts = [{ text: correctText, isCorrectRecipe: true }, ...distractors.map(t => ({ text: t, isCorrectRecipe: false }))].sort(() => Math.random() - 0.5);
-      const letters = ["A", "B", "C", "D"];
-      return rawOpts.map((o, idx) => ({
-        shape: letters[idx], tone: "recipe_quiz",
-        label: lang === "uz" ? `Variant ${letters[idx]}` : `Вариант ${letters[idx]}`,
-        text: o.text, isCorrectRecipe: o.isCorrectRecipe
-      }));
-    }
-
-    function buildDetroitChoices(lang, flavor, stoppedItem, mainItem, cancelOrder = null, prefOptions = null) {
-      const stopSpoken = stoppedItem ? humanizeItemName(stoppedItem.name, lang) : "";
-      const mainSpoken = mainItem ? humanizeItemName(mainItem.name, lang) : "";
-      const cancelNum = cancelOrder ? `#${cancelOrder.checkNumber}` : "";
-      const isCashCancel = !!(cancelOrder && cancelOrder.isCash);
-
-      if (lang === "uz") {
-        if (flavor === "ask_preference" && prefOptions) {
-          const s1 = humanizeItemName(prefOptions.opt1.name, "uz");
-          const s2 = humanizeItemName(prefOptions.opt2.name, "uz");
-          return [
-            { shape: "▲", tone: "pref_opt1", label: `Предложить ${prefOptions.opt1.name} (+2 бонуса)`, text: `Eng zo'r tanlov — ${s1}! Juda mazali va to'yimli, qo'shib beraymi?` },
-            { shape: "◆", tone: "pref_opt2", label: `Предложить ${prefOptions.opt2.name} (+2 бонуса)`, text: `${s2} ham juda mashhur! Shundan tayyorlab beraylikmi?` },
-            { shape: "●", tone: "neutral", label: "Сухо ответить", text: "Menyuga qarab o'zingiz tanlang." },
-            { shape: "■", tone: "rude", label: "Грубо поторопить", text: "O'ylab olib keling-da, navbatni ushlamang!" }
-          ];
-        }
-        if (flavor === "cancel_order") {
-          if (!isCashCancel) {
-            return [
-              {
-                shape: "▲", tone: "cashless_polite", label: "Вежливо объяснить и позвать менеджера (+3 бонуса)",
-                text: "Uzr, naqdsiz to'lovni (Click/Payme/Uzum/karta) kassa orqali bekor qilib bo'lmaydi. Qaytarishni rasmiylashtirish uchun hozir menejerni chaqirib beraman."
-              },
-              {
-                shape: "◆", tone: "cashless_neutral", label: "Сухо объяснить регламент (+1 бонус)",
-                text: "Naqdsiz to'lovni o'zim bekor qila olmayman, qaytarish faqat menejer yoki bank orqali amalga oshiriladi."
-              },
-              {
-                shape: "●", tone: "cashless_cash_mistake", label: "Вернуть наличными из кассы (Ошибка)",
-                text: "Xo'p, muammo yo'q, hozir kassadan naqd pul qilib qaytarib beraman."
-              },
-              {
-                shape: "■", tone: "cashless_rude", label: "Грубо отказать",
-                text: "Bilmayman, naqdsiz to'lov bekor qilinmaydi! O'zingiz karta bilan to'ladingiz — bankingizga qo'ng'iroq qiling!"
-              }
-            ];
-          }
-          const secondOption = { shape: "◆", tone: "persuade_keep", label: "Отговорить от отмены (Наличные)", text: "Kechirasiz, buyurtmangiz deyarli tayyor va issiq! Balki bekor qilmasdan olib ketarsiz?" };
-          return [
-            { shape: "▲", tone: "polite", label: "Вежливо принять возврат", text: `Albatta! Chek raqamingiz ${cancelNum} ni hozir menejer PIN-kodi orqali bekor qilib, pulingizni qaytaraman.` },
-            secondOption,
-            { shape: "●", tone: "neutral", label: "Сухо ответить", text: "Chekni bering, hozir menejer chaqirib qaytarib beraman." },
-            { shape: "■", tone: "rude", label: "Грубо отказать", text: "Bekor qilib bo'lmaydi! Oldin o'ylab olish kerak edi!" }
-          ];
-        }
-        if (flavor === "post_cancel") {
-          const postOpts = [
-            { shape: "▲", tone: "repeat", label: "Уточнить номер чека", text: "Chek raqamingizni yana bir bor tasdiqlab bering, iltimos?" },
-            { shape: "◆", tone: "apologize_wait", label: "Извиниться за ожидание", text: "Biroz kutib turing, hozir yopiq cheklardan bekor qilishni rasmiylashtiraman." },
-            { shape: "●", tone: "short_wait", label: "Попросить подождать", text: "Kuting, hozir bekor qilib pulingizni beraman." },
-            { shape: "■", tone: "rude", label: "Грубо ответить", text: "Shoshirmang, bekor qilish oson emas!" }
-          ];
-          if (isCashCancel) postOpts[1] = { shape: "◆", tone: "persuade_keep", label: "Отговорить от отмены (Наличные)", text: "Buyurtmangiz hozir chiqadi, balki bekor qilmasdan olib ketarsiz?" };
-          return postOpts;
-        }
-        if (flavor === "ask_recommend") {
-          return [
-            { shape: "▲", tone: "rec_fries_sauce", label: "Предложить фри и соусы (+бонус)", text: "Fri hamda souslar (pishloqli yoki sarimsoqli) juda mos tushadi! Qo'shib beraymi?" },
-            { shape: "◆", tone: "rec_nuggets_drink", label: "Предложить наггетсы и напиток (+бонус)", text: "Yoniga naggets va salqin ichimlik olsangiz yanada mazali bo'ladi!" },
-            { shape: "●", tone: "neutral", label: "Сухо ответить", text: "Menyudan o'zingiz tanlab ko'ring." },
-            { shape: "■", tone: "rude", label: "Грубо поторопить", text: "Men qayerdan bilay?! Tezroq ayting, orqangizda navbat bor!" }
-          ];
-        }
-        if (flavor === "post_clarified") {
-          return [
-            { shape: "▲", tone: "repeat", label: "Повторить / уточнить заказ", text: "Buyurtmangizni yana bir bor tekshirib olaymi?" },
-            { shape: "◆", tone: "apologize_wait", label: "Извиниться за ожидание", text: "Biroz kutib qolganingiz uchun uzr, hozir tezda tayyorlaymiz!" },
-            { shape: "●", tone: "short_wait", label: "Попросить подождать", text: "Biroz kuting, hozir uraman." },
-            { shape: "■", tone: "rude", label: "Грубо ответить", text: "Shoshirmang-da, ko'ryapsiz-ku bandman! Kutib turing!" }
-          ];
-        }
-        if (flavor === "ask_details") {
-          return [
-            { shape: "▲", tone: "polite", label: "Уточнить зал/с собой и оплату", text: "Shu yerda yeysizmi yoki olib ketasizmi? To'lov qanday bo'ladi?" },
-            { shape: "◆", tone: "polite_apology", label: "Вежливо уточнить детали", text: "Buyurtmangiz qabul qilindi! Shu yerdami yoki olib ketasizmi? Naqdmi yoki kartami?" },
-            { shape: "●", tone: "neutral", label: "Коротко спросить", text: "Shu yerdami, olib ketasizmi? To'lov nima?" },
-            { shape: "■", tone: "rude", label: "Грубо поторопить", text: "Olib ketasizmi yo shu yerdami, tezroq ayting!" }
-          ];
-        }
-        if (flavor === "stoplist_ask") {
-          return [
-            { shape: "▲", tone: "polite", label: "Вежливо предложить замену", text: `Kechirasiz, ${stopSpoken} hozir tugagan. O'rniga ${mainSpoken} tavsiya qilaman!` },
-            { shape: "◆", tone: "polite_apology", label: "Извиниться за ожидание", text: "Kutib qolganingiz uchun uzr! Hozir boshqa mazali variant tanlaymiz." },
-            { shape: "●", tone: "neutral", label: "Сухо ответить", text: `${stopSpoken} yo'q, boshqa narsa tanlang.` },
-            { shape: "■", tone: "rude", label: "Отругать / Нахамить", text: "Ko'rmayapsizmi yo'qligini?! Tezroq boshqasini ayting!" }
-          ];
-        }
-        return [
-          { shape: "▲", tone: "polite", label: "Уточнить по стандарту", text: "Assalomu alaykum! Qaysi ichimlik, sous va shu yerdami yoki olib ketasizmi? To'lov turi qanday?" },
-          { shape: "◆", tone: "polite_apology", label: "Вежливо поприветствовать", text: "Xush kelibsiz! Biroz kutganingiz uchun uzr, buyurtmangizni aniqlashtirib olaylik." },
-          { shape: "●", tone: "neutral", label: "Коротко спросить", text: "Ichimlik, sous va to'lov nima bo'ladi?" },
-          { shape: "■", tone: "rude", label: "Грубо поторопить", text: "Aniqroq ayting-da! Orqangizda odam ko'p!" }
-        ];
-      } else {
-        if (flavor === "ask_preference" && prefOptions) {
-          const s1 = humanizeItemName(prefOptions.opt1.name, "ru");
-          const s2 = humanizeItemName(prefOptions.opt2.name, "ru");
-          return [
-            { shape: "▲", tone: "pref_opt1", label: `Предложить ${prefOptions.opt1.name} (+2 бонуса)`, text: `Очень рекомендую ${s1} — сочный и сытный вариант! Оформить?` },
-            { shape: "◆", tone: "pref_opt2", label: `Предложить ${prefOptions.opt2.name} (+2 бонуса)`, text: `Отлично подойдёт ${s2} — гости его очень любят! Добавим?` },
-            { shape: "●", tone: "neutral", label: "Сухо ответить", text: "Посмотрите меню и выберите сами." },
-            { shape: "■", tone: "rude", label: "Грубо поторопить", text: "Определяйтесь заранее, за вами очередь!" }
-          ];
-        }
-        if (flavor === "cancel_order") {
-          if (!isCashCancel) {
-            return [
-              {
-                shape: "▲", tone: "cashless_polite", label: "Вежливо объяснить и позвать менеджера (+3 бонуса)",
-                text: "Извините, при безналичной оплате (Click/Payme/Uzum/карта) отмена через кассу недоступна. Давайте я позову менеджера для оформления возврата."
-              },
-              {
-                shape: "◆", tone: "cashless_neutral", label: "Сухо объяснить регламент (+1 бонус)",
-                text: "Безналичную оплату я сам отменить не могу, возврат делается только через менеджера или банк."
-              },
-              {
-                shape: "●", tone: "cashless_cash_mistake", label: "Вернуть наличными из кассы (Ошибка)",
-                text: "Хорошо, сейчас просто выдам вам эту сумму наличными из кассы."
-              },
-              {
-                shape: "■", tone: "cashless_rude", label: "Грубо отказать",
-                text: "Ничего не знаю, безнал не отменяется! Сами картой платили — звоните в свой банк!"
-              }
-            ];
-          }
-          const secondOption = { shape: "◆", tone: "persuade_keep", label: "Отговорить от отмены (Наличные)", text: "Извините, ваш заказ уже почти готов и горячий! Может, заберёте без отмены?" };
-          return [
-            { shape: "▲", tone: "polite", label: "Вежливо принять возврат", text: `Конечно! Сейчас оформлю возврат денег по чеку ${cancelNum} через ПИН менеджера.` },
-            secondOption,
-            { shape: "●", tone: "neutral", label: "Сухо ответить", text: "Давайте чек, сейчас оформлю возврат денег." },
-            { shape: "■", tone: "rude", label: "Грубо отказать", text: "Никаких возвратов! Надо было раньше думать!" }
-          ];
-        }
-        if (flavor === "post_cancel") {
-          const postOpts = [
-            { shape: "▲", tone: "repeat", label: "Уточнить номер чека", text: "Подтвердите, пожалуйста, ещё раз номер чека для возврата?" },
-            { shape: "◆", tone: "apologize_wait", label: "Извиниться за ожидание", text: "Секунду, открываю закрытые чеки и оформляю возврат денег!" },
-            { shape: "●", tone: "short_wait", label: "Попросить подождать", text: "Подождите, сейчас отменю чек и верну деньги." },
-            { shape: "■", tone: "rude", label: "Грубо ответить", text: "Не торопите меня с вашим возвратом!" }
-          ];
-          if (isCashCancel) postOpts[1] = { shape: "◆", tone: "persuade_keep", label: "Отговорить от отмены (Наличные)", text: "Ваш заказ уже почти готов — может, всё-таки заберёте его без отмены?" };
-          return postOpts;
-        }
-        if (flavor === "ask_recommend") {
-          return [
-            { shape: "▲", tone: "rec_fries_sauce", label: "Предложить фри и соусы (+бонус)", text: "Отлично подойдут картошка фри и соусы (сырный или чесночный)! Добавить к заказу?" },
-            { shape: "◆", tone: "rec_nuggets_drink", label: "Предложить наггетсы и напиток (+бонус)", text: "Рекомендую добавить наггетсы и прохладный напиток!" },
-            { shape: "●", tone: "neutral", label: "Сухо ответить", text: "Посмотрите меню и выберите сами." },
-            { shape: "■", tone: "rude", label: "Грубо поторопить", text: "Откуда мне знать?! Решайте быстрее!" }
-          ];
-        }
-        if (flavor === "post_clarified") {
-          return [
-            { shape: "▲", tone: "repeat", label: "Повторить / уточнить заказ", text: "Разрешите ещё раз уточнить ваш заказ?" },
-            { shape: "◆", tone: "apologize_wait", label: "Извиниться за ожидание", text: "Извините за небольшое ожидание, сейчас всё быстро оформлю!" },
-            { shape: "●", tone: "short_wait", label: "Попросить подождать", text: "Подождите секунду, сейчас пробью." },
-            { shape: "■", tone: "rude", label: "Грубо ответить", text: "Не торопите меня, видите же — я занят(а)!" }
-          ];
-        }
-        if (flavor === "ask_details") {
-          return [
-            { shape: "▲", tone: "polite", label: "Уточнить зал/с собой и оплату", text: "В зале или с собой? Чем будете оплачивать?" },
-            { shape: "◆", tone: "polite_apology", label: "Вежливо уточнить детали", text: "Принято! Подскажите, заказ в зале или с собой, и какой способ оплаты?" },
-            { shape: "●", tone: "neutral", label: "Коротко спросить", text: "В зале или с собой? Чем платите?" },
-            { shape: "■", tone: "rude", label: "Грубо поторопить", text: "Вы тут есть будете или с собой?! Быстрее!" }
-          ];
-        }
-        if (flavor === "stoplist_ask") {
-          return [
-            { shape: "▲", tone: "polite", label: "Вежливо предложить замену", text: `Извините, ${stopSpoken} сейчас на стоп-листе. Рекомендую вместо него ${mainSpoken}!` },
-            { shape: "◆", tone: "polite_apology", label: "Извиниться за ожидание", text: "Простите за ожидание! К сожалению, позиция закончилась, подберём замену?" },
-            { shape: "●", tone: "neutral", label: "Сухо ответить", text: `${stopSpoken} нет. Выбирайте другое.` },
-            { shape: "■", tone: "rude", label: "Отругать / Нахамить", text: "Нету его, не видите что ли?!" }
-          ];
-        }
-        return [
-          { shape: "▲", tone: "polite", label: "Уточнить по стандарту", text: "Здравствуйте! Подскажите напиток, соус, в зале или с собой и способ оплаты?" },
-          { shape: "◆", tone: "polite_apology", label: "Извиниться за ожидание", text: "Извините за ожидание! Давайте уточним детали заказа." },
-          { shape: "●", tone: "neutral", label: "Коротко спросить", text: "В зале или с собой? Чем платите?" },
-          { shape: "■", tone: "rude", label: "Грубо поторопить", text: "Говорите быстрее, за вами очередь!" }
-        ];
+        playSound("success");
+        closeModal();
+        showToast(`✅ Добро пожаловать, ${state.examSession.fio}!`, "success");
+        launchSelectedMode("exam");
+      } catch (e) {
+        playSound("error");
+        errEl.textContent = "Ошибка соединения с таблицей экзамена. Проверьте интернет и попробуйте снова.";
+        btn.disabled = false;
+        btn.textContent = "Проверить ID и начать";
       }
     }
 
@@ -2140,6 +1532,8 @@
       paperRemainingChecks: 10,
       paperReplacedForCurrent: false,
       sessionActive: false,
+      examSession: null,
+      lastExamPayload: null,
 
       closeShiftStep: 1,
       closeShiftCountedCash: ""
@@ -2217,6 +1611,7 @@
     function returnToLobby() {
       stopAllTimers();
       state.sessionActive = false;
+      state.examSession = null;
       document.getElementById("game-wrapper").classList.add("hidden");
       document.getElementById("game-wrapper").classList.remove("flex");
       document.getElementById("screen-lobby").classList.remove("hidden");
@@ -3798,13 +3193,44 @@
       });
       saveProfile();
 
-      if (state.mode === "exam" && window.Telegram && window.Telegram.WebApp) {
+      const isExam = state.mode === "exam";
+      const ex = state.examSession;
+      const maxScore = state.subMode === "count"
+        ? Math.max(10, state.targetParam * 10)
+        : Math.max(10, totalAttempted * 10);
+      const percent = Math.min(100, Math.round((state.score / maxScore) * 100));
+      const passThreshold = ex ? ex.passPercent : 80;
+      const passed = percent >= passThreshold;
+      const modeLabel = state.subMode === "timed" ? `Экзамен (${state.targetParam} мин)` : `Экзамен (${state.targetParam} чел.)`;
+      const mistakesText = state.mistakes.length === 0
+        ? "Ошибок нет"
+        : state.mistakes.map(m => `#${m.client}: ${m.message} (${m.penalty})`).join("; ");
+
+      if (isExam && ex) {
+        state.lastExamPayload = {
+          id: ex.id,
+          fio: ex.fio,
+          branch: ex.branch,
+          modeLabel: modeLabel,
+          score: state.score,
+          maxScore: maxScore,
+          bonusPoints: state.bonusPoints,
+          percent: percent,
+          served: state.clientsServed,
+          timeSec: state.elapsedSec,
+          mistakesText: mistakesText
+        };
+      }
+
+      if (isExam && window.Telegram && window.Telegram.WebApp) {
         try {
           window.Telegram.WebApp.sendData(JSON.stringify({
+            id: ex ? ex.id : "",
             cashier: userProfile.name,
             branch: userProfile.branch,
-            mode: state.subMode === "timed" ? `Экзамен (${state.targetParam} мин)` : `Экзамен (${state.targetParam} чел.)`,
+            mode: modeLabel,
             score: avgScore10,
+            percent: percent,
             totalPoints: totalCombined,
             clients: state.clientsServed,
             errors: state.mistakes.length
@@ -3813,8 +3239,20 @@
       }
 
       openModal(`
-        <div class="bg-[#42325c] px-4 py-3 flex justify-between"><h3 class="font-bold text-sm uppercase">🏁 Итоги смены — ${userProfile.name}</h3><button onclick="returnToLobby()">✕</button></div>
+        <div class="${isExam ? (passed ? 'bg-emerald-700' : 'bg-rose-700') : 'bg-[#42325c]'} px-4 py-3 flex justify-between">
+          <h3 class="font-bold text-sm uppercase">🏁 ${isExam ? (passed ? 'ЭКЗАМЕН СДАН' : 'ЭКЗАМЕН НЕ СДАН') : 'Итоги смены'} — ${userProfile.name}</h3>
+          <button onclick="returnToLobby()">✕</button>
+        </div>
         <div class="p-4 space-y-3 text-xs">
+          ${isExam && ex ? `
+            <div class="flex items-center justify-between bg-[#18181f] border border-white/10 rounded-lg px-3 py-2">
+              <div><span class="text-slate-400">ID:</span> <b class="text-white">${ex.id}</b></div>
+              <div><span class="text-slate-400">Результат:</span> <b class="${passed ? 'text-emerald-400' : 'text-rose-400'}">${percent}%</b> <span class="text-slate-400">(порог ${passThreshold}%)</span></div>
+            </div>
+            <div id="exam-upload-status" class="px-3 py-2 rounded-lg bg-sky-500/15 border border-sky-400/40 text-sky-200 font-semibold text-center">
+              ${EXAM_API_URL ? '⏳ Отправка результата в базу экзамена...' : 'ℹ️ Демо-режим: подключите EXAM_API_URL для записи в Google Таблицу'}
+            </div>
+          ` : ''}
           <div class="grid grid-cols-3 gap-2 text-center">
             <div class="bg-[#1e1e26] p-2.5 rounded-lg"><div class="text-[10px] text-slate-400">Основные</div><div class="text-lg font-extrabold text-emerald-400">${state.score} б.</div></div>
             <div class="bg-[#1e1e26] p-2.5 rounded-lg"><div class="text-[10px] text-purple-300">Бонусы</div><div class="text-lg font-extrabold text-purple-300">+${state.bonusPoints} б.</div></div>
@@ -3827,6 +3265,40 @@
           <button onclick="returnToLobby()" class="iiko-btn w-full py-2.5 rounded bg-emerald-600 font-bold uppercase text-white">В главное меню →</button>
         </div>
       `, "max-w-md");
+
+      if (isExam && ex && EXAM_API_URL) {
+        submitExamResultToSheet();
+      }
+    }
+
+    async function submitExamResultToSheet() {
+      const box = document.getElementById("exam-upload-status");
+      if (!state.lastExamPayload || !EXAM_API_URL) return;
+      if (box) {
+        box.className = "px-3 py-2 rounded-lg bg-sky-500/15 border border-sky-400/40 text-sky-200 font-semibold text-center";
+        box.textContent = "⏳ Отправка результата в базу экзамена...";
+      }
+      try {
+        const resp = await fetch(EXAM_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(state.lastExamPayload)
+        });
+        const res = await resp.json();
+        if (res && res.ok) {
+          if (box) {
+            box.className = "px-3 py-2 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-bold text-center";
+            box.textContent = "✅ Результат успешно записан в таблицу (готово для iSpring)!";
+          }
+        } else {
+          throw new Error((res && res.error) ? res.error : "Ошибка записи");
+        }
+      } catch (e) {
+        if (box) {
+          box.className = "px-3 py-2 rounded-lg bg-rose-500/20 border border-rose-400/50 text-rose-200 font-semibold text-center";
+          box.innerHTML = `❌ Не удалось отправить результат. <button onclick="submitExamResultToSheet()" class="underline font-bold ml-1 text-white">Повторить</button>`;
+        }
+      }
     }
 
     window.onload = function () {
@@ -3834,7 +3306,6 @@
       setInterval(updateClock, 15000);
       renderLobbyProfile();
       selectTrainType("infinite");
-      selectExamType("count");
     };
   </script>
 </body>
