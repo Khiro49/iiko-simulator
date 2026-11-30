@@ -2,47 +2,74 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>iikoFront v.9.4.6046.0 — Касса симулятор (MaxWay)</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
-    html, body {
+    html {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: #111; overflow: hidden !important;
+    }
+    body {
       margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
       font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
       background-color: #16161a;
     }
-    .iiko-btn { transition: transform 0.06s ease, filter 0.08s ease; cursor: pointer; }
-    .iiko-btn:hover { filter: brightness(1.06); }
-    .iiko-btn:active { transform: scale(0.97); filter: brightness(0.92); }
+    body.mobile-scaled {
+      position: fixed !important;
+      top: 0; left: 0;
+      margin: 0 !important; padding: 0 !important;
+      overflow: hidden !important;
+      transform-origin: top left !important;
+    }
+    body.mobile-scaled .h-screen,
+    body.mobile-scaled .min-h-screen {
+      height: 100% !important;
+      min-height: 100% !important;
+    }
+    /* Принудительно сохраняем 3-колоночную ПК-вёрстку при масштабировании на телефоне */
+    body.mobile-scaled #screen-login { flex-direction: row !important; }
+    body.mobile-scaled #screen-login > div:nth-child(1) { width: 62% !important; height: 100% !important; }
+    body.mobile-scaled #screen-login > div:nth-child(2) { width: 38% !important; height: 100% !important; }
+    body.mobile-scaled #screen-order > div.flex-1 { flex-direction: row !important; }
+    body.mobile-scaled #screen-order > div.flex-1 > div:nth-child(1) { width: 32% !important; height: 100% !important; }
+    body.mobile-scaled #screen-order > div.flex-1 > div:nth-child(2) { width: 31% !important; height: 100% !important; }
+    body.mobile-scaled #screen-order > div.flex-1 > div:nth-child(3) { width: 37% !important; height: 100% !important; }
+    body.mobile-scaled #screen-payment > div.flex-1 { flex-direction: row !important; }
+    body.mobile-scaled #screen-payment > div.flex-1 > div:nth-child(1) { width: 32% !important; height: 100% !important; }
+    body.mobile-scaled #screen-payment > div.flex-1 > div:nth-child(2) { width: 30% !important; height: 100% !important; }
+    body.mobile-scaled #screen-payment > div.flex-1 > div:nth-child(3) { width: 38% !important; height: 100% !important; }
+    body.mobile-scaled #screen-stoplist > div.flex-1 { flex-direction: row !important; }
+    body.mobile-scaled #screen-stoplist > div.flex-1 > div:nth-child(1) { width: 60% !important; height: 100% !important; }
+    body.mobile-scaled #screen-stoplist > div.flex-1 > div:nth-child(2) { width: 40% !important; height: 100% !important; }
+
+    .iiko-btn { transition: transform 0.08s ease, filter 0.12s ease; cursor: pointer; }
+    .iiko-btn:active { transform: scale(0.97); }
 
     .maxway-logo {
-      font-family: 'Inter', sans-serif; font-weight: 900; color: #f9d423;
-      line-height: 0.84; letter-spacing: -0.04em; text-transform: uppercase;
-      text-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      font-weight: 900; line-height: 0.78; letter-spacing: -0.05em;
+      color: #f9d423; text-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
 
     /* 2.5D Counter Stage */
     .stage-bg {
-      background:
-        radial-gradient(circle at 22% 15%, rgba(255, 224, 130, 0.20) 0%, transparent 45%),
-        radial-gradient(circle at 78% 12%, rgba(167, 139, 250, 0.20) 0%, transparent 48%),
-        linear-gradient(180deg, #281e36 0%, #3a2a4f 48%, #493659 78%, #261e2e 100%);
+      background: radial-gradient(circle at 22% 30%, #4b3170 0%, #2b1d42 48%, #1a1426 100%);
     }
     .counter-ledge {
-      background: linear-gradient(180deg, #e7dfd3 0%, #d4c8b8 28%, #9b8e7e 31%, #5c534c 100%);
-      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+      background: linear-gradient(180deg, #e7dfd5 0%, #c9bfb2 52%, #9e9386 100%);
+      border-top: 2px solid #f7f3ee;
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.35);
     }
     .char-actor {
-      position: absolute; bottom: 14px; transform-origin: bottom center;
-      transition: left 0.85s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.85s ease, opacity 0.55s ease;
-      pointer-events: none;
+      position: absolute; bottom: 8px; transform-origin: bottom center;
+      transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease, opacity 0.35s ease;
     }
     @keyframes walkBob {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      25% { transform: translateY(-6px) rotate(-1.8deg); }
-      75% { transform: translateY(-6px) rotate(1.8deg); }
+      50% { transform: translateY(-5px) rotate(-1.5deg); }
     }
     @keyframes idleBreathe {
       0%, 100% { transform: translateY(0px) scaleY(1); }
@@ -116,6 +143,42 @@
     }
     .pulse-detroit { animation: urgentPulse 1.5s infinite; }
   </style>
+  <script>
+    function fitDesktopLayout() {
+      const minW = 1280;
+      const minH = 720;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      if (vw < minW || vh < minH) {
+        const scale = Math.min(vw / minW, vh / minH);
+        const realW = Math.max(minW, Math.round(vw / scale));
+        const realH = Math.max(minH, Math.round(vh / scale));
+
+        document.body.classList.add('mobile-scaled');
+        document.body.style.width = realW + 'px';
+        document.body.style.height = realH + 'px';
+        document.body.style.transform = `scale(${scale})`;
+      } else {
+        document.body.classList.remove('mobile-scaled');
+        document.body.style.width = '100vw';
+        document.body.style.height = '100vh';
+        document.body.style.transform = '';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.Telegram && window.Telegram.WebApp) {
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+      }
+      fitDesktopLayout();
+    });
+
+    window.addEventListener('resize', fitDesktopLayout);
+    window.addEventListener('orientationchange', () => setTimeout(fitDesktopLayout, 250));
+  </script>
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden bg-[#16161a]">
 
@@ -127,7 +190,7 @@
       <span class="text-white font-extrabold tracking-tight">iiko</span>
       <span class="hidden sm:inline text-[#a8a8b3]">v. 9.4.6046.0</span>
       <span id="iiko-sys-datetime" class="text-[#cfcfcf]">28.11.26 &nbsp; 11:00</span>
-      
+      <button onclick="returnToLobby()" class="ml-1 px-2 py-[1px] rounded bg-[#42325c] hover:bg-[#564178] border border-purple-400/40 text-[10px] font-bold text-purple-100">
         🏠 Меню / Режимы
       </button>
       <button id="btn-finish-infinite" onclick="finishSession()" class="hidden px-2 py-[1px] rounded bg-amber-600 hover:bg-amber-500 text-[10px] font-bold text-white">
@@ -149,7 +212,7 @@
   </header>
 
   <!-- ====================================================================== -->
-  <!-- 2. DARK LAUNCH HUB / LOBBY                                             -->
+  <!-- 2. DARK LAUNCH HUB / LOBBY (RESTORED FROM YOUR PREFERRED DESIGN)       -->
   <!-- ====================================================================== -->
   <section id="screen-lobby" class="flex-1 flex items-center justify-center p-3 sm:p-5 overflow-y-auto iiko-dark-scroll bg-[radial-gradient(ellipse_at_top,_#3b265c_0%,_#18181f_70%)]">
     <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -254,26 +317,37 @@
           </button>
         </div>
 
-        <!-- EXAM (GOOGLE SHEETS INTEGRATED) -->
+        <!-- EXAM -->
         <div class="bg-[#22222a]/95 border border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-xl">
           <div class="flex items-center justify-between mb-3">
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-xl">🎓</span>
-                <h2 class="text-white font-extrabold text-base sm:text-lg">Режим: ЭКЗАМЕН (iSpring / Google Sheets)</h2>
+                <h2 class="text-white font-extrabold text-base sm:text-lg">Режим: ЭКЗАМЕН</h2>
               </div>
-              <p class="text-xs text-slate-400 mt-0.5">Вход по персональному ID из Google Таблицы. Настройки и итоги синхронизируются автоматически.</p>
+              <p class="text-xs text-slate-400 mt-0.5">Требуется логин и пароль платформы. Полная фиксация ошибок, диалогов и отчёт JSON.</p>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-400/30">🔒 По ID</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-400/30">🔒 Авторизация</span>
           </div>
 
-          <div class="bg-[#18181f] border border-emerald-500/25 rounded-xl p-3 mb-3 text-xs text-slate-300 space-y-1">
-            <div>• Параметры экзамена (количество клиентов или время) загружаются из вкладки <b>«Настройки»</b>.</div>
-            <div>• После завершения результат сразу записывается во вкладку <b>«Результаты_iSpring»</b>.</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+            <button id="exam-type-count" onclick="selectExamType('count')" class="iiko-btn p-2.5 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-left">
+              <div class="text-sm font-extrabold text-white">👥 На количество клиентов</div>
+              <div class="text-[11px] text-emerald-200/80">5 / 10 / 15 клиентов на время</div>
+            </button>
+            <button id="exam-type-timed" onclick="selectExamType('timed')" class="iiko-btn p-2.5 rounded-xl border-2 border-white/10 bg-[#18181f] text-left hover:border-white/30">
+              <div class="text-sm font-extrabold text-white">⏱ Партия на время</div>
+              <div class="text-[11px] text-slate-400">5 / 10 / 15 / 20 минут</div>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 mb-3 flex-wrap">
+            <span id="exam-param-label" class="text-xs text-slate-300 font-semibold">Количество клиентов:</span>
+            <div id="exam-param-chips" class="flex gap-1.5"></div>
           </div>
 
           <button onclick="openExamAuthModal()" class="iiko-btn w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm uppercase tracking-wide shadow-lg">
-            🔒 Ввести ID и начать экзамен →
+            🔒 Войти и начать экзамен →
           </button>
         </div>
       </div>
@@ -418,7 +492,7 @@
 
       <!-- SCREEN 2: AUTHENTIC 3-COLUMN IIKOFRONT 9.4 ORDER SCREEN -->
       <section id="screen-order" class="hidden flex-1 flex-col min-h-0 w-full bg-[#3b3b3b]">
-        <!-- Sub-Header Bar (44px) -->
+        <!-- Sub-Header Bar (44px): Red Alert OR КОММЕНТ. / Комментарий к напиткам -->
         <div class="h-[44px] flex w-full shrink-0 border-b border-[#2a2a2a] bg-white">
           <div id="sub-header-left" class="flex-1 h-full flex items-stretch overflow-hidden"></div>
           <div class="shrink-0 h-full bg-white flex items-center justify-end gap-1.5 px-2.5 border-l border-slate-200">
@@ -432,7 +506,7 @@
           </div>
         </div>
 
-        <!-- 3-Column Body -->
+        <!-- 3-Column Body: Receipt (Left) | Category Tree (Center) | Quick Menu I/II/III (Right) -->
         <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
 
           <!-- COL 1 (32%): RECEIPT -->
@@ -473,18 +547,18 @@
               </div>
             </div>
 
-            <!-- Dark Toolbar -->
+            <!-- Dark Toolbar: +  -  123  ✂  ⋮  ✕ -->
             <div class="h-[40px] bg-[#3b3b3b] grid grid-cols-6 text-white shrink-0 border-t border-[#2a2a2a]">
               <button onclick="changeSelectedQty(1)" title="Увеличить" class="iiko-btn flex items-center justify-center text-xl font-bold hover:bg-white/10">+</button>
               <button onclick="changeSelectedQty(-1)" title="Уменьшить" class="iiko-btn flex items-center justify-center text-xl font-bold hover:bg-white/10">−</button>
               <button onclick="openQtyModal()" title="Количество" class="iiko-btn flex items-center justify-center text-xs font-semibold hover:bg-white/10">123</button>
-              <button onclick="splitSelectedItem()" title="Ножницы: разделить позицию" class="iiko-btn flex items-center justify-center text-sm hover:bg-white/10">✂</button>
+              <button onclick="splitSelectedItem()" title="Ножницы: разделить позицию (без удвоения суммы)" class="iiko-btn flex items-center justify-center text-sm hover:bg-white/10">✂</button>
               <button onclick="openCommentModal(false)" title="Комментарий" class="iiko-btn flex items-center justify-center text-lg font-bold hover:bg-white/10">⋮</button>
               <button onclick="requestDeleteSelectedItem()" title="Удалить строку" class="iiko-btn flex items-center justify-center text-base hover:bg-red-600/80">✕</button>
             </div>
           </div>
 
-          <!-- COL 2 (31%): CATEGORY TREE -->
+          <!-- COL 2 (31%): CATEGORY TREE (CENTER) -->
           <div class="w-full lg:w-[31%] h-[29%] lg:h-full flex flex-col bg-[#3b3b3b] border-r border-[#2a2a2a] min-h-0">
             <div class="h-[44px] bg-[#424242] text-white grid grid-cols-5 shrink-0 border-b border-[#2a2a2a]">
               <button onclick="catNavBack()" title="Назад" class="iiko-btn flex items-center justify-center text-lg hover:bg-white/10">←</button>
@@ -504,7 +578,7 @@
             <div id="category-grid" class="flex-1 overflow-y-auto iiko-dark-scroll grid grid-cols-2 auto-rows-min content-start bg-[#3b3b3b]"></div>
           </div>
 
-          <!-- COL 3 (37%): QUICK MENU I | II | III -->
+          <!-- COL 3 (37%): QUICK MENU I | II | III (RIGHT, ALWAYS VISIBLE) -->
           <div class="w-full lg:w-[37%] h-[29%] lg:h-full flex flex-col bg-[#3b3b3b] min-h-0">
             <div class="h-[44px] bg-[#424242] grid grid-cols-3 shrink-0 border-b border-[#2a2a2a]">
               <button id="tab-btn-1" onclick="switchMenuTab(1)" class="iiko-btn font-bold text-xs sm:text-sm bg-[#dde896] text-black border-r border-[#2b2b2b]">I</button>
@@ -515,7 +589,7 @@
           </div>
         </div>
 
-        <!-- Bottom Black Panel -->
+        <!-- Authentic Bottom Black Panel -->
         <footer class="h-[48px] bg-[#161616] text-white px-3 flex items-center justify-between shrink-0 border-t border-[#2a2a2a]">
           <div class="flex items-center gap-4 sm:gap-6">
             <button onclick="switchPosScreen('service')" class="iiko-btn flex flex-col items-center justify-center text-[#d1d5db] hover:text-white px-2">
@@ -540,7 +614,7 @@
         </footer>
       </section>
 
-      <!-- SCREEN 3: IIKO PAYMENT SCREEN -->
+      <!-- SCREEN 3: AUTHENTIC IIKO PAYMENT SCREEN (ОПЛАТА ЗАКАЗА #...) -->
       <section id="screen-payment" class="hidden flex-1 flex-col min-h-0 w-full bg-[#3b3b3b]">
         <div class="h-[44px] bg-white px-4 flex items-center justify-between border-b border-[#cccccc] shrink-0">
           <div>
@@ -551,6 +625,7 @@
         </div>
 
         <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
+          <!-- Left: Receipt -->
           <div class="w-full lg:w-[32%] h-[26%] lg:h-full bg-white flex flex-col border-r border-[#2a2a2a] min-h-0">
             <div id="pay-receipt-list" class="flex-1 overflow-y-auto iiko-scroll p-2.5 divide-y divide-slate-100 text-xs"></div>
             <div class="border-t border-slate-300 text-xs shrink-0">
@@ -559,6 +634,7 @@
             </div>
           </div>
 
+          <!-- Center: Payment Lines & Change Summary -->
           <div class="w-full lg:w-[30%] h-[28%] lg:h-full bg-[#444444] text-white flex flex-col border-r border-[#2a2a2a] min-h-0">
             <div class="px-3 py-2 bg-[#3a3a3a] border-b border-[#2b2b2b] flex justify-between items-center text-sm">
               <span class="text-slate-300">К ОПЛАТЕ:</span>
@@ -575,6 +651,7 @@
             </div>
           </div>
 
+          <!-- Right: Payment Methods + 0 Sum Display + Numpad -->
           <div class="w-full lg:w-[38%] flex-1 flex flex-col bg-[#3b3b3b] min-h-0">
             <div class="grid grid-cols-4 h-[48px] shrink-0 border-b border-[#222]">
               <button onclick="selectPayGroup('cash')" id="ptab-cash" class="iiko-btn flex flex-col items-center justify-center text-[10px] font-bold bg-[#dde896] text-[#111] border-r border-[#2a2a2a]"><span>💵</span><span>НАЛИЧНЫЕ</span></button>
@@ -628,7 +705,7 @@
         </footer>
       </section>
 
-      <!-- SCREEN 4: 4-COLUMN IIKO SERVICE MENU (≡) -->
+      <!-- SCREEN 4: AUTHENTIC 4-COLUMN IIKO SERVICE MENU (≡) -->
       <section id="screen-service" class="hidden flex-1 flex-col min-h-0 w-full bg-[#3f3f3f]">
         <div class="h-[42px] bg-white px-4 flex items-center justify-between border-b border-[#ccc] shrink-0">
           <span class="text-xs font-bold text-slate-500 uppercase">Сервисное меню iikoFront</span>
@@ -637,6 +714,7 @@
 
         <div class="flex-1 overflow-y-auto iiko-scroll p-3 sm:p-4">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-3 max-w-6xl mx-auto">
+            <!-- Col 1: Cashier + Documents -->
             <div class="md:col-span-3 space-y-3">
               <div class="shadow">
                 <div class="bg-[#7b4f9d] text-white p-3">
@@ -658,6 +736,7 @@
               </div>
             </div>
 
+            <!-- Col 2: ГОСТИ -->
             <div class="md:col-span-2">
               <div class="shadow">
                 <div class="bg-[#5689b8] text-white p-2 text-center font-bold text-xs uppercase">ГОСТИ</div>
@@ -667,6 +746,7 @@
               </div>
             </div>
 
+            <!-- Col 3: СЕРВИС -->
             <div class="md:col-span-2">
               <div class="shadow">
                 <div class="bg-[#239688] text-white p-2 text-center font-bold text-xs uppercase">СЕРВИС</div>
@@ -678,6 +758,7 @@
               </div>
             </div>
 
+            <!-- Col 4: КАССА -->
             <div class="md:col-span-5">
               <div class="shadow">
                 <div class="bg-[#1fa091] text-white p-3">
@@ -713,7 +794,7 @@
         </footer>
       </section>
 
-      <!-- SCREEN 5: OPEN / CLOSED ORDERS -->
+      <!-- SCREEN 5: OPEN / CLOSED ORDERS (ОТКРЫТЫЕ И ЗАКРЫТЫЕ ЗАКАЗЫ) -->
       <section id="screen-orders" class="hidden flex-1 flex-col min-h-0 w-full bg-[#3f3f3f]">
         <div class="h-[44px] bg-white flex items-stretch justify-between border-b border-[#ccc] shrink-0">
           <div class="flex items-stretch pl-2">
@@ -745,7 +826,7 @@
         </footer>
       </section>
 
-      <!-- SCREEN 6: STOP-LIST EDITOR -->
+      <!-- SCREEN 6: AUTHENTIC STOP-LIST EDITOR (РЕДАКТИРОВАНИЕ СТОП-ЛИСТА) -->
       <section id="screen-stoplist" class="hidden flex-1 flex-col min-h-0 w-full bg-[#3f3f3f]">
         <div class="h-[46px] bg-white px-4 flex items-center justify-between border-b border-[#ccc] shrink-0">
           <div>
@@ -792,7 +873,7 @@
         <footer id="close-shift-footer" class="h-[50px] bg-[#161616] text-white px-4 flex items-center justify-between shrink-0"></footer>
       </section>
 
-      <!-- DETROIT: BECOME HUMAN DIALOGUE OVERLAY -->
+      <!-- DETROIT: BECOME HUMAN DIALOGUE OVERLAY (RESTORED FROM YOUR DESIGN) -->
       <div id="detroit-overlay" class="hidden fixed inset-0 z-[55] bg-black/55 flex items-center justify-center p-3">
         <div class="detroit-panel rounded-2xl w-full max-w-2xl p-5 text-white">
           <div class="flex items-center justify-between border-b border-sky-500/30 pb-2.5 mb-3">
@@ -818,11 +899,9 @@
 
   <script>
     /* ==========================================================================
-       1. CONSTANTS, GOOGLE SHEETS API, BRANCHES, ACHIEVEMENTS & REAL MAXWAY MENU
+       1. CONSTANTS, BRANCHES, ACHIEVEMENTS & REAL MAXWAY MENU (MAPPED TO FAMILIES)
        ========================================================================== */
-    const PROFILE_STORAGE_KEY = "maxway_iiko_profile_v6";
-    const EXAM_API_URL = "https://script.google.com/macros/s/AKfycbzGSWI7ecC9G-Usbrx-HMRBmBtrmxinvl4cbyIfh-NtfNZoF2CCLIwNi09vPlb_05o0/exec";
-
+    const PROFILE_STORAGE_KEY = "maxway_iiko_profile_v7";
     const BRANCHES = [
       "Касса симулятор",
       "MW01-UNIVERSAM",
@@ -935,6 +1014,7 @@
       };
 
       const rawCategories = [
+        // KUXNYA
         { root: "KUXNYA", cat: "BURGERLAR", icon: "🍔", box: false, list: [
           ["BIGBURGER", 55000], ["CHIZBURGER", 36000], ["DONAR BURGER", 32000], ["DONAR BURGER TOVUQLI", 27000], ["GAMBURGER", 34000]
         ]},
@@ -989,6 +1069,8 @@
         { root: "KUXNYA", cat: "LAZZA STAFF", icon: "👨‍🍳", box: false, list: [
           ["LAVASH ORIGINAL LAZZA STAFF", 22000], ["SENDVICH LAZZA STAFF", 18000], ["GAMBURGER LAZZA STAFF", 18000]
         ]},
+
+        // BAR
         { root: "BAR", cat: "QAYNOQLI ICHIMLIKLAR", icon: "☕", box: false, list: [
           ["AMERIKANO M", 13000], ["KAPUCHINO M", 17000], ["KO'K CHOY", 5000], ["LATTE M", 17000],
           ["LIMON CHOY", 8000], ["QORA CHOY", 5000]
@@ -1002,6 +1084,8 @@
           ["FUSE TEA LIMON 0.5", 12000], ["FUSE TEA MANGO ANANAS 0.5", 12000],
           ["FUSE TEA MANGO ROMASHKA 0.5", 12000], ["FUSE TEA PERSIK 0.5", 12000], ["MOXITO", 15000]
         ]},
+
+        // DESERTLAR, AKSIYA, УСЛУГИ, BIR MARTALIK
         { root: "DESERTLAR", cat: "DESERTLAR", icon: "🍩", box: false, list: [
           ["DONAT KARAMEL", 20000], ["DONAT QULUPNAYLI", 20000], ["DONAT YONG'OQLI", 20000],
           ["ROJOK PLOMBIR", 4000], ["SAN-SEBASTIAN", 25000], ["STAKANCHIK PLOMBIR", 10000],
@@ -1042,6 +1126,7 @@
       return { modifiers, items };
     }
 
+    // Authentic 3x8 Quick Grids I / II / III matched to our current menu items
     const QUICK_TAB_NAMES = {
       1: [
         "MAXI BOX POPULYARNIY", "KLAB SENDVICH FRI", "LONGER",
@@ -1240,10 +1325,9 @@
     }
 
     /* ==========================================================================
-       3. LOBBY MODE SELECTION & GOOGLE SHEETS EXAM AUTH
+       3. LOBBY MODE SELECTION & EXAM AUTH
        ========================================================================== */
     const lobbySelection = { trainType: "infinite", trainParam: 5, examType: "count", examParam: 5 };
-    let verifiedExamSession = null;
 
     function selectTrainType(type) {
       playSound("click");
@@ -1272,124 +1356,70 @@
       }
     }
 
+    function selectExamType(type) {
+      playSound("click");
+      lobbySelection.examType = type;
+      ["count", "timed"].forEach(t => {
+        const el = document.getElementById("exam-type-" + t);
+        el.className = t === type
+          ? "iiko-btn p-2.5 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-left"
+          : "iiko-btn p-2.5 rounded-xl border-2 border-white/10 bg-[#18181f] text-left hover:border-white/30";
+      });
+      const opts = type === "timed" ? [5, 10, 15, 20] : [5, 10, 15];
+      if (!opts.includes(lobbySelection.examParam)) lobbySelection.examParam = opts[0];
+      document.getElementById("exam-param-label").textContent = type === "timed" ? "Время экзамена (мин):" : "Количество клиентов:";
+      document.getElementById("exam-param-chips").innerHTML = opts.map(v => `
+        <button onclick="setLobbyParam('exam', ${v})" class="iiko-btn px-3 py-1 rounded-lg text-xs font-bold ${lobbySelection.examParam === v ? 'bg-emerald-500 text-white' : 'bg-[#18181f] text-slate-300 border border-white/15'}">
+          ${v} ${type === 'timed' ? 'мин' : 'чел.'}
+        </button>
+      `).join("");
+    }
+
     function setLobbyParam(kind, val) {
       playSound("click");
       if (kind === "train") { lobbySelection.trainParam = val; selectTrainType(lobbySelection.trainType); }
+      else { lobbySelection.examParam = val; selectExamType(lobbySelection.examType); }
     }
 
     function openExamAuthModal() {
       playSound("click");
-      verifiedExamSession = null;
       openModal(`
         <div class="bg-emerald-700 px-4 py-3 flex items-center justify-between">
-          <h3 class="font-bold text-sm uppercase">🔒 Вход на экзамен по ID</h3>
+          <h3 class="font-bold text-sm uppercase">🔒 Авторизация на экзамен</h3>
           <button onclick="closeModal()" class="text-white text-lg">✕</button>
         </div>
         <div class="p-4 space-y-3 text-xs">
           <div>
-            <label class="block text-slate-400 font-bold uppercase text-[10px] mb-1">Персональный ID участника (из Google Таблицы)</label>
-            <div class="flex gap-2">
-              <input id="exam-auth-id" type="text" value="${userProfile.examId || ''}" placeholder="Например: MW-001" onkeydown="if(event.key==='Enter') verifyExamParticipantId()" class="flex-1 px-3 py-2 rounded bg-[#18181f] border border-slate-600 text-white text-sm font-bold uppercase" />
-              <button id="btn-check-id" onclick="verifyExamParticipantId()" class="iiko-btn px-3.5 py-2 rounded bg-sky-600 hover:bg-sky-500 font-bold text-white uppercase">Проверить</button>
-            </div>
+            <label class="block text-slate-400 font-bold uppercase text-[10px] mb-1">Логин / Имя сотрудника</label>
+            <input id="exam-auth-login" type="text" value="${userProfile.examLogin || userProfile.name}" class="w-full px-3 py-2 rounded bg-[#18181f] border border-slate-600 text-white text-sm" />
           </div>
-          <div id="exam-participant-card" class="hidden bg-[#18181f] border border-emerald-500/40 rounded-xl p-3 space-y-1"></div>
+          <div>
+            <label class="block text-slate-400 font-bold uppercase text-[10px] mb-1">Пароль (демо: 1234)</label>
+            <input id="exam-auth-pass" type="password" value="1234" class="w-full px-3 py-2 rounded bg-[#18181f] border border-slate-600 text-white text-sm" />
+          </div>
           <div id="exam-auth-err" class="text-red-400 font-semibold min-h-[14px]"></div>
           <div class="flex justify-end gap-2 pt-1">
             <button onclick="closeModal()" class="iiko-btn px-4 py-2 rounded bg-[#444] font-bold uppercase">Отмена</button>
-            <button id="btn-start-verified-exam" onclick="startVerifiedExam()" disabled class="iiko-btn px-5 py-2 rounded bg-emerald-600 disabled:opacity-40 hover:bg-emerald-500 font-bold uppercase text-white">Начать экзамен →</button>
+            <button onclick="submitExamAuth()" class="iiko-btn px-5 py-2 rounded bg-emerald-600 hover:bg-emerald-500 font-bold uppercase text-white">Войти и начать</button>
           </div>
         </div>
-      `, "max-w-md");
+      `, "max-w-sm");
     }
 
-    async function verifyExamParticipantId() {
-      const idInput = document.getElementById("exam-auth-id");
-      const errEl = document.getElementById("exam-auth-err");
-      const cardEl = document.getElementById("exam-participant-card");
-      const startBtn = document.getElementById("btn-start-verified-exam");
-      const checkBtn = document.getElementById("btn-check-id");
-
-      const participantId = (idInput.value || "").trim().toUpperCase();
-      if (!participantId) {
-        errEl.textContent = "Введите ваш персональный ID!";
+    function submitExamAuth() {
+      const login = document.getElementById("exam-auth-login").value.trim();
+      const pass = document.getElementById("exam-auth-pass").value.trim();
+      if (!login || pass.length < 4) {
+        playSound("error");
+        document.getElementById("exam-auth-err").textContent = "Введите логин и пароль (1234)";
         return;
       }
-
-      errEl.textContent = "";
-      cardEl.classList.add("hidden");
-      startBtn.disabled = true;
-      checkBtn.disabled = true;
-      checkBtn.textContent = "Проверка...";
-
-      try {
-        const res = await fetch(`${EXAM_API_URL}?action=verify&id=${encodeURIComponent(participantId)}`);
-        const data = await res.json();
-
-        if (!data.ok) {
-          playSound("error");
-          errEl.textContent = data.error || "ID не найден в Google Таблице";
-          return;
-        }
-
-        verifiedExamSession = {
-          id: data.id || participantId,
-          fullName: data.fio || participantId,
-          branch: data.branch || userProfile.branch,
-          attemptsUsed: Number(data.usedAttempts || 0),
-          maxAttempts: Number(data.maxAttempts || 1),
-          examType: data.examType === "timed" ? "timed" : "count",
-          examParam: Number(data.examParam || 10),
-          passPercent: Number(data.passPercent || 80),
-          examTitle: data.examTitle || "Экзамен MaxWay"
-        };
-
-        playSound("success");
-        cardEl.classList.remove("hidden");
-        cardEl.innerHTML = `
-          <div class="text-emerald-400 font-extrabold">✅ ${verifiedExamSession.examTitle}</div>
-          <div>ФИО: <b class="text-white">${verifiedExamSession.fullName}</b></div>
-          <div>Филиал: <b class="text-amber-300">${verifiedExamSession.branch}</b> • Попытка: <b>${verifiedExamSession.attemptsUsed + 1} / ${verifiedExamSession.maxAttempts}</b></div>
-          <div>Режим: <b>${verifiedExamSession.examType === 'timed' ? verifiedExamSession.examParam + ' мин' : verifiedExamSession.examParam + ' клиентов'}</b> • Проходной балл: <b>${verifiedExamSession.passPercent}%</b></div>
-        `;
-        startBtn.disabled = false;
-      } catch (e) {
-        playSound("error");
-        errEl.textContent = "Ошибка связи с Google Таблицей: " + e.message;
-      } finally {
-        checkBtn.disabled = false;
-        checkBtn.textContent = "Проверить";
-      }
-    }
-
-    function startVerifiedExam() {
-      if (!verifiedExamSession) return;
-      userProfile.examId = verifiedExamSession.id;
-      userProfile.examLogin = verifiedExamSession.fullName;
-      userProfile.name = verifiedExamSession.fullName;
-      if (verifiedExamSession.branch) userProfile.branch = verifiedExamSession.branch;
+      userProfile.examLogin = login;
+      userProfile.name = login;
       saveProfile();
-
-      lobbySelection.examType = verifiedExamSession.examType;
-      lobbySelection.examParam = verifiedExamSession.examParam;
-
       playSound("success");
       closeModal();
       launchSelectedMode("exam");
-    }
-
-    async function sendExamResultToSheet(payload) {
-      try {
-        await fetch(EXAM_API_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        showToast("☁️ Результат экзамена отправлен в Google Таблицу!", "success");
-      } catch (e) {
-        showToast("⚠️ Не удалось отправить результат в Google Таблицу: " + e.message, "warn");
-      }
     }
 
     /* ==========================================================================
@@ -1589,6 +1619,7 @@
     }
 
     function generateRandomizedCustomer(seqNum) {
+      // Редкая частота отмен: минимум 8 обычных клиентов подряд, затем ~11% (1 из 9-10)
       const uncancelledOrders = (state.closedOrders || []).filter(o => !o.cancelled);
       const canCancel = state.clientsSinceLastCancel >= 8;
       if (uncancelledOrders.length > 0 && canCancel && Math.random() < 0.11) {
@@ -1655,6 +1686,7 @@
       const recipeItems = available.filter(i => recipesConfig[i.name]);
       const upsellMains = available.filter(i => UPSELL_BOX_MAP[i.name] && available.some(b => b.name === UPSELL_BOX_MAP[i.name]));
 
+      // Every 3rd-4th customer (~30%) focuses on Club Sandwich / Klabjon
       const isClubFocused = Math.random() < 0.30;
       const clubMains = mains.filter(i => /KLAB/.test(i.name));
       const clubBoxes = boxes.filter(i => /KLAB|TRADITSIYA|SENDVICH/.test(i.name));
@@ -2071,6 +2103,7 @@
         { num: 181, time: "10:42", type: "С собой", items: [{ uid: "o1", item: menuConfig.items.find(i => i.name === "STAKAN 350ML") || menuConfig.items[0], qty: 1, mods: null, comment: "" }], total: 1000 }
       ],
 
+      // iikoFront 9.4 Navigation
       activeTab: 1,
       catPath: [],
       stopCatPath: [],
@@ -2081,11 +2114,13 @@
       selectedUid: null,
       alertDismissed: false,
 
+      // Payment Screen State
       payGroup: "cash",
       activePaymentMethod: "cash",
       payInputStr: "0",
       paymentLines: [],
 
+      // Customers & Timers
       activeCustomer: null,
       queueProfiles: [],
       currentMood: "happy",
@@ -2410,15 +2445,18 @@
       playSound("click");
       document.getElementById("detroit-client-quote").textContent = `${c.profile.name}: ${c.currentSpeech}`;
       const grid = document.getElementById("detroit-choices-grid");
+      const opts = getActiveDetroitOptions(c);
       const toneStyles = {
         recipe_quiz: "border-slate-500/60 bg-slate-800/80 hover:bg-slate-700/90 text-slate-100",
         polite: "border-emerald-400/60 bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-100",
         cashless_polite: "border-emerald-400/60 bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-100",
         rec_fries_sauce: "border-emerald-400/60 bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-100",
+        pref_opt1: "border-emerald-400/60 bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-100",
         repeat: "border-emerald-400/60 bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-100",
         polite_apology: "border-sky-400/60 bg-sky-500/10 hover:bg-sky-500/25 text-sky-100",
         cashless_neutral: "border-sky-400/60 bg-sky-500/10 hover:bg-sky-500/25 text-sky-100",
         rec_nuggets_drink: "border-sky-400/60 bg-sky-500/10 hover:bg-sky-500/25 text-sky-100",
+        pref_opt2: "border-sky-400/60 bg-sky-500/10 hover:bg-sky-500/25 text-sky-100",
         apologize_wait: "border-sky-400/60 bg-sky-500/10 hover:bg-sky-500/25 text-sky-100",
         persuade_keep: "border-purple-400/70 bg-purple-500/15 hover:bg-purple-500/30 text-purple-100",
         offer_set: "border-amber-400/80 bg-amber-500/15 hover:bg-amber-500/30 text-amber-100 sm:col-span-2",
@@ -2430,29 +2468,34 @@
         rude: "border-red-500/70 bg-red-500/15 hover:bg-red-500/30 text-red-100",
         cashless_rude: "border-red-500/70 bg-red-500/15 hover:bg-red-500/30 text-red-100"
       };
-      const opts = getActiveDetroitOptions(c);
+
       grid.innerHTML = opts.map((opt, idx) => `
-        <button onclick="chooseDetroitOption(${idx})" class="detroit-choice text-left p-3 rounded-xl border ${toneStyles[opt.tone] || toneStyles.neutral}">
-          <div class="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider opacity-85 mb-1">
-            <span>${opt.shape}</span>
-            <span>${opt.label}</span>
+        <button type="button" onclick="selectDetroitChoice(${idx})" class="detroit-choice text-left p-3 rounded-xl border ${toneStyles[opt.tone] || toneStyles.neutral}">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs font-black px-1.5 py-0.5 rounded bg-black/30">${opt.shape}</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-wide opacity-90">${opt.label}</span>
           </div>
-          <div class="text-xs leading-snug">«${opt.text}»</div>
+          <div class="text-xs leading-snug opacity-95">«${opt.text}»</div>
         </button>
       `).join("");
+
       document.getElementById("detroit-overlay").classList.remove("hidden");
     }
 
     function closeDetroitDialogue() {
-      document.getElementById("detroit-overlay").classList.add("hidden");
+      const ov = document.getElementById("detroit-overlay");
+      if (ov) ov.classList.add("hidden");
     }
 
-    function chooseDetroitOption(idx) {
+    function selectDetroitChoice(idx) {
       const c = state.activeCustomer;
       if (!c) return;
-      const opt = getActiveDetroitOptions(c)[idx];
-      if (!opt) return;
+      const opts = getActiveDetroitOptions(c);
+      const opt = opts[idx];
       closeDetroitDialogue();
+      if (!opt) return;
+
+      c.dialogCount += 1;
 
       if (opt.tone === "rude" || opt.tone === "cashless_rude") {
         playSound("error");
@@ -2520,37 +2563,31 @@
           c.redundantOfferCount += 1;
           const pen = Math.min(5, 1 + c.redundantOfferCount);
           state.currentClientPoints = Math.max(0, state.currentClientPoints - pen);
-          state.mistakes.push({ client: c.seqNum, message: "Повторное предложение сета / бокса", penalty: -pen });
+          state.mistakes.push({ client: c.seqNum, message: "Повторное предложение сета", penalty: -pen });
           updateActiveCustomerMood("impatient");
-          c.currentSpeech = c.lang === "uz"
-            ? "«Men allaqachon boks tanladim-ku! E'tiborliroq bo'ling!»"
-            : "«Я же уже выбрал(а) бокс! Будьте внимательнее!»";
+          c.currentSpeech = c.lang === "uz" ? "«Set haqida aytdingiz-ku!»" : "«Вы же уже предлагали сет!»";
           updateStageTelemetry();
           updateCustomerHUD(true);
           return showToast(`⚠️ Невнимательность! (−${pen} б.)`, "error");
         }
         c.offeredSet = true;
-        c.triedUpsellBox = true;
-        const match = findMatchingSetForCustomer(c);
-        if (match && match.box && Math.random() < 0.65) {
+        const setMatch = findMatchingSetForCustomer(c);
+        if (setMatch && setMatch.box && Math.random() < 0.65) {
           playSound("success");
-          const modDrink = pickRand(menuConfig.modifiers.drink).name;
           const modSauce = pickRand(menuConfig.modifiers.sauce).name;
-          if (match.matchedEntry) {
-            c.wantedItems = c.wantedItems.filter(w => w !== match.matchedEntry && !w.item.isDrink && !/\bFRI\b/i.test(w.item.name));
-          }
-          c.wantedItems.unshift({ item: match.box, qty: 1, mods: { drink: modDrink, sauce: modSauce } });
+          const modDrink = pickRand(menuConfig.modifiers.drink).name;
+          c.wantedItems = [{ item: setMatch.box, qty: 1, mods: { sauce: modSauce, drink: modDrink } }];
           c.fullSummaryBody = buildOrderSummaryText(c.wantedItems, c.lang, c.typeUz, c.typeRu, c.payMethod);
           c.currentSpeech = c.lang === "uz"
-            ? `«Zo'r fikr! Unda ${humanizeItemName(match.box.name, "uz")} (${modDrink}, ${modSauce.split('/')[0].trim()}) bering!»`
-            : `«Отличная идея! Давайте тогда ${humanizeItemName(match.box.name, "ru")} (${modDrink}, ${modSauce.split('/')[1]?.trim()})!»`;
+            ? `«Zo'r taklif! Unda ${humanizeItemName(setMatch.box.name, "uz")} bering. Ichimlikka ${modDrink}, sousga ${modSauce.split('/')[0].trim()}.»`
+            : `«Отличное предложение! Тогда ${humanizeItemName(setMatch.box.name, "ru")}. Напиток — ${modDrink}, соус — ${modSauce.split('/')[1]?.trim()}.»`;
           state.bonusPoints += 3;
           unlockAchievement("upsell_master");
           updateStageTelemetry();
           updateCustomerHUD(true);
-          showToast(`🚀 Переведено в сет: ${match.box.name} (+3 бонуса)`, "success");
+          showToast(`🚀 Допродажа! Клиент перешёл на ${setMatch.box.name} (+3 бонуса)`, "success");
         } else {
-          c.currentSpeech = c.lang === "uz" ? "«Yo'q, rahmat, o'zim aytganim yetarli.»" : "«Нет, спасибо, оставьте как я заказал(а).»";
+          c.currentSpeech = c.lang === "uz" ? "«Yo'q, rahmat, oddiy buyurtmam qolsin.»" : "«Нет, спасибо, оставьте обычный заказ.»";
           updateCustomerHUD(true);
         }
         return;
@@ -2686,6 +2723,7 @@
         return;
       }
 
+      // Standard progression
       if (opt.tone === "polite" || opt.tone === "polite_apology") {
         playSound("success");
         state.patienceLeft = Math.min(c.patienceSec, state.patienceLeft + 15);
@@ -3015,6 +3053,7 @@
       renderSubHeaderBar(); renderReceipt();
     }
 
+    /* Authentic iikoFront Scissors (✂): splits row without doubling receipt total */
     function splitSelectedItem() {
       const idx = state.items.findIndex(x => x.uid === state.selectedUid);
       if (idx === -1) return showToast("Выберите строку в чеке для разделения (✂)", "warn");
@@ -3060,8 +3099,23 @@
     }
 
     /* ==========================================================================
-       11. IIKO PAYMENT SCREEN, CHANGE VALIDATION & COMPLETION
+       11. AUTHENTIC IIKO PAYMENT SCREEN, CHANGE VALIDATION & COMPLETION
        ========================================================================== */
+    function initCustomerCashHanded(c, due) {
+      if (!c || c.payMethod.id !== "cash" || c.cashHandedInitialized) return "";
+      c.cashHandedInitialized = true;
+      const bills = [10000, 20000, 50000, 100000, 200000];
+      if (Math.random() < 0.25 && due > 15000) {
+        c.cashHandedAmount = Math.max(5000, Math.floor((due * 0.75) / 5000) * 5000);
+      } else {
+        c.cashHandedAmount = bills.find(b => b > due) || (Math.ceil((due + 5000) / 10000) * 10000);
+      }
+      const diff = due - c.cashHandedAmount;
+      return diff > 0
+        ? (c.lang === "uz" ? `Mana ${formatUZS(c.cashHandedAmount)} naqd pul.` : `Вот ${formatUZS(c.cashHandedAmount)} наличными.`)
+        : (c.lang === "uz" ? `Mana ${formatUZS(c.cashHandedAmount)} naqd pul, qaytimini berasiz.` : `Вот ${formatUZS(c.cashHandedAmount)} наличными, дайте сдачу.`);
+    }
+
     function goToPaymentScreen() {
       if (state.items.length === 0) return showToast("Добавьте хотя бы одно блюдо в чек!", "warn");
       playSound("click");
@@ -3072,19 +3126,11 @@
 
       const c = state.activeCustomer;
       if (c && c.payMethod.id === "cash" && !c.cashHandedInitialized) {
-        c.cashHandedInitialized = true;
-        const due = getReceiptTotal();
-        const bills = [10000, 20000, 50000, 100000, 200000];
-        if (Math.random() < 0.25 && due > 15000) {
-          c.cashHandedAmount = Math.max(5000, Math.floor((due * 0.75) / 5000) * 5000);
-        } else {
-          c.cashHandedAmount = bills.find(b => b > due) || (Math.ceil((due + 5000) / 10000) * 10000);
+        const cashPhrase = initCustomerCashHanded(c, getReceiptTotal());
+        if (cashPhrase) {
+          c.currentSpeech = `«${cashPhrase}»`;
+          updateCustomerHUD(true);
         }
-        const diff = due - c.cashHandedAmount;
-        c.currentSpeech = diff > 0
-          ? (c.lang === "uz" ? `«Mana ${formatUZS(c.cashHandedAmount)} naqd pul.»` : `«Вот ${formatUZS(c.cashHandedAmount)} наличными.»`)
-          : (c.lang === "uz" ? `«Mana ${formatUZS(c.cashHandedAmount)} naqd pul, qaytimini berasiz.»` : `«Вот ${formatUZS(c.cashHandedAmount)} наличными, дайте сдачу.»`);
-        updateCustomerHUD(true);
       }
       switchPosScreen("payment");
     }
@@ -3207,6 +3253,9 @@
 
       const badge = document.getElementById("pay-cash-helper-badge");
       const c = state.activeCustomer;
+      if (c && c.payMethod.id === "cash" && !c.cashHandedInitialized && due > 0) {
+        initCustomerCashHanded(c, due);
+      }
       if (c && c.payMethod.id === "cash" && c.cashHandedAmount > 0) {
         const shortage = due - c.cashHandedAmount;
         badge.classList.remove("hidden");
@@ -3249,6 +3298,7 @@
         if (c.flavor === "cancel_order") return showToast(`Этот клиент просит отменить чек #${c.targetCancelOrder.checkNumber} через Меню (≡) → Закрытые заказы!`, "error");
         if (c.payMethod.id === "cash" && c.cashHandedAmount < due && !c.cashShortageAsked) return showToast("У клиента не хватает денег — попросите доплатить!", "error");
 
+        // Strict Cash Change Check: if client gave 70 000 for 60 000 order, cashier must enter 70 000 to give 10 000 change!
         if (c.payMethod.id === "cash" && c.cashHandedAmount > due && paid < c.cashHandedAmount) {
           playSound("error");
           const expectedChange = c.cashHandedAmount - due;
@@ -3269,9 +3319,14 @@
           c.payMethod = c.switchPayMethod;
           state.paymentLines = [];
           state.payInputStr = "0";
-          c.currentSpeech = c.lang === "uz"
-            ? `«Iye, ${oldName} ishlamay qoldi! ${c.payMethod.uzName} orqali to'lasam bo'ladimi?»`
-            : `«Ой, через ${oldName} не проходит! Можно оплатить через ${c.payMethod.name}?»`;
+          let switchText = c.lang === "uz"
+            ? `Iye, ${oldName} ishlamay qoldi! ${c.payMethod.uzName} orqali to'lasam bo'ladimi?`
+            : `Ой, через ${oldName} не проходит! Можно оплатить через ${c.payMethod.name}?`;
+          if (c.payMethod.id === "cash") {
+            const cashPhrase = initCustomerCashHanded(c, due);
+            if (cashPhrase) switchText += " " + cashPhrase;
+          }
+          c.currentSpeech = `«${switchText}»`;
           updateCustomerHUD(true);
           renderPaymentScreen();
           return showToast(`⚠️ Сбой ${oldName}! Переключите на ${c.payMethod.name}`, "warn");
@@ -3723,8 +3778,6 @@
       closeDetroitDialogue();
 
       const totalAttempted = state.clientsServed + state.clientsFailed;
-      const maxPossibleScore = Math.max(10, totalAttempted * 10);
-      const scorePercent = totalAttempted > 0 ? Math.min(100, Math.round((state.score / maxPossibleScore) * 100)) : 0;
       const avgScore10 = totalAttempted > 0 ? +(state.score / totalAttempted).toFixed(1) : 0;
       const totalCombined = state.score + state.bonusPoints;
       const avgSec = state.clientsServed > 0 ? Math.round(state.elapsedSec / state.clientsServed) : 0;
@@ -3745,37 +3798,23 @@
       });
       saveProfile();
 
-      let examStatusHtml = "";
-      if (state.mode === "exam" && verifiedExamSession) {
-        const passed = scorePercent >= verifiedExamSession.passPercent && totalAttempted > 0;
-        examStatusHtml = `
-          <div class="p-2.5 rounded-lg border ${passed ? 'bg-emerald-900/40 border-emerald-500 text-emerald-200' : 'bg-red-900/40 border-red-500 text-red-200'} font-bold text-center">
-            ${passed ? '✅ ЭКЗАМЕН СДАН' : '❌ ЭКЗАМЕН НЕ СДАН'} (${scorePercent}% / порог ${verifiedExamSession.passPercent}%)
-          </div>
-        `;
-        sendExamResultToSheet({
-          id: verifiedExamSession.id,
-          fio: verifiedExamSession.fullName,
-          branch: verifiedExamSession.branch,
-          modeLabel: verifiedExamSession.examType === "timed"
-            ? `Экзамен (${verifiedExamSession.examParam} мин)`
-            : `Экзамен (${verifiedExamSession.examParam} клиентов)`,
-          score: state.score,
-          maxScore: maxPossibleScore,
-          bonusPoints: state.bonusPoints,
-          percent: scorePercent,
-          served: state.clientsServed,
-          timeSec: state.elapsedSec,
-          mistakesText: state.mistakes.length
-            ? state.mistakes.map(m => `#${m.client}: ${m.message} (${m.penalty})`).join("; ")
-            : "Ошибок нет"
-        });
+      if (state.mode === "exam" && window.Telegram && window.Telegram.WebApp) {
+        try {
+          window.Telegram.WebApp.sendData(JSON.stringify({
+            cashier: userProfile.name,
+            branch: userProfile.branch,
+            mode: state.subMode === "timed" ? `Экзамен (${state.targetParam} мин)` : `Экзамен (${state.targetParam} чел.)`,
+            score: avgScore10,
+            totalPoints: totalCombined,
+            clients: state.clientsServed,
+            errors: state.mistakes.length
+          }));
+        } catch (e) {}
       }
 
       openModal(`
         <div class="bg-[#42325c] px-4 py-3 flex justify-between"><h3 class="font-bold text-sm uppercase">🏁 Итоги смены — ${userProfile.name}</h3><button onclick="returnToLobby()">✕</button></div>
         <div class="p-4 space-y-3 text-xs">
-          ${examStatusHtml}
           <div class="grid grid-cols-3 gap-2 text-center">
             <div class="bg-[#1e1e26] p-2.5 rounded-lg"><div class="text-[10px] text-slate-400">Основные</div><div class="text-lg font-extrabold text-emerald-400">${state.score} б.</div></div>
             <div class="bg-[#1e1e26] p-2.5 rounded-lg"><div class="text-[10px] text-purple-300">Бонусы</div><div class="text-lg font-extrabold text-purple-300">+${state.bonusPoints} б.</div></div>
@@ -3795,6 +3834,7 @@
       setInterval(updateClock, 15000);
       renderLobbyProfile();
       selectTrainType("infinite");
+      selectExamType("count");
     };
   </script>
 </body>
