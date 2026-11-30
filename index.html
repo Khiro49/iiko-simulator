@@ -150,7 +150,7 @@
   </header>
 
   <!-- ====================================================================== -->
-  <!-- 2. DARK LAUNCH HUB / LOBBY (RESTORED FROM YOUR PREFERRED DESIGN)       -->
+  <!-- 2. DARK LAUNCH HUB / LOBBY                                             -->
   <!-- ====================================================================== -->
   <section id="screen-lobby" class="flex-1 flex items-center justify-center p-3 sm:p-5 overflow-y-auto iiko-dark-scroll bg-[radial-gradient(ellipse_at_top,_#3b265c_0%,_#18181f_70%)]">
     <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -255,37 +255,26 @@
           </button>
         </div>
 
-        <!-- EXAM -->
+        <!-- EXAM (GOOGLE SHEETS INTEGRATED) -->
         <div class="bg-[#22222a]/95 border border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-xl">
           <div class="flex items-center justify-between mb-3">
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-xl">🎓</span>
-                <h2 class="text-white font-extrabold text-base sm:text-lg">Режим: ЭКЗАМЕН</h2>
+                <h2 class="text-white font-extrabold text-base sm:text-lg">Режим: ЭКЗАМЕН (iSpring / Google Sheets)</h2>
               </div>
-              <p class="text-xs text-slate-400 mt-0.5">Требуется логин и пароль платформы. Полная фиксация ошибок, диалогов и отчёт JSON.</p>
+              <p class="text-xs text-slate-400 mt-0.5">Вход по персональному ID из Google Таблицы. Настройки и итоги синхронизируются автоматически.</p>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-400/30">🔒 Авторизация</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-400/30">🔒 По ID</span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
-            <button id="exam-type-count" onclick="selectExamType('count')" class="iiko-btn p-2.5 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-left">
-              <div class="text-sm font-extrabold text-white">👥 На количество клиентов</div>
-              <div class="text-[11px] text-emerald-200/80">5 / 10 / 15 клиентов на время</div>
-            </button>
-            <button id="exam-type-timed" onclick="selectExamType('timed')" class="iiko-btn p-2.5 rounded-xl border-2 border-white/10 bg-[#18181f] text-left hover:border-white/30">
-              <div class="text-sm font-extrabold text-white">⏱ Партия на время</div>
-              <div class="text-[11px] text-slate-400">5 / 10 / 15 / 20 минут</div>
-            </button>
-          </div>
-
-          <div class="flex items-center gap-2 mb-3 flex-wrap">
-            <span id="exam-param-label" class="text-xs text-slate-300 font-semibold">Количество клиентов:</span>
-            <div id="exam-param-chips" class="flex gap-1.5"></div>
+          <div class="bg-[#18181f] border border-emerald-500/25 rounded-xl p-3 mb-3 text-xs text-slate-300 space-y-1">
+            <div>• Параметры экзамена (количество клиентов или время) загружаются из вкладки <b>«Настройки»</b>.</div>
+            <div>• После завершения результат сразу записывается во вкладку <b>«Результаты_iSpring»</b>.</div>
           </div>
 
           <button onclick="openExamAuthModal()" class="iiko-btn w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm uppercase tracking-wide shadow-lg">
-            🔒 Войти и начать экзамен →
+            🔒 Ввести ID и начать экзамен →
           </button>
         </div>
       </div>
@@ -430,7 +419,7 @@
 
       <!-- SCREEN 2: AUTHENTIC 3-COLUMN IIKOFRONT 9.4 ORDER SCREEN -->
       <section id="screen-order" class="hidden flex-1 flex-col min-h-0 w-full bg-[#3b3b3b]">
-        <!-- Sub-Header Bar (44px): Red Alert OR КОММЕНТ. / Комментарий к напиткам -->
+        <!-- Sub-Header Bar (44px) -->
         <div class="h-[44px] flex w-full shrink-0 border-b border-[#2a2a2a] bg-white">
           <div id="sub-header-left" class="flex-1 h-full flex items-stretch overflow-hidden"></div>
           <div class="shrink-0 h-full bg-white flex items-center justify-end gap-1.5 px-2.5 border-l border-slate-200">
@@ -444,7 +433,7 @@
           </div>
         </div>
 
-        <!-- 3-Column Body: Receipt (Left) | Category Tree (Center) | Quick Menu I/II/III (Right) -->
+        <!-- 3-Column Body -->
         <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
 
           <!-- COL 1 (32%): RECEIPT -->
@@ -485,18 +474,18 @@
               </div>
             </div>
 
-            <!-- Dark Toolbar: +  -  123  ✂  ⋮  ✕ -->
+            <!-- Dark Toolbar -->
             <div class="h-[40px] bg-[#3b3b3b] grid grid-cols-6 text-white shrink-0 border-t border-[#2a2a2a]">
               <button onclick="changeSelectedQty(1)" title="Увеличить" class="iiko-btn flex items-center justify-center text-xl font-bold hover:bg-white/10">+</button>
               <button onclick="changeSelectedQty(-1)" title="Уменьшить" class="iiko-btn flex items-center justify-center text-xl font-bold hover:bg-white/10">−</button>
               <button onclick="openQtyModal()" title="Количество" class="iiko-btn flex items-center justify-center text-xs font-semibold hover:bg-white/10">123</button>
-              <button onclick="splitSelectedItem()" title="Ножницы: разделить позицию (без удвоения суммы)" class="iiko-btn flex items-center justify-center text-sm hover:bg-white/10">✂</button>
+              <button onclick="splitSelectedItem()" title="Ножницы: разделить позицию" class="iiko-btn flex items-center justify-center text-sm hover:bg-white/10">✂</button>
               <button onclick="openCommentModal(false)" title="Комментарий" class="iiko-btn flex items-center justify-center text-lg font-bold hover:bg-white/10">⋮</button>
               <button onclick="requestDeleteSelectedItem()" title="Удалить строку" class="iiko-btn flex items-center justify-center text-base hover:bg-red-600/80">✕</button>
             </div>
           </div>
 
-          <!-- COL 2 (31%): CATEGORY TREE (CENTER) -->
+          <!-- COL 2 (31%): CATEGORY TREE -->
           <div class="w-full lg:w-[31%] h-[29%] lg:h-full flex flex-col bg-[#3b3b3b] border-r border-[#2a2a2a] min-h-0">
             <div class="h-[44px] bg-[#424242] text-white grid grid-cols-5 shrink-0 border-b border-[#2a2a2a]">
               <button onclick="catNavBack()" title="Назад" class="iiko-btn flex items-center justify-center text-lg hover:bg-white/10">←</button>
@@ -516,7 +505,7 @@
             <div id="category-grid" class="flex-1 overflow-y-auto iiko-dark-scroll grid grid-cols-2 auto-rows-min content-start bg-[#3b3b3b]"></div>
           </div>
 
-          <!-- COL 3 (37%): QUICK MENU I | II | III (RIGHT, ALWAYS VISIBLE) -->
+          <!-- COL 3 (37%): QUICK MENU I | II | III -->
           <div class="w-full lg:w-[37%] h-[29%] lg:h-full flex flex-col bg-[#3b3b3b] min-h-0">
             <div class="h-[44px] bg-[#424242] grid grid-cols-3 shrink-0 border-b border-[#2a2a2a]">
               <button id="tab-btn-1" onclick="switchMenuTab(1)" class="iiko-btn font-bold text-xs sm:text-sm bg-[#dde896] text-black border-r border-[#2b2b2b]">I</button>
@@ -527,7 +516,7 @@
           </div>
         </div>
 
-        <!-- Authentic Bottom Black Panel -->
+        <!-- Bottom Black Panel -->
         <footer class="h-[48px] bg-[#161616] text-white px-3 flex items-center justify-between shrink-0 border-t border-[#2a2a2a]">
           <div class="flex items-center gap-4 sm:gap-6">
             <button onclick="switchPosScreen('service')" class="iiko-btn flex flex-col items-center justify-center text-[#d1d5db] hover:text-white px-2">
@@ -552,7 +541,7 @@
         </footer>
       </section>
 
-      <!-- SCREEN 3: AUTHENTIC IIKO PAYMENT SCREEN (ОПЛАТА ЗАКАЗА #...) -->
+      <!-- SCREEN 3: IIKO PAYMENT SCREEN -->
       <section id="screen-payment" class="hidden flex-1 flex-col min-h-0 w-full bg-[#3b3b3b]">
         <div class="h-[44px] bg-white px-4 flex items-center justify-between border-b border-[#cccccc] shrink-0">
           <div>
@@ -563,7 +552,6 @@
         </div>
 
         <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
-          <!-- Left: Receipt -->
           <div class="w-full lg:w-[32%] h-[26%] lg:h-full bg-white flex flex-col border-r border-[#2a2a2a] min-h-0">
             <div id="pay-receipt-list" class="flex-1 overflow-y-auto iiko-scroll p-2.5 divide-y divide-slate-100 text-xs"></div>
             <div class="border-t border-slate-300 text-xs shrink-0">
@@ -572,7 +560,6 @@
             </div>
           </div>
 
-          <!-- Center: Payment Lines & Change Summary -->
           <div class="w-full lg:w-[30%] h-[28%] lg:h-full bg-[#444444] text-white flex flex-col border-r border-[#2a2a2a] min-h-0">
             <div class="px-3 py-2 bg-[#3a3a3a] border-b border-[#2b2b2b] flex justify-between items-center text-sm">
               <span class="text-slate-300">К ОПЛАТЕ:</span>
@@ -589,7 +576,6 @@
             </div>
           </div>
 
-          <!-- Right: Payment Methods + 0 Sum Display + Numpad -->
           <div class="w-full lg:w-[38%] flex-1 flex flex-col bg-[#3b3b3b] min-h-0">
             <div class="grid grid-cols-4 h-[48px] shrink-0 border-b border-[#222]">
               <button onclick="selectPayGroup('cash')" id="ptab-cash" class="iiko-btn flex flex-col items-center justify-center text-[10px] font-bold bg-[#dde896] text-[#111] border-r border-[#2a2a2a]"><span>💵</span><span>НАЛИЧНЫЕ</span></button>
@@ -643,7 +629,7 @@
         </footer>
       </section>
 
-      <!-- SCREEN 4: AUTHENTIC 4-COLUMN IIKO SERVICE MENU (≡) -->
+      <!-- SCREEN 4: 4-COLUMN IIKO SERVICE MENU (≡) -->
       <section id="screen-service" class="hidden flex-1 flex-col min-h-0 w-full bg-[#3f3f3f]">
         <div class="h-[42px] bg-white px-4 flex items-center justify-between border-b border-[#ccc] shrink-0">
           <span class="text-xs font-bold text-slate-500 uppercase">Сервисное меню iikoFront</span>
@@ -652,7 +638,6 @@
 
         <div class="flex-1 overflow-y-auto iiko-scroll p-3 sm:p-4">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-3 max-w-6xl mx-auto">
-            <!-- Col 1: Cashier + Documents -->
             <div class="md:col-span-3 space-y-3">
               <div class="shadow">
                 <div class="bg-[#7b4f9d] text-white p-3">
@@ -674,7 +659,6 @@
               </div>
             </div>
 
-            <!-- Col 2: ГОСТИ -->
             <div class="md:col-span-2">
               <div class="shadow">
                 <div class="bg-[#5689b8] text-white p-2 text-center font-bold text-xs uppercase">ГОСТИ</div>
@@ -684,7 +668,6 @@
               </div>
             </div>
 
-            <!-- Col 3: СЕРВИС -->
             <div class="md:col-span-2">
               <div class="shadow">
                 <div class="bg-[#239688] text-white p-2 text-center font-bold text-xs uppercase">СЕРВИС</div>
@@ -696,7 +679,6 @@
               </div>
             </div>
 
-            <!-- Col 4: КАССА -->
             <div class="md:col-span-5">
               <div class="shadow">
                 <div class="bg-[#1fa091] text-white p-3">
@@ -732,7 +714,7 @@
         </footer>
       </section>
 
-      <!-- SCREEN 5: OPEN / CLOSED ORDERS (ОТКРЫТЫЕ И ЗАКРЫТЫЕ ЗАКАЗЫ) -->
+      <!-- SCREEN 5: OPEN / CLOSED ORDERS -->
       <section id="screen-orders" class="hidden flex-1 flex-col min-h-0 w-full bg-[#3f3f3f]">
         <div class="h-[44px] bg-white flex items-stretch justify-between border-b border-[#ccc] shrink-0">
           <div class="flex items-stretch pl-2">
@@ -764,7 +746,7 @@
         </footer>
       </section>
 
-      <!-- SCREEN 6: AUTHENTIC STOP-LIST EDITOR (РЕДАКТИРОВАНИЕ СТОП-ЛИСТА) -->
+      <!-- SCREEN 6: STOP-LIST EDITOR -->
       <section id="screen-stoplist" class="hidden flex-1 flex-col min-h-0 w-full bg-[#3f3f3f]">
         <div class="h-[46px] bg-white px-4 flex items-center justify-between border-b border-[#ccc] shrink-0">
           <div>
@@ -811,7 +793,7 @@
         <footer id="close-shift-footer" class="h-[50px] bg-[#161616] text-white px-4 flex items-center justify-between shrink-0"></footer>
       </section>
 
-      <!-- DETROIT: BECOME HUMAN DIALOGUE OVERLAY (RESTORED FROM YOUR DESIGN) -->
+      <!-- DETROIT: BECOME HUMAN DIALOGUE OVERLAY -->
       <div id="detroit-overlay" class="hidden fixed inset-0 z-[55] bg-black/55 flex items-center justify-center p-3">
         <div class="detroit-panel rounded-2xl w-full max-w-2xl p-5 text-white">
           <div class="flex items-center justify-between border-b border-sky-500/30 pb-2.5 mb-3">
@@ -837,9 +819,10 @@
 
   <script>
     /* ==========================================================================
-       1. CONSTANTS, BRANCHES, ACHIEVEMENTS & REAL MAXWAY MENU (MAPPED TO FAMILIES)
+       1. CONSTANTS, GOOGLE SHEETS API, BRANCHES, ACHIEVEMENTS & REAL MAXWAY MENU
        ========================================================================== */
     const PROFILE_STORAGE_KEY = "maxway_iiko_profile_v6";
+    const EXAM_API_URL = "https://script.google.com/macros/s/AKfycbxvuvZ1VHyNy4JgxbNlDLghdiz9-k_3tMcE34cQUPYpoEhtrWOIPCbU0e1t2E4h-g1W/exec";
 
     const BRANCHES = [
       "Касса симулятор",
@@ -953,7 +936,6 @@
       };
 
       const rawCategories = [
-        // KUXNYA
         { root: "KUXNYA", cat: "BURGERLAR", icon: "🍔", box: false, list: [
           ["BIGBURGER", 55000], ["CHIZBURGER", 36000], ["DONAR BURGER", 32000], ["DONAR BURGER TOVUQLI", 27000], ["GAMBURGER", 34000]
         ]},
@@ -1008,8 +990,6 @@
         { root: "KUXNYA", cat: "LAZZA STAFF", icon: "👨‍🍳", box: false, list: [
           ["LAVASH ORIGINAL LAZZA STAFF", 22000], ["SENDVICH LAZZA STAFF", 18000], ["GAMBURGER LAZZA STAFF", 18000]
         ]},
-
-        // BAR
         { root: "BAR", cat: "QAYNOQLI ICHIMLIKLAR", icon: "☕", box: false, list: [
           ["AMERIKANO M", 13000], ["KAPUCHINO M", 17000], ["KO'K CHOY", 5000], ["LATTE M", 17000],
           ["LIMON CHOY", 8000], ["QORA CHOY", 5000]
@@ -1023,8 +1003,6 @@
           ["FUSE TEA LIMON 0.5", 12000], ["FUSE TEA MANGO ANANAS 0.5", 12000],
           ["FUSE TEA MANGO ROMASHKA 0.5", 12000], ["FUSE TEA PERSIK 0.5", 12000], ["MOXITO", 15000]
         ]},
-
-        // DESERTLAR, AKSIYA, УСЛУГИ, BIR MARTALIK
         { root: "DESERTLAR", cat: "DESERTLAR", icon: "🍩", box: false, list: [
           ["DONAT KARAMEL", 20000], ["DONAT QULUPNAYLI", 20000], ["DONAT YONG'OQLI", 20000],
           ["ROJOK PLOMBIR", 4000], ["SAN-SEBASTIAN", 25000], ["STAKANCHIK PLOMBIR", 10000],
@@ -1065,7 +1043,6 @@
       return { modifiers, items };
     }
 
-    // Authentic 3x8 Quick Grids I / II / III matched to our current menu items
     const QUICK_TAB_NAMES = {
       1: [
         "MAXI BOX POPULYARNIY", "KLAB SENDVICH FRI", "LONGER",
@@ -1264,9 +1241,10 @@
     }
 
     /* ==========================================================================
-       3. LOBBY MODE SELECTION & EXAM AUTH
+       3. LOBBY MODE SELECTION & GOOGLE SHEETS EXAM AUTH
        ========================================================================== */
     const lobbySelection = { trainType: "infinite", trainParam: 5, examType: "count", examParam: 5 };
+    let verifiedExamSession = null;
 
     function selectTrainType(type) {
       playSound("click");
@@ -1295,70 +1273,150 @@
       }
     }
 
-    function selectExamType(type) {
-      playSound("click");
-      lobbySelection.examType = type;
-      ["count", "timed"].forEach(t => {
-        const el = document.getElementById("exam-type-" + t);
-        el.className = t === type
-          ? "iiko-btn p-2.5 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-left"
-          : "iiko-btn p-2.5 rounded-xl border-2 border-white/10 bg-[#18181f] text-left hover:border-white/30";
-      });
-      const opts = type === "timed" ? [5, 10, 15, 20] : [5, 10, 15];
-      if (!opts.includes(lobbySelection.examParam)) lobbySelection.examParam = opts[0];
-      document.getElementById("exam-param-label").textContent = type === "timed" ? "Время экзамена (мин):" : "Количество клиентов:";
-      document.getElementById("exam-param-chips").innerHTML = opts.map(v => `
-        <button onclick="setLobbyParam('exam', ${v})" class="iiko-btn px-3 py-1 rounded-lg text-xs font-bold ${lobbySelection.examParam === v ? 'bg-emerald-500 text-white' : 'bg-[#18181f] text-slate-300 border border-white/15'}">
-          ${v} ${type === 'timed' ? 'мин' : 'чел.'}
-        </button>
-      `).join("");
-    }
-
     function setLobbyParam(kind, val) {
       playSound("click");
       if (kind === "train") { lobbySelection.trainParam = val; selectTrainType(lobbySelection.trainType); }
-      else { lobbySelection.examParam = val; selectExamType(lobbySelection.examType); }
     }
 
     function openExamAuthModal() {
       playSound("click");
+      verifiedExamSession = null;
       openModal(`
         <div class="bg-emerald-700 px-4 py-3 flex items-center justify-between">
-          <h3 class="font-bold text-sm uppercase">🔒 Авторизация на экзамен</h3>
+          <h3 class="font-bold text-sm uppercase">🔒 Вход на экзамен по ID</h3>
           <button onclick="closeModal()" class="text-white text-lg">✕</button>
         </div>
         <div class="p-4 space-y-3 text-xs">
           <div>
-            <label class="block text-slate-400 font-bold uppercase text-[10px] mb-1">Логин / Имя сотрудника</label>
-            <input id="exam-auth-login" type="text" value="${userProfile.examLogin || userProfile.name}" class="w-full px-3 py-2 rounded bg-[#18181f] border border-slate-600 text-white text-sm" />
+            <label class="block text-slate-400 font-bold uppercase text-[10px] mb-1">Персональный ID участника (из Google Таблицы)</label>
+            <div class="flex gap-2">
+              <input id="exam-auth-id" type="text" value="${userProfile.examId || ''}" placeholder="Например: MW-001" onkeydown="if(event.key==='Enter') verifyExamParticipantId()" class="flex-1 px-3 py-2 rounded bg-[#18181f] border border-slate-600 text-white text-sm font-bold uppercase" />
+              <button id="btn-check-id" onclick="verifyExamParticipantId()" class="iiko-btn px-3.5 py-2 rounded bg-sky-600 hover:bg-sky-500 font-bold text-white uppercase">Проверить</button>
+            </div>
           </div>
-          <div>
-            <label class="block text-slate-400 font-bold uppercase text-[10px] mb-1">Пароль (демо: 1234)</label>
-            <input id="exam-auth-pass" type="password" value="1234" class="w-full px-3 py-2 rounded bg-[#18181f] border border-slate-600 text-white text-sm" />
-          </div>
+          <div id="exam-participant-card" class="hidden bg-[#18181f] border border-emerald-500/40 rounded-xl p-3 space-y-1"></div>
           <div id="exam-auth-err" class="text-red-400 font-semibold min-h-[14px]"></div>
           <div class="flex justify-end gap-2 pt-1">
             <button onclick="closeModal()" class="iiko-btn px-4 py-2 rounded bg-[#444] font-bold uppercase">Отмена</button>
-            <button onclick="submitExamAuth()" class="iiko-btn px-5 py-2 rounded bg-emerald-600 hover:bg-emerald-500 font-bold uppercase text-white">Войти и начать</button>
+            <button id="btn-start-verified-exam" onclick="startVerifiedExam()" disabled class="iiko-btn px-5 py-2 rounded bg-emerald-600 disabled:opacity-40 hover:bg-emerald-500 font-bold uppercase text-white">Начать экзамен →</button>
           </div>
         </div>
-      `, "max-w-sm");
+      `, "max-w-md");
     }
 
-    function submitExamAuth() {
-      const login = document.getElementById("exam-auth-login").value.trim();
-      const pass = document.getElementById("exam-auth-pass").value.trim();
-      if (!login || pass.length < 4) {
-        playSound("error");
-        document.getElementById("exam-auth-err").textContent = "Введите логин и пароль (1234)";
+    async function verifyExamParticipantId() {
+      const idInput = document.getElementById("exam-auth-id");
+      const errEl = document.getElementById("exam-auth-err");
+      const cardEl = document.getElementById("exam-participant-card");
+      const startBtn = document.getElementById("btn-start-verified-exam");
+      const checkBtn = document.getElementById("btn-check-id");
+
+      const participantId = (idInput.value || "").trim().toUpperCase();
+      if (!participantId) {
+        errEl.textContent = "Введите ваш персональный ID!";
         return;
       }
-      userProfile.examLogin = login;
-      userProfile.name = login;
+
+      errEl.textContent = "";
+      cardEl.classList.add("hidden");
+      startBtn.disabled = true;
+      checkBtn.disabled = true;
+      checkBtn.textContent = "Проверка...";
+
+      try {
+        const res = await fetch(`${EXAM_API_URL}?action=check_participant&id=${encodeURIComponent(participantId)}`);
+        const data = await res.json();
+
+        if (!data.ok) {
+          playSound("error");
+          errEl.textContent = data.error || "ID не найден в Google Таблице";
+          return;
+        }
+
+        const p = data.participant;
+        const s = data.settings || {};
+
+        if (s.exam_enabled === false || String(s.exam_enabled).toLowerCase() === "false") {
+          playSound("error");
+          errEl.textContent = "Экзамен сейчас закрыт администратором.";
+          return;
+        }
+        if (p.allowed === false || String(p.allowed).toLowerCase() === "false") {
+          playSound("error");
+          errEl.textContent = "Доступ к экзамену для этого ID закрыт.";
+          return;
+        }
+        const maxAttempts = Number(s.max_attempts || 0);
+        const attemptsUsed = Number(p.attempts_used || 0);
+        if (maxAttempts > 0 && attemptsUsed >= maxAttempts) {
+          playSound("error");
+          errEl.textContent = `Лимит попыток исчерпан (${attemptsUsed} из ${maxAttempts}).`;
+          return;
+        }
+        if ((s.require_training === true || String(s.require_training).toLowerCase() === "true") && userProfile.stats.totalClients < 1) {
+          playSound("error");
+          errEl.textContent = "Перед экзаменом нужно обслужить хотя бы 1 клиента в режиме Тренировка.";
+          return;
+        }
+
+        verifiedExamSession = {
+          id: p.id || participantId,
+          fullName: p.full_name || p.name || participantId,
+          branch: p.branch || userProfile.branch,
+          position: p.position || "Кассир",
+          attemptsUsed,
+          maxAttempts,
+          examType: (s.exam_type === "timed" ? "timed" : "count"),
+          examParam: Number(s.exam_value || s.clients_count || 5),
+          passPercent: Number(s.pass_percent || 80)
+        };
+
+        playSound("success");
+        cardEl.classList.remove("hidden");
+        cardEl.innerHTML = `
+          <div class="text-emerald-400 font-extrabold">✅ Участник подтверждён</div>
+          <div>ФИО: <b class="text-white">${verifiedExamSession.fullName}</b></div>
+          <div>Филиал: <b class="text-amber-300">${verifiedExamSession.branch}</b> • Попытка: <b>${attemptsUsed + 1}${maxAttempts > 0 ? ' / ' + maxAttempts : ''}</b></div>
+          <div>Режим экзамена: <b>${verifiedExamSession.examType === 'timed' ? verifiedExamSession.examParam + ' мин' : verifiedExamSession.examParam + ' клиентов'}</b> • Проходной балл: <b>${verifiedExamSession.passPercent}%</b></div>
+        `;
+        startBtn.disabled = false;
+      } catch (e) {
+        playSound("error");
+        errEl.textContent = "Ошибка связи с Google Таблицей: " + e.message;
+      } finally {
+        checkBtn.disabled = false;
+        checkBtn.textContent = "Проверить";
+      }
+    }
+
+    function startVerifiedExam() {
+      if (!verifiedExamSession) return;
+      userProfile.examId = verifiedExamSession.id;
+      userProfile.examLogin = verifiedExamSession.fullName;
+      userProfile.name = verifiedExamSession.fullName;
+      if (verifiedExamSession.branch) userProfile.branch = verifiedExamSession.branch;
       saveProfile();
+
+      lobbySelection.examType = verifiedExamSession.examType;
+      lobbySelection.examParam = verifiedExamSession.examParam;
+
       playSound("success");
       closeModal();
       launchSelectedMode("exam");
+    }
+
+    async function sendExamResultToSheet(payload) {
+      try {
+        await fetch(EXAM_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "submit_exam", ...payload })
+        });
+        showToast("☁️ Результат экзамена отправлен в Google Таблицу!", "success");
+      } catch (e) {
+        showToast("⚠️ Не удалось отправить результат в Google Таблицу: " + e.message, "warn");
+      }
     }
 
     /* ==========================================================================
@@ -1558,7 +1616,6 @@
     }
 
     function generateRandomizedCustomer(seqNum) {
-      // Редкая частота отмен: минимум 8 обычных клиентов подряд, затем ~11% (1 из 9-10)
       const uncancelledOrders = (state.closedOrders || []).filter(o => !o.cancelled);
       const canCancel = state.clientsSinceLastCancel >= 8;
       if (uncancelledOrders.length > 0 && canCancel && Math.random() < 0.11) {
@@ -1625,7 +1682,6 @@
       const recipeItems = available.filter(i => recipesConfig[i.name]);
       const upsellMains = available.filter(i => UPSELL_BOX_MAP[i.name] && available.some(b => b.name === UPSELL_BOX_MAP[i.name]));
 
-      // Every 3rd-4th customer (~30%) focuses on Club Sandwich / Klabjon
       const isClubFocused = Math.random() < 0.30;
       const clubMains = mains.filter(i => /KLAB/.test(i.name));
       const clubBoxes = boxes.filter(i => /KLAB|TRADITSIYA|SENDVICH/.test(i.name));
@@ -2042,7 +2098,6 @@
         { num: 181, time: "10:42", type: "С собой", items: [{ uid: "o1", item: menuConfig.items.find(i => i.name === "STAKAN 350ML") || menuConfig.items[0], qty: 1, mods: null, comment: "" }], total: 1000 }
       ],
 
-      // iikoFront 9.4 Navigation
       activeTab: 1,
       catPath: [],
       stopCatPath: [],
@@ -2053,13 +2108,11 @@
       selectedUid: null,
       alertDismissed: false,
 
-      // Payment Screen State
       payGroup: "cash",
       activePaymentMethod: "cash",
       payInputStr: "0",
       paymentLines: [],
 
-      // Customers & Timers
       activeCustomer: null,
       queueProfiles: [],
       currentMood: "happy",
@@ -2404,6 +2457,30 @@
         rude: "border-red-500/70 bg-red-500/15 hover:bg-red-500/30 text-red-100",
         cashless_rude: "border-red-500/70 bg-red-500/15 hover:bg-red-500/30 text-red-100"
       };
+      const opts = getActiveDetroitOptions(c);
+      grid.innerHTML = opts.map((opt, idx) => `
+        <button onclick="chooseDetroitOption(${idx})" class="detroit-choice text-left p-3 rounded-xl border ${toneStyles[opt.tone] || toneStyles.neutral}">
+          <div class="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider opacity-85 mb-1">
+            <span>${opt.shape}</span>
+            <span>${opt.label}</span>
+          </div>
+          <div class="text-xs leading-snug">«${opt.text}»</div>
+        </button>
+      `).join("");
+      document.getElementById("detroit-overlay").classList.remove("hidden");
+    }
+
+    function closeDetroitDialogue() {
+      document.getElementById("detroit-overlay").classList.add("hidden");
+    }
+
+    function chooseDetroitOption(idx) {
+      const c = state.activeCustomer;
+      if (!c) return;
+      const opt = getActiveDetroitOptions(c)[idx];
+      if (!opt) return;
+      closeDetroitDialogue();
+
       if (opt.tone === "rude" || opt.tone === "cashless_rude") {
         playSound("error");
         const isCashlessRude = opt.tone === "cashless_rude";
@@ -2464,43 +2541,45 @@
         return;
       }
 
-      if (["cashless_polite", "cashless_neutral", "cashless_mistake", "cashless_rude"].includes(opt.tone)) {
-        stopAllTimers();
-        if (opt.tone === "cashless_polite") {
-          playSound("success");
-          state.bonusPoints += 3;
-          userProfile.stats.politeReplies += 1;
-          if (userProfile.stats.politeReplies >= 5) unlockAchievement("diplomat");
-          saveProfile();
-          updateActiveCustomerMood("happy");
-          c.currentSpeech = c.lang === "uz" ? "«Tushunarli, rahmat! Menejerni kutaman.»" : "«Понял(а), спасибо! Подожду менеджера.»";
-          showToast("✅ Отлично! Вежливо объяснили регламент безнала (+3 бонуса)", "success");
-        } else if (opt.tone === "cashless_neutral") {
-          playSound("click");
-          state.bonusPoints += 1;
-          updateActiveCustomerMood("neutral");
-          c.currentSpeech = c.lang === "uz" ? "«Xo'p, tushunarli.»" : "«Хорошо, понятно.»";
-          showToast("👍 Верно по сути (+1 бонус)", "info");
-        } else if (opt.tone === "cashless_mistake") {
+      if (opt.tone === "offer_set") {
+        if (customerAlreadyHasSet(c) || c.offeredSet) {
           playSound("error");
-          state.currentClientPoints = Math.max(0, state.currentClientPoints - 3);
-          state.mistakes.push({ client: c.seqNum, message: "Попытка вернуть безналичную оплату наличными из кассы", penalty: -3 });
+          c.redundantOfferCount += 1;
+          const pen = Math.min(5, 1 + c.redundantOfferCount);
+          state.currentClientPoints = Math.max(0, state.currentClientPoints - pen);
+          state.mistakes.push({ client: c.seqNum, message: "Повторное предложение сета / бокса", penalty: -pen });
           updateActiveCustomerMood("impatient");
-          c.currentSpeech = c.lang === "uz" ? "«Naqd qilib bersangiz ham mayli...»" : "«Ну давайте наличными...»";
-          showToast("❌ Ошибка! Запрещено возвращать безнал наличными (−3 б.)", "error");
-        } else {
-          playSound("error");
-          state.currentClientPoints = Math.max(0, state.currentClientPoints - 4);
-          state.mistakes.push({ client: c.seqNum, message: "Грубый отказ при безналичной отмене", penalty: -4 });
-          updateActiveCustomerMood("angry");
-          c.currentSpeech = c.lang === "uz" ? "«Bu qanaqa muomala?! Shikoyat qilaman!»" : "«Что за хамство?! Я напишу жалобу!»";
-          showToast("❌ Грубый ответ клиенту (−4 б.)", "error");
+          c.currentSpeech = c.lang === "uz"
+            ? "«Men allaqachon boks tanladim-ku! E'tiborliroq bo'ling!»"
+            : "«Я же уже выбрал(а) бокс! Будьте внимательнее!»";
+          updateStageTelemetry();
+          updateCustomerHUD(true);
+          return showToast(`⚠️ Невнимательность! (−${pen} б.)`, "error");
         }
-        state.clientsServed += 1;
-        state.score += state.currentClientPoints;
-        updateStageTelemetry();
-        updateCustomerHUD(true);
-        setTimeout(() => { if (checkContinueOrFinish()) spawnNextCustomer(); }, 1100);
+        c.offeredSet = true;
+        c.triedUpsellBox = true;
+        const match = findMatchingSetForCustomer(c);
+        if (match && match.box && Math.random() < 0.65) {
+          playSound("success");
+          const modDrink = pickRand(menuConfig.modifiers.drink).name;
+          const modSauce = pickRand(menuConfig.modifiers.sauce).name;
+          if (match.matchedEntry) {
+            c.wantedItems = c.wantedItems.filter(w => w !== match.matchedEntry && !w.item.isDrink && !/\bFRI\b/i.test(w.item.name));
+          }
+          c.wantedItems.unshift({ item: match.box, qty: 1, mods: { drink: modDrink, sauce: modSauce } });
+          c.fullSummaryBody = buildOrderSummaryText(c.wantedItems, c.lang, c.typeUz, c.typeRu, c.payMethod);
+          c.currentSpeech = c.lang === "uz"
+            ? `«Zo'r fikr! Unda ${humanizeItemName(match.box.name, "uz")} (${modDrink}, ${modSauce.split('/')[0].trim()}) bering!»`
+            : `«Отличная идея! Давайте тогда ${humanizeItemName(match.box.name, "ru")} (${modDrink}, ${modSauce.split('/')[1]?.trim()})!»`;
+          state.bonusPoints += 3;
+          unlockAchievement("upsell_master");
+          updateStageTelemetry();
+          updateCustomerHUD(true);
+          showToast(`🚀 Переведено в сет: ${match.box.name} (+3 бонуса)`, "success");
+        } else {
+          c.currentSpeech = c.lang === "uz" ? "«Yo'q, rahmat, o'zim aytganim yetarli.»" : "«Нет, спасибо, оставьте как я заказал(а).»";
+          updateCustomerHUD(true);
+        }
         return;
       }
 
@@ -2634,7 +2713,6 @@
         return;
       }
 
-      // Standard progression
       if (opt.tone === "polite" || opt.tone === "polite_apology") {
         playSound("success");
         state.patienceLeft = Math.min(c.patienceSec, state.patienceLeft + 15);
@@ -2964,7 +3042,6 @@
       renderSubHeaderBar(); renderReceipt();
     }
 
-    /* Authentic iikoFront Scissors (✂): splits row without doubling receipt total */
     function splitSelectedItem() {
       const idx = state.items.findIndex(x => x.uid === state.selectedUid);
       if (idx === -1) return showToast("Выберите строку в чеке для разделения (✂)", "warn");
@@ -3010,7 +3087,7 @@
     }
 
     /* ==========================================================================
-       11. AUTHENTIC IIKO PAYMENT SCREEN, CHANGE VALIDATION & COMPLETION
+       11. IIKO PAYMENT SCREEN, CHANGE VALIDATION & COMPLETION
        ========================================================================== */
     function goToPaymentScreen() {
       if (state.items.length === 0) return showToast("Добавьте хотя бы одно блюдо в чек!", "warn");
@@ -3088,14 +3165,6 @@
         const isSelected = state.activePaymentMethod === id;
         return `<button type="button" onclick="selectSubPayMethod('${id}')" class="iiko-btn flex-1 py-1.5 rounded text-xs font-bold uppercase transition-colors ${isSelected ? 'bg-[#dde896] text-black' : 'bg-[#444] text-white hover:bg-[#555]'}">${id}</button>`;
       }).join("");
-    }
-
-    function selectSubPayMethod(id) {
-      playSound("click");
-      state.activePaymentMethod = id;
-      const list = state.payGroup === "card" ? ["uzcard", "humo"] : ["click", "payme", "uzum"];
-      renderPaySubmethods(list);
-      renderPaymentScreen();
     }
 
     function appendPayDigit(d) {
@@ -3207,7 +3276,6 @@
         if (c.flavor === "cancel_order") return showToast(`Этот клиент просит отменить чек #${c.targetCancelOrder.checkNumber} через Меню (≡) → Закрытые заказы!`, "error");
         if (c.payMethod.id === "cash" && c.cashHandedAmount < due && !c.cashShortageAsked) return showToast("У клиента не хватает денег — попросите доплатить!", "error");
 
-        // Strict Cash Change Check: if client gave 70 000 for 60 000 order, cashier must enter 70 000 to give 10 000 change!
         if (c.payMethod.id === "cash" && c.cashHandedAmount > due && paid < c.cashHandedAmount) {
           playSound("error");
           const expectedChange = c.cashHandedAmount - due;
@@ -3682,6 +3750,8 @@
       closeDetroitDialogue();
 
       const totalAttempted = state.clientsServed + state.clientsFailed;
+      const maxPossibleScore = Math.max(10, totalAttempted * 10);
+      const scorePercent = totalAttempted > 0 ? Math.min(100, Math.round((state.score / maxPossibleScore) * 100)) : 0;
       const avgScore10 = totalAttempted > 0 ? +(state.score / totalAttempted).toFixed(1) : 0;
       const totalCombined = state.score + state.bonusPoints;
       const avgSec = state.clientsServed > 0 ? Math.round(state.elapsedSec / state.clientsServed) : 0;
@@ -3702,9 +3772,38 @@
       });
       saveProfile();
 
+      let examStatusHtml = "";
+      if (state.mode === "exam" && verifiedExamSession) {
+        const passed = scorePercent >= verifiedExamSession.passPercent && totalAttempted > 0;
+        examStatusHtml = `
+          <div class="p-2.5 rounded-lg border ${passed ? 'bg-emerald-900/40 border-emerald-500 text-emerald-200' : 'bg-red-900/40 border-red-500 text-red-200'} font-bold text-center">
+            ${passed ? '✅ ЭКЗАМЕН СДАН' : '❌ ЭКЗАМЕН НЕ СДАН'} (${scorePercent}% / порог ${verifiedExamSession.passPercent}%)
+          </div>
+        `;
+        sendExamResultToSheet({
+          participant_id: verifiedExamSession.id,
+          full_name: verifiedExamSession.fullName,
+          branch: verifiedExamSession.branch,
+          position: verifiedExamSession.position,
+          score: state.score,
+          max_score: maxPossibleScore,
+          bonus_points: state.bonusPoints,
+          total_points: totalCombined,
+          percent: scorePercent,
+          passed: passed ? "СДАН" : "НЕ СДАН",
+          clients_served: state.clientsServed,
+          clients_failed: state.clientsFailed,
+          duration_sec: state.elapsedSec,
+          avg_sec: avgSec,
+          mistakes_count: state.mistakes.length,
+          mistakes_details: state.mistakes.map(m => `#${m.client}: ${m.message} (${m.penalty})`).join("; ")
+        });
+      }
+
       openModal(`
         <div class="bg-[#42325c] px-4 py-3 flex justify-between"><h3 class="font-bold text-sm uppercase">🏁 Итоги смены — ${userProfile.name}</h3><button onclick="returnToLobby()">✕</button></div>
         <div class="p-4 space-y-3 text-xs">
+          ${examStatusHtml}
           <div class="grid grid-cols-3 gap-2 text-center">
             <div class="bg-[#1e1e26] p-2.5 rounded-lg"><div class="text-[10px] text-slate-400">Основные</div><div class="text-lg font-extrabold text-emerald-400">${state.score} б.</div></div>
             <div class="bg-[#1e1e26] p-2.5 rounded-lg"><div class="text-[10px] text-purple-300">Бонусы</div><div class="text-lg font-extrabold text-purple-300">+${state.bonusPoints} б.</div></div>
@@ -3724,7 +3823,6 @@
       setInterval(updateClock, 15000);
       renderLobbyProfile();
       selectTrainType("infinite");
-      selectExamType("count");
     };
   </script>
 </body>
