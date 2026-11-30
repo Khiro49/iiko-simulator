@@ -212,7 +212,7 @@
   </header>
 
   <!-- ====================================================================== -->
-  <!-- 2. DARK LAUNCH HUB / LOBBY (RESTORED FROM YOUR PREFERRED DESIGN)       -->
+  <!-- 2. DARK LAUNCH HUB / LOBBY                                             -->
   <!-- ====================================================================== -->
   <section id="screen-lobby" class="flex-1 flex items-center justify-center p-3 sm:p-5 overflow-y-auto iiko-dark-scroll bg-[radial-gradient(ellipse_at_top,_#3b265c_0%,_#18181f_70%)]">
     <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -376,7 +376,7 @@
 
       <!-- Speech Bubble -->
       <div class="absolute left-[29%] sm:left-[31%] right-2.5 top-[25px] bottom-[18px] z-20 flex items-center">
-        <div class="speech-bubble relative w-full max-w-4xl bg-white/95 text-slate-900 rounded-xl shadow-xl border border-white/80 px-3 py-1.5 flex flex-col justify-between max-h-full">
+        <div id="speech-bubble-box" class="speech-bubble relative w-full max-w-4xl bg-white/95 text-slate-900 rounded-xl shadow-xl border border-white/80 px-3 py-1.5 flex flex-col justify-between max-h-full">
           <div class="flex flex-wrap items-center justify-between gap-1.5 mb-0.5">
             <div class="flex items-center gap-1.5 min-w-0">
               <span id="hud-client-name" class="text-[11px] font-extrabold text-[#5b3b8c] uppercase tracking-wide truncate">Ожидание входа кассира</span>
@@ -415,7 +415,7 @@
     <!-- ==================================================================== -->
     <div id="iiko-viewport" class="flex-1 flex flex-col min-h-0 bg-[#2b2b2b] relative overflow-hidden">
 
-      <!-- SCREEN 1: AUTHENTIC IIKO PIN LOGIN (MAXWAY PURPLE + DYNAMIC BRANCH/DATE) -->
+      <!-- SCREEN 1: AUTHENTIC IIKO PIN LOGIN -->
       <section id="screen-login" class="flex-1 flex flex-col md:flex-row min-h-0 w-full">
         <div class="w-full md:w-[62%] h-[30%] md:h-full bg-[#7f67a8] flex flex-col items-center justify-center relative p-4">
           <div class="maxway-logo text-[52px] sm:text-[84px] lg:text-[112px] text-center select-none lowercase">
@@ -482,7 +482,7 @@
 
       <!-- SCREEN 2: AUTHENTIC 3-COLUMN IIKOFRONT 9.4 ORDER SCREEN -->
       <section id="screen-order" class="hidden flex-1 flex-col min-h-0 w-full bg-[#3b3b3b]">
-        <!-- Sub-Header Bar (44px): Red Alert OR КОММЕНТ. / Комментарий к напиткам -->
+        <!-- Sub-Header Bar (44px) -->
         <div class="h-[44px] flex w-full shrink-0 border-b border-[#2a2a2a] bg-white">
           <div id="sub-header-left" class="flex-1 h-full flex items-stretch overflow-hidden"></div>
           <div class="shrink-0 h-full bg-white flex items-center justify-end gap-1.5 px-2.5 border-l border-slate-200">
@@ -496,7 +496,7 @@
           </div>
         </div>
 
-        <!-- 3-Column Body: Receipt (Left) | Category Tree (Center) | Quick Menu I/II/III (Right) -->
+        <!-- 3-Column Body -->
         <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
 
           <!-- COL 1 (32%): RECEIPT -->
@@ -537,18 +537,18 @@
               </div>
             </div>
 
-            <!-- Dark Toolbar: +  -  123  ✂  ⋮  ✕ -->
+            <!-- Dark Toolbar -->
             <div class="h-[40px] bg-[#3b3b3b] grid grid-cols-6 text-white shrink-0 border-t border-[#2a2a2a]">
               <button onclick="changeSelectedQty(1)" title="Увеличить" class="iiko-btn flex items-center justify-center text-xl font-bold hover:bg-white/10">+</button>
               <button onclick="changeSelectedQty(-1)" title="Уменьшить" class="iiko-btn flex items-center justify-center text-xl font-bold hover:bg-white/10">−</button>
               <button onclick="openQtyModal()" title="Количество" class="iiko-btn flex items-center justify-center text-xs font-semibold hover:bg-white/10">123</button>
-              <button onclick="splitSelectedItem()" title="Ножницы: разделить позицию (без удвоения суммы)" class="iiko-btn flex items-center justify-center text-sm hover:bg-white/10">✂</button>
+              <button onclick="splitSelectedItem()" title="Ножницы: разделить позицию" class="iiko-btn flex items-center justify-center text-sm hover:bg-white/10">✂</button>
               <button onclick="openCommentModal(false)" title="Комментарий" class="iiko-btn flex items-center justify-center text-lg font-bold hover:bg-white/10">⋮</button>
               <button onclick="requestDeleteSelectedItem()" title="Удалить строку" class="iiko-btn flex items-center justify-center text-base hover:bg-red-600/80">✕</button>
             </div>
           </div>
 
-          <!-- COL 2 (31%): CATEGORY TREE (CENTER) -->
+          <!-- COL 2 (31%): CATEGORY TREE -->
           <div class="w-full lg:w-[31%] h-[29%] lg:h-full flex flex-col bg-[#3b3b3b] border-r border-[#2a2a2a] min-h-0">
             <div class="h-[44px] bg-[#424242] text-white grid grid-cols-5 shrink-0 border-b border-[#2a2a2a]">
               <button onclick="catNavBack()" title="Назад" class="iiko-btn flex items-center justify-center text-lg hover:bg-white/10">←</button>
@@ -558,7 +558,7 @@
               <button onclick="switchPosScreen('stoplist')" title="Стоп-лист" class="iiko-btn flex items-center justify-center text-base hover:bg-white/10">⚙️</button>
             </div>
 
-            <div id="menu-search-box" class="hidden p-1.5 bg-[#262626] border-b border-[#222] gap-1">
+            <div id="menu-search-box" class="hidden p-1.5 bg-[#262626] border-b border-[#222] flex gap-1">
               <input id="menu-search-input" type="text" oninput="renderCategoryColumn()" placeholder="Поиск (Lavash, Klab, Cola...)" class="flex-1 px-2 py-1 rounded bg-white text-slate-900 text-xs focus:outline-none" />
               <button onclick="toggleMenuSearch(false)" class="px-2 rounded bg-slate-600 text-white text-xs font-bold">✕</button>
             </div>
@@ -568,7 +568,7 @@
             <div id="category-grid" class="flex-1 overflow-y-auto iiko-dark-scroll grid grid-cols-2 auto-rows-min content-start bg-[#3b3b3b]"></div>
           </div>
 
-          <!-- COL 3 (37%): QUICK MENU I | II | III (RIGHT, ALWAYS VISIBLE) -->
+          <!-- COL 3 (37%): QUICK MENU I | II | III -->
           <div class="w-full lg:w-[37%] h-[29%] lg:h-full flex flex-col bg-[#3b3b3b] min-h-0">
             <div class="h-[44px] bg-[#424242] grid grid-cols-3 shrink-0 border-b border-[#2a2a2a]">
               <button id="tab-btn-1" onclick="switchMenuTab(1)" class="iiko-btn font-bold text-xs sm:text-sm bg-[#dde896] text-black border-r border-[#2b2b2b]">I</button>
@@ -604,14 +604,14 @@
         </footer>
       </section>
 
-      <!-- SCREEN 3: AUTHENTIC IIKO PAYMENT SCREEN (ОПЛАТА ЗАКАЗА #...) -->
+      <!-- SCREEN 3: AUTHENTIC IIKO PAYMENT SCREEN -->
       <section id="screen-payment" class="hidden flex-1 flex-col min-h-0 w-full bg-[#3b3b3b]">
         <div class="h-[44px] bg-white px-4 flex items-center justify-between border-b border-[#cccccc] shrink-0">
           <div>
             <div class="text-sm font-extrabold text-[#111827]">ОПЛАТА ЗАКАЗА #<span id="pay-order-num">50</span></div>
             <div class="text-[10px] text-slate-500">Кассир: <span id="pay-cashier-label">Кассир симулятор</span> • <span id="pay-order-type-label">Заказ в зал</span></div>
           </div>
-          <div id="pay-cash-helper-badge" class="text-xs font-bold px-3 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300"></div>
+          <div id="pay-cash-helper-badge" class="hidden text-xs font-bold px-3 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-2"></div>
         </div>
 
         <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
@@ -641,7 +641,7 @@
             </div>
           </div>
 
-          <!-- Right: Payment Methods + 0 Sum Display + Numpad -->
+          <!-- Right: Payment Methods + Numpad -->
           <div class="w-full lg:w-[38%] flex-1 flex flex-col bg-[#3b3b3b] min-h-0">
             <div class="grid grid-cols-4 h-[48px] shrink-0 border-b border-[#222]">
               <button onclick="selectPayGroup('cash')" id="ptab-cash" class="iiko-btn flex flex-col items-center justify-center text-[10px] font-bold bg-[#dde896] text-[#111] border-r border-[#2a2a2a]"><span>💵</span><span>НАЛИЧНЫЕ</span></button>
@@ -704,7 +704,7 @@
 
         <div class="flex-1 overflow-y-auto iiko-scroll p-3 sm:p-4">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-3 max-w-6xl mx-auto">
-            <!-- Col 1: Cashier + Documents -->
+            <!-- Col 1 -->
             <div class="md:col-span-3 space-y-3">
               <div class="shadow">
                 <div class="bg-[#7b4f9d] text-white p-3">
@@ -726,7 +726,7 @@
               </div>
             </div>
 
-            <!-- Col 2: ГОСТИ -->
+            <!-- Col 2 -->
             <div class="md:col-span-2">
               <div class="shadow">
                 <div class="bg-[#5689b8] text-white p-2 text-center font-bold text-xs uppercase">ГОСТИ</div>
@@ -736,7 +736,7 @@
               </div>
             </div>
 
-            <!-- Col 3: СЕРВИС -->
+            <!-- Col 3 -->
             <div class="md:col-span-2">
               <div class="shadow">
                 <div class="bg-[#239688] text-white p-2 text-center font-bold text-xs uppercase">СЕРВИС</div>
@@ -748,7 +748,7 @@
               </div>
             </div>
 
-            <!-- Col 4: КАССА -->
+            <!-- Col 4 -->
             <div class="md:col-span-5">
               <div class="shadow">
                 <div class="bg-[#1fa091] text-white p-3">
@@ -784,7 +784,7 @@
         </footer>
       </section>
 
-      <!-- SCREEN 5: OPEN / CLOSED ORDERS (ОТКРЫТЫЕ И ЗАКРЫТЫЕ ЗАКАЗЫ) -->
+      <!-- SCREEN 5: OPEN / CLOSED ORDERS -->
       <section id="screen-orders" class="hidden flex-1 flex-col min-h-0 w-full bg-[#3f3f3f]">
         <div class="h-[44px] bg-white flex items-stretch justify-between border-b border-[#ccc] shrink-0">
           <div class="flex items-stretch pl-2">
@@ -816,7 +816,7 @@
         </footer>
       </section>
 
-      <!-- SCREEN 6: AUTHENTIC STOP-LIST EDITOR (РЕДАКТИРОВАНИЕ СТОП-ЛИСТА) -->
+      <!-- SCREEN 6: STOP-LIST EDITOR -->
       <section id="screen-stoplist" class="hidden flex-1 flex-col min-h-0 w-full bg-[#3f3f3f]">
         <div class="h-[46px] bg-white px-4 flex items-center justify-between border-b border-[#ccc] shrink-0">
           <div>
@@ -863,7 +863,7 @@
         <footer id="close-shift-footer" class="h-[50px] bg-[#161616] text-white px-4 flex items-center justify-between shrink-0"></footer>
       </section>
 
-      <!-- DETROIT: BECOME HUMAN DIALOGUE OVERLAY (RESTORED FROM YOUR DESIGN) -->
+      <!-- DETROIT: BECOME HUMAN DIALOGUE OVERLAY -->
       <div id="detroit-overlay" class="hidden fixed inset-0 z-[55] bg-black/55 flex items-center justify-center p-3">
         <div class="detroit-panel rounded-2xl w-full max-w-2xl p-5 text-white">
           <div class="flex items-center justify-between border-b border-sky-500/30 pb-2.5 mb-3">
@@ -889,13 +889,485 @@
 
   <script>
     /* ==========================================================================
-       1. CONSTANTS, BRANCHES, ACHIEVEMENTS & REAL MAXWAY MENU (MAPPED TO FAMILIES)
+       1. CONSTANTS, BRANCHES, ACHIEVEMENTS & REAL MAXWAY MENU
        ========================================================================== */
     const PROFILE_STORAGE_KEY = "maxway_iiko_profile_v7";
-    // Вставьте сюда URL веб-приложения Google Apps Script (заканчивается на /exec)
     const EXAM_API_URL = "https://script.google.com/macros/s/AKfycbxvuvZ1VHyNy4JgxbNlDLghdiz9-k_3tMcE34cQUPYpoEhtrWOIPCbU0e1t2E4h-g1W/exec";
+
     const BRANCHES = [
-// ... existing code ... -->
+      "Касса симулятор",
+      "MW01-UNIVERSAM",
+      "MW02-GORKIY",
+      "MW03-GRAND MIR",
+      "MW04-XADRA",
+      "MW05-SERGELI",
+      "MW06-NEXT",
+      "MW07-MINOR",
+      "MW08-SAYRAM",
+      "MW09-MUQIMIY",
+      "MW10-PARKENT",
+      "MW12-MAGIC CITY",
+      "MW13-KATORTOL",
+      "MW14-RISOVIY",
+      "MW15-AVIASOZLAR",
+      "MW16-YANGISHAHAR",
+      "MW17-DRUJBA",
+      "MW18-ATLAS",
+      "MW19-BERUNIY",
+      "MW20-ALAYSKIY",
+      "MW21-GOLDEN LIFE",
+      "MW22-ECO CHIMGAN"
+    ];
+
+    const ACHIEVEMENTS = [
+      { id: "first_check", icon: "🧾", title: "Первый чек", desc: "Обслужите 1 клиента" },
+      { id: "ten_clients", icon: "🔥", title: "Десятка", desc: "Обслужите 10 клиентов" },
+      { id: "clean_shift", icon: "✨", title: "Без ошибок", desc: "Завершите смену с 0 ошибок" },
+      { id: "exam_pass",   icon: "🎓", title: "Аттестован", desc: "Сдайте экзамен ≥ 80%" },
+      { id: "diplomat",    icon: "💬", title: "Дипломат", desc: "Успешно решите диалог" },
+      { id: "cash_master", icon: "💵", title: "Точная сдача", desc: "Проведите 5 оплат подряд" },
+      { id: "shift_close", icon: "📊", title: "Z-отчёт", desc: "Закройте кассовую смену" }
+    ];
+
+    const paymentsConfig = [
+      { id: "cash",   group: "cash",   name: "Наличные", uzName: "naqd pul",   isCash: true },
+      { id: "uzcard", group: "card",   name: "UZCARD",   uzName: "Uzcard karta", isCash: false },
+      { id: "humo",   group: "card",   name: "HUMO",     uzName: "Humo karta",   isCash: false },
+      { id: "click",  group: "online", name: "CLICK",    uzName: "Click",      isCash: false },
+      { id: "payme",  group: "online", name: "PAYME",    uzName: "Payme",      isCash: false },
+      { id: "uzum",   group: "online", name: "UZUM",     uzName: "Uzum",       isCash: false }
+    ];
+
+    const recipesConfig = {
+      "LAVASH L (ORIGINAL)": {
+        uz: "Yupqa lavash, mol go'shti (donar), chips, pomidor, bodring, maxsus qizil va oq sous.",
+        ru: "Тонкий лаваш, говядина (донар), чипсы, помидор, огурец, фирменный красный и белый соус."
+      },
+      "LAVASH L PISHLOQLI": {
+        uz: "Yupqa lavash, mol go'shti, pishloq (cheddar), chips, pomidor, bodring, maxsus sous.",
+        ru: "Тонкий лаваш, говядина, сыр чеддер, чипсы, помидор, огурец, фирменный соус."
+      },
+      "KLAB SENDVICH": {
+        uz: "Tost non, tovuq go'shti, pishloq, pomidor, bodring, aysberg salati, maxsus sous va kartoshka fri.",
+        ru: "Тостовый хлеб, куриное филе, сыр, помидор, огурец, салат айсберг, фирменный соус и картофель фри."
+      },
+      "GERMAN DONAR": {
+        uz: "Yumshoq turk noni, mol go'shti, pomidor, tuzlangan bodring, qizil piyoz, karam va maxsus sous.",
+        ru: "Мягкая турецкая лепёшка, говядина, помидор, маринованные огурцы, красный лук, капуста и фирменный соус."
+      },
+      "GAMBURGER": {
+        uz: "Kunjutli bulochka, mol go'shti kotleti, pomidor, tuzlangan bodring, piyoz, aysberg va sous.",
+        ru: "Булочка с кунжутом, говяжья котлета, помидор, маринованный огурец, лук, айсберг и соус."
+      },
+      "CHIZBURGER": {
+        uz: "Kunjutli bulochka, mol go'shti kotleti, cheddar pishloq, tuzlangan bodring, pomidor va sous.",
+        ru: "Булочка с кунжутом, говяжья котлета, сыр чеддер, маринованный огурец, помидор и соус."
+      }
+    };
+
+    const menuConfig = {
+      modifiers: {
+        drink: [
+          { name: "Coca Cola 0.4" },
+          { name: "Fanta 0.4" },
+          { name: "Sprite 0.4" },
+          { name: "Choy limonli" }
+        ],
+        sauce: [
+          { name: "Ketchup / Кетчуп" },
+          { name: "Pishloqli / Сырный" },
+          { name: "Sarimsoqli / Чесночный" },
+          { name: "BBQ / Барбекю" }
+        ]
+      },
+      tree: {
+        root: [
+          { type: "folder", id: "AKSIYA", label: "AKSIYA" },
+          { type: "folder", id: "BIR MARTALIK", label: "BIR MARTALIK MAHSULOTLAR" },
+          { type: "folder", id: "USLUGI", label: "УСЛУГИ" },
+          { type: "folder", id: "KUXNYA", label: "KUXNYA" },
+          { type: "folder", id: "BAR", label: "BAR" },
+          { type: "folder", id: "DESERTLAR", label: "DESERTLAR" }
+        ],
+        KUXNYA: [
+          { type: "folder", id: "BOX", label: "MAXI BOX / KOMBO" },
+          { type: "folder", id: "LAVASH", label: "LAVASH" },
+          { type: "folder", id: "SHAURMA", label: "SHAURMA" },
+          { type: "folder", id: "SENDVICH", label: "SENDVICH" },
+          { type: "folder", id: "BURGERLAR", label: "BURGERLAR" },
+          { type: "folder", id: "DONAR", label: "DONAR" },
+          { type: "folder", id: "HOT-DOGLAR", label: "HOT-DOGLAR" },
+          { type: "folder", id: "SNEKLAR", label: "SNEKLAR / FRI" },
+          { type: "folder", id: "SOUSLAR", label: "SOUSLAR" }
+        ]
+      },
+      items: [
+        // BOX / KOMBO
+        { id: "mb_pop",   name: "MAXI BOX POPULYARNIY", price: 55000, category: "BOX", icon: "🍱", hasBoxMods: true, quickTab: 1, tint: false },
+        { id: "mb_ret",   name: "MAXI BOX RETRO",       price: 53000, category: "BOX", icon: "🍱", hasBoxMods: true, quickTab: 1, tint: false },
+        { id: "mb_tra",   name: "MAXI BOX TRADITSIYA",  price: 55000, category: "BOX", icon: "🍱", hasBoxMods: true, quickTab: 1, tint: false },
+        { id: "mb_tre",   name: "MAXI BOX TREND",       price: 52000, category: "BOX", icon: "🍱", hasBoxMods: true, quickTab: 1, tint: false },
+        { id: "mb_ger",   name: "MAXI BOX GERMAN",      price: 55000, category: "BOX", icon: "🍱", hasBoxMods: true, quickTab: 1, tint: false },
+        { id: "sb_pop",   name: "SUPER BOX POPULYARNIY",price: 62000, category: "BOX", icon: "🎁", hasBoxMods: true, quickTab: 1, tint: true },
+        { id: "sb_tra",   name: "SUPER BOX TRADITSIYA", price: 62000, category: "BOX", icon: "🎁", hasBoxMods: true, quickTab: 1, tint: true },
+        { id: "sb_ret",   name: "SUPER BOX RETRO",      price: 60000, category: "BOX", icon: "🎁", hasBoxMods: true, quickTab: 1, tint: true },
+        { id: "tb_lav",   name: "TWIN BOX LAVASH",      price: 110000,category: "BOX", icon: "📦", hasBoxMods: true, quickTab: 1, tint: true },
+        { id: "tb_tov",   name: "TWIN BOX LAVASH TOVUQLI",price: 100000,category: "BOX", icon: "📦", hasBoxMods: true, quickTab: 1, tint: true },
+        // LAVASH
+        { id: "lav_orig", name: "LAVASH L (ORIGINAL)",  price: 37000, category: "LAVASH", icon: "🌯", quickTab: 1 },
+        { id: "lav_pish", name: "LAVASH L PISHLOQLI",   price: 40000, category: "LAVASH", icon: "🌯", quickTab: 1 },
+        { id: "lav_tov",  name: "LAVASH L TOVUQLI",     price: 34000, category: "LAVASH", icon: "🌯", quickTab: 2 },
+        { id: "lav_mini", name: "LAVASH M (MINI)",      price: 31000, category: "LAVASH", icon: "🌯", quickTab: 2 },
+        // SHAURMA & DONAR
+        { id: "shau_l",   name: "SHAURMA L (ORIGINAL)", price: 36000, category: "SHAURMA", icon: "🥙", quickTab: 1 },
+        { id: "ger_don",  name: "GERMAN DONAR",         price: 37000, category: "DONAR",   icon: "🥙", quickTab: 1 },
+        { id: "don_keb",  name: "DONAR KEBAB",          price: 49000, category: "DONAR",   icon: "🍛", quickTab: 2 },
+        // SENDVICH
+        { id: "klab_fri", name: "KLAB SENDVICH FRI",    price: 45000, category: "SENDVICH", icon: "🥪", quickTab: 1 },
+        { id: "klab",     name: "KLAB SENDVICH",        price: 37000, category: "SENDVICH", icon: "🥪", quickTab: 1 },
+        { id: "klabjon",  name: "KLABJON L",            price: 32000, category: "SENDVICH", icon: "🥪", quickTab: 2 },
+        // BURGERLAR & HOT-DOGLAR
+        { id: "gamb",     name: "GAMBURGER",            price: 34000, category: "BURGERLAR", icon: "🍔", quickTab: 1 },
+        { id: "chizb",    name: "CHIZBURGER",           price: 38000, category: "BURGERLAR", icon: "🍔", quickTab: 1 },
+        { id: "longer",   name: "LONGER",               price: 15000, category: "HOT-DOGLAR", icon: "🌭", quickTab: 1 },
+        { id: "hd_king",  name: "HOT-DOG KING",         price: 25000, category: "HOT-DOGLAR", icon: "🌭", quickTab: 2 },
+        // SNEKLAR & SOUSLAR
+        { id: "fri_m",    name: "FRI M",                price: 16000, category: "SNEKLAR", icon: "🍟", quickTab: 2 },
+        { id: "fri_l",    name: "FRI L",                price: 21000, category: "SNEKLAR", icon: "🍟", quickTab: 2 },
+        { id: "nag_box",  name: "NAGGETS BOX",          price: 27000, category: "SNEKLAR", icon: "🍗", quickTab: 1 },
+        { id: "s_ketch",  name: "SOUS KETCHUP",         price: 4000,  category: "SOUSLAR", icon: "🍅", quickTab: 3 },
+        { id: "s_cheese", name: "SOUS PISHLOQLI",       price: 4000,  category: "SOUSLAR", icon: "🧀", quickTab: 3 },
+        { id: "s_garlic", name: "SOUS SARIMSOQLI",      price: 4000,  category: "SOUSLAR", icon: "🧄", quickTab: 3 },
+        // BAR (НАПИТКИ)
+        { id: "cola_05",  name: "COCA COLA 0.5 PET",    price: 11000, category: "BAR", icon: "🥤", isDrink: true, quickTab: 2 },
+        { id: "cola_15",  name: "COCA COLA 1.5 PET",    price: 21000, category: "BAR", icon: "🥤", isDrink: true, quickTab: 2 },
+        { id: "fanta_05", name: "FANTA 0.5 PET",        price: 11000, category: "BAR", icon: "🍊", isDrink: true, quickTab: 2 },
+        { id: "spr_05",   name: "SPRITE 0.5 PET",       price: 11000, category: "BAR", icon: "🍋", isDrink: true, quickTab: 2 },
+        { id: "tea_lem",  name: "CHOY LIMONLI",         price: 9000,  category: "BAR", icon: "🍵", isDrink: true, quickTab: 3 },
+        { id: "coffee_a", name: "AMERIKANO",            price: 16000, category: "BAR", icon: "☕", isDrink: true, quickTab: 3 },
+        { id: "water_05", name: "SUV 0.5",              price: 5000,  category: "BAR", icon: "💧", isDrink: true, quickTab: 3 },
+        // DESERTLAR & AKSIYA & BIR MARTALIK & USLUGI
+        { id: "donat_ch", name: "DONAT SHOKOLADLI",     price: 18000, category: "DESERTLAR", icon: "🍩", quickTab: 3 },
+        { id: "tirami",   name: "TIRAMISU",             price: 24000, category: "DESERTLAR", icon: "🍰", quickTab: 3 },
+        { id: "ak_combo", name: "AKSIYA DUO SET",       price: 75000, category: "AKSIYA", icon: "⭐", quickTab: 3 },
+        { id: "paket_mw", name: "PAKET MAXWAY",         price: 1000,  category: "BIR MARTALIK", icon: "🛍️", quickTab: 3 },
+        { id: "usl_box",  name: "LUNCH BOX",            price: 2000,  category: "USLUGI", icon: "📦", quickTab: 3 }
+      ]
+    };
+
+    /* ==========================================================================
+       2. SOUND ENGINE & FORMATTING HELPERS
+       ========================================================================== */
+    let audioCtx = null;
+    let isMuted = false;
+
+    function playSound(type) {
+      if (isMuted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (type === "beep") {
+          osc.type = "sine"; osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.06, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now); osc.stop(now + 0.06);
+        } else if (type === "success") {
+          osc.type = "triangle"; osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.07); osc.frequency.setValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        } else if (type === "error") {
+          osc.type = "sawtooth"; osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.16);
+          gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.18);
+        } else if (type === "cash") {
+          osc.type = "sine"; osc.frequency.setValueAtTime(1100, now);
+          osc.frequency.setValueAtTime(1480, now + 0.06);
+          gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.18);
+        }
+      } catch (e) {}
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      const btn = document.getElementById("btn-mute");
+      if (btn) btn.textContent = isMuted ? "🔇" : "🔊";
+    }
+
+    function formatUZS(val) {
+      return Number(val || 0).toLocaleString("ru-RU") + " Сум";
+    }
+
+    function formatTimeSec(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+
+    function getNowTimeStr() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    }
+
+    function showToast(msg, type = "info") {
+      const box = document.getElementById("toast-container");
+      if (!box) return;
+      const colors = {
+        info: "bg-slate-800 border-sky-400 text-white",
+        success: "bg-emerald-800 border-emerald-400 text-white",
+        error: "bg-rose-800 border-rose-400 text-white",
+        warn: "bg-amber-700 border-amber-300 text-white"
+      };
+      const el = document.createElement("div");
+      el.className = `px-3.5 py-2 rounded-lg border-l-4 shadow-xl text-xs font-semibold pointer-events-auto transition-opacity duration-300 ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 300); }, 3200);
+    }
+
+    function openModal(html, maxWidth = "max-w-lg") {
+      const cont = document.getElementById("modal-container");
+      cont.className = `bg-[#2c2c2c] text-white border border-[#555] rounded-xl shadow-2xl w-full ${maxWidth} overflow-hidden`;
+      cont.innerHTML = html;
+      document.getElementById("modal-backdrop").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.add("hidden");
+    }
+
+    /* ==========================================================================
+       3. PROFILE, LOBBY, ACHIEVEMENTS & EXAM ID AUTH
+       ========================================================================== */
+    let userProfile = {
+      name: "Кассир симулятор",
+      branch: "Касса симулятор",
+      totalClients: 0,
+      bestScore: null,
+      totalShifts: 0,
+      achievements: [],
+      history: []
+    };
+
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          userProfile = Object.assign(userProfile, p);
+          if (!BRANCHES.includes(userProfile.branch)) userProfile.branch = BRANCHES[0];
+        }
+      } catch (e) {}
+    }
+
+    function saveProfile() {
+      try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(userProfile)); } catch (e) {}
+      renderLobbyProfile();
+    }
+
+    function unlockAchievement(id) {
+      if (!userProfile.achievements.includes(id)) {
+        userProfile.achievements.push(id);
+        const ach = ACHIEVEMENTS.find(a => a.id === id);
+        if (ach) showToast(`🏆 Достижение: ${ach.title}!`, "success");
+        saveProfile();
+      }
+    }
+
+    function renderLobbyProfile() {
+      document.getElementById("lobby-user-name").textContent = userProfile.name;
+      document.getElementById("lobby-user-branch").textContent = "Филиал: " + userProfile.branch;
+      document.getElementById("top-profile-label").textContent = `${userProfile.name} • ${userProfile.branch}`;
+      document.getElementById("top-cashier-name").textContent = userProfile.name;
+      document.getElementById("stat-total-clients").textContent = userProfile.totalClients;
+      document.getElementById("stat-best-score").textContent = userProfile.bestScore !== null ? userProfile.bestScore + "%" : "—";
+      document.getElementById("stat-total-shifts").textContent = userProfile.totalShifts;
+      document.getElementById("lobby-shift-num").textContent = state.shiftNumber;
+
+      const achEl = document.getElementById("lobby-achievements");
+      document.getElementById("ach-counter").textContent = `${userProfile.achievements.length} / ${ACHIEVEMENTS.length}`;
+      achEl.innerHTML = ACHIEVEMENTS.map(a => {
+        const got = userProfile.achievements.includes(a.id);
+        return `
+          <div class="p-2 rounded-lg border ${got ? "bg-amber-500/15 border-amber-400/50 text-white" : "bg-[#18181f] border-white/5 text-slate-500 opacity-65"} flex items-center gap-2">
+            <span class="text-base">${a.icon}</span>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold truncate">${a.title}</div>
+              <div class="text-[9px] truncate opacity-80">${a.desc}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openEditProfileModal() {
+      const optionsHtml = BRANCHES.map(b => `<option value="${b}" ${b === userProfile.branch ? "selected" : ""}>${b}</option>`).join("");
+      openModal(`
+        <div class="p-4 bg-[#22222a] border-b border-white/10 flex justify-between items-center">
+          <h3 class="font-extrabold text-sm uppercase">Профиль кассира</h3>
+          <button onclick="closeModal()" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        <div class="p-4 space-y-3 text-xs">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">ФИО / Имя кассира</label>
+            <input id="edit-prof-name" type="text" value="${userProfile.name.replace(/"/g, '&quot;')}" class="w-full px-3 py-2 rounded bg-[#18181f] border border-white/15 text-white focus:outline-none focus:border-purple-400" />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Филиал MaxWay</label>
+            <select id="edit-prof-branch" class="w-full px-3 py-2 rounded bg-[#18181f] border border-white/15 text-white focus:outline-none focus:border-purple-400">${optionsHtml}</select>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal()" class="iiko-btn flex-1 py-2 rounded bg-slate-600 hover:bg-slate-500 font-bold">Отмена</button>
+            <button onclick="saveEditedProfile()" class="iiko-btn flex-1 py-2 rounded bg-purple-600 hover:bg-purple-500 font-bold">Сохранить</button>
+          </div>
+        </div>
+      `, "max-w-md");
+    }
+
+    function saveEditedProfile() {
+      const name = document.getElementById("edit-prof-name").value.trim() || "Кассир симулятор";
+      const branch = document.getElementById("edit-prof-branch").value || BRANCHES[0];
+      userProfile.name = name;
+      userProfile.branch = branch;
+      saveProfile();
+      updateBranchAndShiftLabels();
+      closeModal();
+      showToast("Профиль обновлён", "success");
+    }
+
+    function openHistoryModal() {
+      const rows = (userProfile.history || []).slice(0, 15);
+      openModal(`
+        <div class="p-4 bg-[#22222a] border-b border-white/10 flex justify-between items-center">
+          <h3 class="font-extrabold text-sm uppercase">История смен</h3>
+          <button onclick="closeModal()" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        <div class="p-4 max-h-80 overflow-y-auto iiko-dark-scroll text-xs space-y-2">
+          ${rows.length === 0 ? `<div class="text-slate-400 text-center py-6">Пока нет завершённых смен.</div>` : rows.map(r => `
+            <div class="p-2.5 rounded-lg bg-[#18181f] border border-white/10 flex items-center justify-between">
+              <div>
+                <div class="font-bold text-white">${r.mode} • ${r.date}</div>
+                <div class="text-[11px] text-slate-400">Клиентов: ${r.served} • Ошибок: ${r.mistakes} • Время: ${formatTimeSec(r.timeSec)}</div>
+              </div>
+              <div class="text-right">
+                <div class="font-extrabold ${r.percent >= 80 ? "text-emerald-400" : "text-amber-300"}">${r.percent}%</div>
+                <div class="text-[10px] text-purple-300">Бонус: +${r.bonus || 0}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="p-3 bg-[#22222a] border-t border-white/10 text-right">
+          <button onclick="closeModal()" class="iiko-btn px-4 py-1.5 rounded bg-slate-600 hover:bg-slate-500 text-xs font-bold">Закрыть</button>
+        </div>
+      `, "max-w-lg");
+    }
+
+    let selectedTrainType = "infinite";
+    let selectedTrainParam = 10;
+
+    function selectTrainType(t) {
+      selectedTrainType = t;
+      ["infinite", "timed", "count"].forEach(k => {
+        const el = document.getElementById("train-type-" + k);
+        if (!el) return;
+        if (k === t) {
+          el.className = "iiko-btn p-2.5 rounded-xl border-2 border-sky-400 bg-sky-500/20 text-left";
+        } else {
+          el.className = "iiko-btn p-2.5 rounded-xl border-2 border-white/10 bg-[#18181f] text-left hover:border-white/30";
+        }
+      });
+      const wrap = document.getElementById("train-param-wrap");
+      const label = document.getElementById("train-param-label");
+      const chips = document.getElementById("train-param-chips");
+      if (t === "infinite") {
+        wrap.classList.add("hidden");
+      } else {
+        wrap.classList.remove("hidden");
+        const opts = t === "timed" ? [5, 10, 15] : [5, 10, 15];
+        selectedTrainParam = opts[0];
+        label.textContent = t === "timed" ? "Длительность (минут):" : "Количество клиентов:";
+        chips.innerHTML = opts.map(v => `
+          <button onclick="setTrainParam(${v}, this)" class="train-chip px-3 py-1 rounded-lg text-xs font-bold border ${v === selectedTrainParam ? "bg-sky-600 border-sky-300 text-white" : "bg-[#18181f] border-white/15 text-slate-300"}">${v}</button>
+        `).join("");
+      }
+    }
+
+    function setTrainParam(v, btn) {
+      selectedTrainParam = v;
+      document.querySelectorAll(".train-chip").forEach(b => {
+        b.className = "train-chip px-3 py-1 rounded-lg text-xs font-bold border bg-[#18181f] border-white/15 text-slate-300";
+      });
+      if (btn) btn.className = "train-chip px-3 py-1 rounded-lg text-xs font-bold border bg-sky-600 border-sky-300 text-white";
+    }
+
+    function openExamAuthModal() {
+      openModal(`
+        <div class="p-4 bg-[#22222a] border-b border-white/10 flex justify-between items-center">
+          <h3 class="font-extrabold text-sm uppercase text-emerald-300">🎓 Вход на экзамен по ID</h3>
+          <button onclick="closeModal()" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        <div class="p-4 space-y-3 text-xs">
+          <p class="text-slate-300">Введите персональный ID, выданный администратором (например, <b class="text-white">MW-001</b>):</p>
+          <input id="exam-id-input" type="text" placeholder="MW-001" onkeydown="if(event.key==='Enter')verifyAndStartExam()" class="w-full px-3 py-2.5 rounded-lg bg-[#18181f] border border-emerald-500/40 text-white font-bold uppercase tracking-wider text-sm focus:outline-none focus:border-emerald-400" />
+          <div id="exam-auth-error" class="text-rose-400 font-semibold min-h-[16px]"></div>
+          <div class="flex gap-2">
+            <button onclick="closeModal()" class="iiko-btn flex-1 py-2.5 rounded-lg bg-slate-600 hover:bg-slate-500 font-bold">Отмена</button>
+            <button id="btn-verify-exam" onclick="verifyAndStartExam()" class="iiko-btn flex-1 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-extrabold text-white">Проверить ID и начать</button>
+          </div>
+        </div>
+      `, "max-w-md");
+      setTimeout(() => { const inp = document.getElementById("exam-id-input"); if (inp) inp.focus(); }, 100);
+    }
+
+    async function verifyAndStartExam() {
+      const rawId = (document.getElementById("exam-id-input").value || "").trim();
+      const errEl = document.getElementById("exam-auth-error");
+      const btn = document.getElementById("btn-verify-exam");
+      if (!rawId) {
+        errEl.textContent = "Введите ваш персональный ID.";
+        return;
+      }
+      if (!EXAM_API_URL || !EXAM_API_URL.includes("/exec")) {
+        errEl.textContent = "Ссылка EXAM_API_URL не настроена администратором.";
+        return;
+      }
+      errEl.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Проверка ID...";
+
+      try {
+        const resp = await fetch(`${EXAM_API_URL}?action=verify&id=${encodeURIComponent(rawId)}`, { method: "GET" });
+        const data = await resp.json();
+        if (!data || !data.ok) {
+          playSound("error");
+          errEl.textContent = (data && data.error) ? data.error : "Доступ на экзамен отклонен.";
+          btn.disabled = false;
+          btn.textContent = "Проверить ID и начать";
+          return;
+        }
+        playSound("success");
+        userProfile.name = data.fio || userProfile.name;
+        if (data.branch) userProfile.branch = data.branch;
+        saveProfile();
+
+        state.examMeta = {
+          id: data.id,
+          fio: data.fio,
+          branch: data.branch,
+          examType: data.examType || "count",
+          examParam: Number(data.examParam) || 10,
+          passPercent: Number(data.passPercent) || 80,
+          examTitle: data.examTitle || "Экзамен MaxWay"
+        };
+        closeModal();
+        launchSelectedMode("exam");
       } catch (e) {
         playSound("error");
         errEl.textContent = "Ошибка соединения с таблицей экзамена. Проверьте интернет и попробуйте снова.";
@@ -922,56 +1394,165 @@
       const namePool = lang === "uz"
         ? (gender === "m" ? UZ_NAMES_M : UZ_NAMES_F)
         : (gender === "m" ? RU_NAMES_M : RU_NAMES_F);
+
+      const hairStyle = gender === "m"
+        ? pickRand(["short", "spiky", "side_part", "curly", "buzz"])
+        : pickRand(["long", "bob", "ponytail", "bun"]);
+
+      const facialHair = gender === "m"
+        ? pickRand(["none", "none", "stubble", "full_beard", "goatee", "mustache"])
+        : "none";
+
+      const glasses = pickRand(["none", "none", "none", "round", "square", "sunglasses"]);
+      const hat = Math.random() < 0.24 ? pickRand(["cap", "beanie"]) : null;
+      const headphones = !hat && Math.random() < 0.18;
+      const earrings = gender === "f" && Math.random() < 0.45;
+
       return {
         name: pickRand(namePool),
         gender,
         skin: pickRand(["#f6d5b8", "#ecc09b", "#dfb089", "#c9956b"]),
-        hairColor: pickRand(["#1f1b18", "#3b2618", "#5a3825", "#2c2420", "#6b4423"]),
+        hairColor: pickRand(["#1a1715", "#2d1e15", "#4a2e1b", "#5c3a21", "#23201e", "#6b4423"]),
         shirtColor: pickRand(["#6d28d9", "#0284c7", "#059669", "#d97706", "#dc2626", "#2563eb", "#7c3aed", "#0f766e"]),
         accentColor: pickRand(["#facc15", "#38bdf8", "#f472b6", "#a7f3d0", "#fde68a"]),
-        hat: Math.random() < 0.28 ? pickRand(["cap", "beanie"]) : null,
-        glasses: Math.random() < 0.22
+        hairStyle,
+        facialHair,
+        glasses,
+        hat,
+        headphones,
+        earrings
       };
     }
 
     function buildCharacterSVG(prof, mood = "happy") {
       if (!prof) return "";
+
+      // Задний слой волос (за головой)
+      let backHairSvg = "";
+      if (prof.gender === "f") {
+        if (prof.hairStyle === "long") {
+          backHairSvg = `<path d="M20 40 C20 17 68 17 68 40 L71 76 C63 73 59 69 59 55 L29 55 C29 69 25 73 17 76 Z" fill="${prof.hairColor}"/>`;
+        } else if (prof.hairStyle === "bob") {
+          backHairSvg = `<path d="M21 40 C21 18 67 18 67 40 L68 62 C61 61 58 58 58 50 L30 50 C30 58 27 61 20 62 Z" fill="${prof.hairColor}"/>`;
+        } else if (prof.hairStyle === "ponytail") {
+          backHairSvg = `
+            <path d="M58 30 C72 28 76 48 68 66 C63 62 62 50 60 40 Z" fill="${prof.hairColor}"/>
+            <circle cx="62" cy="34" r="3.5" fill="${prof.accentColor}"/>
+          `;
+        } else if (prof.hairStyle === "bun") {
+          backHairSvg = `
+            <circle cx="44" cy="18" r="10" fill="${prof.hairColor}"/>
+            <path d="M36 22 Q44 19 52 22" stroke="${prof.accentColor}" stroke-width="2.5" fill="none"/>
+          `;
+        }
+      }
+
+      // Передний слой волос / чёлка (рисуется ПОВЕРХ лица, если нет головного убора)
+      let frontHairSvg = "";
+      if (!prof.hat) {
+        if (prof.gender === "m") {
+          if (prof.hairStyle === "spiky") {
+            frontHairSvg = `<path d="M24 39 C23 26 28 19 34 23 L39 17 L44 22 L50 16 L54 22 C61 20 65 27 64 39 C61 31 54 29 44 29 C34 29 27 31 24 39 Z" fill="${prof.hairColor}"/>`;
+          } else if (prof.hairStyle === "side_part") {
+            frontHairSvg = `<path d="M24 41 C23 22 44 17 59 22 C64 25 65 33 64 41 C61 33 54 29 36 31 C30 32 27 36 24 41 Z" fill="${prof.hairColor}"/>`;
+          } else if (prof.hairStyle === "curly") {
+            frontHairSvg = `
+              <g fill="${prof.hairColor}">
+                <circle cx="29" cy="29" r="7"/><circle cx="38" cy="24" r="7.5"/>
+                <circle cx="49" cy="24" r="7.5"/><circle cx="58" cy="29" r="7"/>
+                <circle cx="26" cy="36" r="4.5"/><circle cx="62" cy="36" r="4.5"/>
+              </g>
+            `;
+          } else if (prof.hairStyle === "buzz") {
+            frontHairSvg = `<path d="M25 38 C25 22 63 22 63 38 C59 30 52 28 44 28 C36 28 29 30 25 38 Z" fill="${prof.hairColor}" opacity="0.88"/>`;
+          } else {
+            frontHairSvg = `<path d="M24 40 C24 20 64 20 64 40 C60 31 53 28 44 28 C35 28 28 31 24 40 Z" fill="${prof.hairColor}"/>`;
+          }
+        } else {
+          frontHairSvg = `<path d="M24 42 C24 21 64 21 64 42 C58 31 51 29 46 31 C40 28 31 31 24 42 Z" fill="${prof.hairColor}"/>`;
+        }
+      }
+
+      // Борода и усы (для мужчин, рисуются ПОВЕРХ лица)
+      let beardSvg = "";
+      if (prof.facialHair === "stubble") {
+        beardSvg = `<path d="M27 51 C27 63 36 66 44 66 C52 66 61 63 61 51 C58 56 52 58 44 58 C36 58 30 56 27 51 Z" fill="${prof.hairColor}" opacity="0.22"/>`;
+      } else if (prof.facialHair === "full_beard") {
+        beardSvg = `
+          <path d="M26 49 C26 64 35 68 44 68 C53 68 62 64 62 49 C60 54 55 56 49 54 C46 53 42 53 39 54 C33 56 28 54 26 49 Z" fill="${prof.hairColor}"/>
+          <path d="M36 53 Q44 50 52 53 Q44 55 36 53 Z" fill="${prof.hairColor}"/>
+        `;
+      } else if (prof.facialHair === "goatee") {
+        beardSvg = `
+          <path d="M37 59 C37 65 40 67 44 67 C48 67 51 65 51 59 Q44 61 37 59 Z" fill="${prof.hairColor}"/>
+          <path d="M37 53 Q44 50 51 53" stroke="${prof.hairColor}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        `;
+      } else if (prof.facialHair === "mustache") {
+        beardSvg = `<path d="M35 53 Q40 49 44 52 Q48 49 53 53" stroke="${prof.hairColor}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+      }
+
+      // Брови и рот по настроению
+      const mouthColor = prof.facialHair === "full_beard" ? "#f6d5b8" : "#5b3424";
       const mouthMap = {
-        happy: `<path d="M36 53 Q44 60 52 53" stroke="#5b3424" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
-        neutral: `<line x1="38" y1="55" x2="50" y2="55" stroke="#5b3424" stroke-width="2.2" stroke-linecap="round"/>`,
-        impatient: `<path d="M37 57 Q44 53 51 57" stroke="#5b3424" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
-        angry: `<path d="M36 58 Q44 51 52 58" stroke="#7f1d1d" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+        happy: `<path d="M37 56 Q44 61 51 56" stroke="${mouthColor}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`,
+        neutral: `<line x1="39" y1="57" x2="49" y2="57" stroke="${mouthColor}" stroke-width="2.1" stroke-linecap="round"/>`,
+        impatient: `<path d="M38 58 Q44 55 50 58" stroke="${mouthColor}" stroke-width="2.1" fill="none" stroke-linecap="round"/>`,
+        angry: `<path d="M37 59 Q44 54 51 59" stroke="${prof.facialHair === "full_beard" ? "#fca5a5" : "#7f1d1d"}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
       };
+
       const brows = mood === "angry"
-        ? `<path d="M31 39 L40 42 M57 39 L48 42" stroke="#2c1d15" stroke-width="2.4" stroke-linecap="round"/>`
+        ? `<path d="M31 38 L40 41 M57 38 L48 41" stroke="${prof.hairColor}" stroke-width="2.4" stroke-linecap="round"/>`
         : mood === "impatient"
-        ? `<path d="M32 40 L40 41 M56 40 L48 41" stroke="#2c1d15" stroke-width="2" stroke-linecap="round"/>`
-        : "";
-      const hair = prof.gender === "f"
-        ? `<path d="M21 44 C21 20 67 20 67 44 L69 66 C62 62 59 56 59 45 C54 32 34 32 29 45 C29 56 26 62 19 66 Z" fill="${prof.hairColor}"/>`
-        : `<path d="M23 41 C23 21 65 21 65 41 C61 31 53 28 44 28 C35 28 27 31 23 41 Z" fill="${prof.hairColor}"/>`;
+        ? `<path d="M31 39 L40 40 M57 39 L48 40" stroke="${prof.hairColor}" stroke-width="2.1" stroke-linecap="round"/>`
+        : `<path d="M31 40 Q35.5 38 40 40 M48 40 Q52.5 38 57 40" stroke="${prof.hairColor}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+
+      // Головные уборы
       const hatSvg = prof.hat === "cap"
-        ? `<path d="M22 33 C24 18 64 18 66 33 Z" fill="${prof.shirtColor}"/><rect x="20" y="31" width="52" height="5" rx="2.5" fill="${prof.accentColor}"/>`
+        ? `<path d="M22 34 C24 18 64 18 66 34 Z" fill="${prof.shirtColor}"/><rect x="20" y="31" width="52" height="5" rx="2.5" fill="${prof.accentColor}"/>`
         : prof.hat === "beanie"
-        ? `<path d="M22 35 C22 18 66 18 66 35 Z" fill="${prof.shirtColor}"/><circle cx="44" cy="18" r="4.5" fill="${prof.accentColor}"/>`
+        ? `<path d="M22 35 C22 17 66 17 66 35 Z" fill="${prof.shirtColor}"/><rect x="21" y="31" width="46" height="5" rx="2.5" fill="${prof.accentColor}"/><circle cx="44" cy="17" r="4.5" fill="${prof.accentColor}"/>`
         : "";
-      const glassesSvg = prof.glasses
-        ? `<g stroke="#1f2937" stroke-width="1.8" fill="rgba(255,255,255,0.22)"><rect x="30" y="41" width="12" height="8" rx="3"/><rect x="46" y="41" width="12" height="8" rx="3"/><line x1="42" y1="45" x2="46" y2="45"/></g>`
+
+      // Очки
+      let glassesSvg = "";
+      if (prof.glasses === "round") {
+        glassesSvg = `<g stroke="#1f2937" stroke-width="1.8" fill="rgba(255,255,255,0.22)"><circle cx="35.5" cy="45" r="5.5"/><circle cx="52.5" cy="45" r="5.5"/><line x1="41" y1="45" x2="47" y2="45"/></g>`;
+      } else if (prof.glasses === "square") {
+        glassesSvg = `<g stroke="#1f2937" stroke-width="1.8" fill="rgba(255,255,255,0.22)"><rect x="29.5" y="40.5" width="12" height="8.5" rx="2.5"/><rect x="46.5" y="40.5" width="12" height="8.5" rx="2.5"/><line x1="41.5" y1="44.5" x2="46.5" y2="44.5"/></g>`;
+      } else if (prof.glasses === "sunglasses") {
+        glassesSvg = `<g stroke="#111827" stroke-width="1.6" fill="#18181b"><rect x="29" y="40.5" width="13" height="8.5" rx="3"/><rect x="46" y="40.5" width="13" height="8.5" rx="3"/><line x1="42" y1="44" x2="46" y2="44"/><line x1="31.5" y1="42.5" x2="34.5" y2="42.5" stroke="#fff" stroke-width="1" opacity="0.55"/><line x1="48.5" y1="42.5" x2="51.5" y2="42.5" stroke="#fff" stroke-width="1" opacity="0.55"/></g>`;
+      }
+
+      // Наушники и серьги
+      const headphonesSvg = prof.headphones
+        ? `<path d="M21 44 C21 16 67 16 67 44" stroke="#334155" stroke-width="3.2" fill="none"/><rect x="18" y="40" width="5.5" height="12" rx="2.5" fill="${prof.accentColor}" stroke="#1e293b" stroke-width="1.2"/><rect x="64.5" y="40" width="5.5" height="12" rx="2.5" fill="${prof.accentColor}" stroke="#1e293b" stroke-width="1.2"/>`
+        : "";
+      const earringsSvg = prof.earrings
+        ? `<circle cx="24" cy="51.5" r="2" fill="#facc15"/><circle cx="64" cy="51.5" r="2" fill="#facc15"/>`
         : "";
 
       return `
         <svg width="88" height="106" viewBox="0 0 88 106" xmlns="http://www.w3.org/2000/svg">
           <ellipse cx="44" cy="102" rx="26" ry="4" fill="rgba(0,0,0,0.25)"/>
+          ${backHairSvg}
           <path d="M16 104 C16 79 28 70 44 70 C60 70 72 79 72 104 Z" fill="${prof.shirtColor}"/>
           <path d="M35 70 L44 82 L53 70 Z" fill="${prof.accentColor}" opacity="0.85"/>
           <rect x="38" y="61" width="12" height="12" rx="5" fill="${prof.skin}"/>
-          ${hair}
           <circle cx="24" cy="46" r="4.5" fill="${prof.skin}"/>
           <circle cx="64" cy="46" r="4.5" fill="${prof.skin}"/>
+          ${earringsSvg}
           <rect x="25" y="25" width="38" height="40" rx="18" fill="${prof.skin}"/>
+          <ellipse cx="31" cy="50" rx="3.2" ry="1.8" fill="#f43f5e" opacity="0.22"/>
+          <ellipse cx="57" cy="50" rx="3.2" ry="1.8" fill="#f43f5e" opacity="0.22"/>
+          ${frontHairSvg}
+          ${beardSvg}
           ${hatSvg}
-          <circle cx="36" cy="45" r="2.6" fill="#1f1b18"/>
-          <circle cx="52" cy="45" r="2.6" fill="#1f1b18"/>
+          ${headphonesSvg}
+          <circle cx="35.5" cy="45" r="2.5" fill="#1f1b18"/>
+          <circle cx="34.7" cy="44.2" r="0.8" fill="#ffffff"/>
+          <circle cx="52.5" cy="45" r="2.5" fill="#1f1b18"/>
+          <circle cx="51.7" cy="44.2" r="0.8" fill="#ffffff"/>
+          <path d="M44 46 L43 50.5 L45.5 50.5" stroke="#8c5a3c" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.65"/>
           ${brows}
           ${glassesSvg}
           ${mouthMap[mood] || mouthMap.happy}
@@ -992,6 +1573,7 @@
         "SHAURMA L (ORIGINAL)": { uz: "katta shaurma", ru: "большая шаурма" },
         "GERMAN DONAR": { uz: "German donar", ru: "Герман донар" },
         "KLAB SENDVICH": { uz: "Klab sendvich", ru: "Клаб сэндвич" },
+        "KLAB SENDVICH FRI": { uz: "Klab sendvich fri", ru: "Клаб сэндвич фри" },
         "KLABJON L": { uz: "Klabjon katta", ru: "Клабжон большой" },
         "GAMBURGER": { uz: "Gamburger", ru: "Гамбургер" },
         "CHIZBURGER": { uz: "Chizburger", ru: "Чизбургер" },
@@ -1023,7 +1605,7 @@
         let s = formatSpokenQtyItem(w.item.name, w.qty, lang);
         if (w.mods) {
           const sauceName = lang === "uz" ? w.mods.sauce.split("/")[0].trim() : (w.mods.sauce.split("/")[1] || w.mods.sauce).trim();
-          s += lang === "uz" ? ` (${w.mods.drink}, ${sauceName})` : ` (${w.mods.drink}, ${sauceName})`;
+          s += ` (${w.mods.drink}, ${sauceName})`;
         }
         return s;
       });
@@ -1098,11 +1680,11 @@
           detroitOptions, detailsOptions: [], postOptions: [
             { shape: "●", tone: "apologize_wait", label: "Попросить подождать", text: cLang === "uz" ? "Bir daqiqa kuting, hozir rasmiylashtiraman." : "Минутку, сейчас всё оформлю." }
           ],
-          dialogCount: 0, offeredSet: false, offeredDrink: false, offeredFries: false, redundantOfferCount: 0, upsellBoxTarget: null
+          dialogCount: 0
         };
       }
 
-      // 2. Обычный заказ или сценарий с вопросом
+      // 2. Обычный заказ или вопрос о составе
       const mainsPool = avail.filter(i => ["LAVASH", "SHAURMA", "SENDVICH", "BURGERLAR", "HOT-DOGLAR", "DONAR"].includes(i.category));
       const drinksPool = avail.filter(i => i.isDrink);
       const snacksPool = avail.filter(i => i.category === "SNEKLAR");
@@ -1114,8 +1696,11 @@
 
       const payMethod = pickRand(paymentsConfig);
       let switchPayMethod = null;
-      if (payMethod.id !== "cash" && Math.random() < 0.22) {
-        switchPayMethod = pickRand(paymentsConfig.filter(p => p.id !== payMethod.id));
+      if (payMethod.id !== "cash" && Math.random() < 0.28) {
+        // Часто переключаются на наличные или другой способ оплаты
+        switchPayMethod = Math.random() < 0.65
+          ? paymentsConfig[0]
+          : pickRand(paymentsConfig.filter(p => p.id !== payMethod.id));
       }
 
       const wantedItems = [];
@@ -1172,7 +1757,6 @@
           text: lang === "uz" ? "Bir soniya kuting, hozir chekni chiqaraman." : "Секундочку, сейчас оформлю чек." }
       ];
 
-      // Выбираем тип диалога: вопрос о составе (~20%) или обычный заказ
       const recipeKeys = Object.keys(recipesConfig).filter(k => avail.some(i => i.name === k));
       let flavor = "normal";
       let recipeTargetItem = null;
@@ -1226,15 +1810,125 @@
         currentSpeech, clarifiedSpeech, detailsSpeech,
         fullSummaryBody: buildOrderSummaryText(wantedItems, lang, typeUz, typeRu, payMethod),
         detroitOptions, detailsOptions, postOptions,
-        dialogCount: 0, offeredSet: false, offeredDrink: false, offeredFries: false, redundantOfferCount: 0,
-        upsellBoxTarget: boxesPool.length ? pickRand(boxesPool) : null
+        dialogCount: 0
       };
     }
 
     /* ==========================================================================
        6. CORE GAME STATE
        ========================================================================== */
-// ... existing code ... -->
+    const state = {
+      active: false,
+      mode: "training",         // "training" | "exam"
+      subMode: "infinite",      // "infinite" | "timed" | "count"
+      targetParam: 10,
+      examMeta: null,
+
+      posScreen: "login",
+      shiftNumber: 1,
+      checkCounter: 50,
+      loginPin: "",
+      cashDrawerBalance: 250000,
+      shiftSalesTotal: 0,
+      shiftChecksCount: 0,
+      shiftRefundsTotal: 0,
+      shiftRefundsCount: 0,
+
+      orderType: "dinein",
+      cart: [],
+      selectedCartIdx: -1,
+      categoryPath: [],
+      quickTab: 1,
+      stopCatPath: [],
+      ordersTab: "closed",
+
+      openOrders: [],
+      closedOrders: [],
+      docsLog: [],
+
+      // Payment screen state
+      payGroup: "cash",
+      paySubMethod: "cash",
+      payInputStr: "",
+      payLines: [],
+
+      // Customer & scoring
+      queueProfiles: [],
+      customer: null,
+      servedCount: 0,
+      score: 0,
+      maxScore: 0,
+      bonusPoints: 0,
+      cleanStreak: 0,
+      mistakes: [],
+      clientsSinceLastCancel: 0,
+      elapsedSec: 0,
+      patienceLeft: 120,
+      timerHandle: null,
+      stageCompact: false,
+
+      // Close shift wizard
+      closeShiftStep: 1,
+      closeShiftCashCounted: ""
+    };
+
+    /* ==========================================================================
+       7. SESSION LIFECYCLE & STAGE RENDERING
+       ========================================================================== */
+    function updateBranchAndShiftLabels() {
+      const br = userProfile.branch;
+      const nm = userProfile.name;
+      const now = new Date();
+      const dateStr = String(now.getDate()).padStart(2, "0") + "." + String(now.getMonth() + 1).padStart(2, "0") + "." + now.getFullYear();
+
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt("stage-branch-sign", br);
+      setTxt("stage-counter-label", `MAXWAY (${br}) • СМЕНА №${state.shiftNumber}`);
+      setTxt("pin-shift-badge", state.shiftNumber);
+      setTxt("pin-cashier-badge", nm);
+      setTxt("pin-branch-display", br);
+      setTxt("pin-date-display", "Дата: " + dateStr);
+      setTxt("receipt-cashier-label", nm);
+      setTxt("pay-cashier-label", nm);
+      setTxt("srv-cashier-name", nm);
+      setTxt("srv-cashier-sub", nm);
+      setTxt("srv-branch-name", br);
+      setTxt("srv-shift-num", state.shiftNumber);
+      setTxt("srv-shift-open", `Смена №${state.shiftNumber} открыта`);
+      setTxt("lobby-shift-num", state.shiftNumber);
+    }
+
+    function launchSelectedMode(mode) {
+      closeModal();
+      clearInterval(state.timerHandle);
+
+      state.active = true;
+      state.mode = mode;
+      if (mode === "exam" && state.examMeta) {
+        state.subMode = state.examMeta.examType || "count";
+        state.targetParam = state.examMeta.examParam || 10;
+      } else {
+        state.subMode = selectedTrainType;
+        state.targetParam = selectedTrainParam;
+        state.examMeta = null;
+      }
+
+      state.loginPin = "";
+      state.cart = [];
+      state.selectedCartIdx = -1;
+      state.categoryPath = [];
+      state.quickTab = 1;
+      state.orderType = "dinein";
+      state.customer = null;
+      state.servedCount = 0;
+      state.score = 0;
+      state.maxScore = 0;
+      state.bonusPoints = 0;
+      state.cleanStreak = 0;
+      state.mistakes = [];
+      state.clientsSinceLastCancel = 0;
+      state.elapsedSec = 0;
+
       document.getElementById("screen-lobby").classList.add("hidden");
       document.getElementById("game-wrapper").classList.remove("hidden");
       document.getElementById("game-wrapper").classList.add("flex");
@@ -1247,11 +1941,1441 @@
       renderCategoryColumn();
       renderQuickGrid();
       renderReceipt();
+      updateTelemetryHUD();
 
       const badge = document.getElementById("stage-mode-badge");
-// ... existing code ... -->
+      if (mode === "exam") {
+        badge.textContent = "ЭКЗАМЕН";
+        badge.className = "font-extrabold text-emerald-300";
+      } else {
+        badge.textContent = state.subMode === "infinite" ? "ТРЕНИРОВКА ∞" : "ТРЕНИРОВКА";
+        badge.className = "font-extrabold text-sky-300";
+      }
+
+      document.getElementById("hud-client-name").textContent = "Ожидание входа кассира";
+      document.getElementById("hud-client-speech").textContent = "Введите ПИН-код кассира (1234) на экране iiko ниже, чтобы открыть смену.";
+      document.getElementById("btn-open-detroit").classList.add("hidden");
+      document.getElementById("hud-status-badge").classList.add("hidden");
+      renderLoginDots();
+
+      state.timerHandle = setInterval(gameTick, 1000);
+    }
+
+    function returnToLobby() {
+      clearInterval(state.timerHandle);
+      state.active = false;
+      closeModal();
+      closeDetroitDialogue();
+      document.getElementById("game-wrapper").classList.add("hidden");
+      document.getElementById("game-wrapper").classList.remove("flex");
+      document.getElementById("screen-lobby").classList.remove("hidden");
+      document.getElementById("btn-finish-infinite").classList.add("hidden");
+      renderLobbyProfile();
+    }
+
+    function toggleStageHeight() {
+      state.stageCompact = !state.stageCompact;
+      const st = document.getElementById("customer-stage");
+      const btn = document.getElementById("btn-toggle-stage");
+      if (state.stageCompact) {
+        st.style.height = "74px";
+        btn.textContent = "Зал ▼";
+      } else {
+        st.style.height = "138px";
+        btn.textContent = "Зал ▲";
+      }
+    }
+
+    function initQueueProfiles() {
+      state.queueProfiles = [
+        generateRandomCustomerProfile("uz"),
+        generateRandomCustomerProfile("ru"),
+        generateRandomCustomerProfile("uz")
+      ];
+      document.getElementById("stage-queue-count").textContent = state.queueProfiles.length;
+    }
+
+    function renderStageActors(walking = false) {
+      const layer = document.getElementById("stage-actors-layer");
+      if (!layer) return;
+      let html = "";
+      if (state.customer) {
+        const pct = state.customer.patienceSec > 0 ? state.patienceLeft / state.customer.patienceSec : 1;
+        const mood = pct > 0.6 ? "happy" : pct > 0.35 ? "neutral" : pct > 0.18 ? "impatient" : "angry";
+        const animCls = walking ? "anim-walking" : (mood === "angry" ? "anim-angry" : "anim-idle");
+        html += `<div class="char-actor ${animCls}" style="left: 16%; z-index: 25;"><div class="char-body-wrap">${buildCharacterSVG(state.customer.profile, mood)}</div></div>`;
+      }
+      state.queueProfiles.slice(0, 2).forEach((prof, i) => {
+        const leftPos = i === 0 ? "7%" : "1%";
+        const scale = i === 0 ? 0.86 : 0.75;
+        const op = i === 0 ? 0.85 : 0.6;
+        html += `<div class="char-actor anim-idle" style="left: ${leftPos}; transform: scale(${scale}); opacity: ${op}; z-index: ${15 - i};"><div class="char-body-wrap">${buildCharacterSVG(prof, "neutral")}</div></div>`;
+      });
+      layer.innerHTML = html;
+      document.getElementById("stage-queue-count").textContent = state.queueProfiles.length;
+    }
+
+    function spawnNextCustomer() {
+      if (!state.active) return;
+      if (state.subMode === "count" && state.servedCount >= state.targetParam) {
+        finishSession();
+        return;
+      }
+      state.checkCounter += 1;
+      state.cart = [];
+      state.selectedCartIdx = -1;
+      state.orderType = "dinein";
+      state.payLines = [];
+      state.payInputStr = "";
+
+      const c = generateRandomizedCustomer(state.servedCount + 1);
+      state.customer = c;
+      state.patienceLeft = c.patienceSec;
+      state.queueProfiles.shift();
+      state.queueProfiles.push(generateRandomCustomerProfile(Math.random() < 0.65 ? "uz" : "ru"));
+
+      renderStageActors(true);
+      setTimeout(() => renderStageActors(false), 750);
+      updateCustomerHUD();
+      renderReceipt();
+      renderSubHeaderBar();
+      updateTelemetryHUD();
+    }
+
+    function updateCustomerHUD() {
+      const c = state.customer;
+      if (!c) return;
+      document.getElementById("hud-client-name").textContent = `${c.profile.name} (#${c.seqNum})`;
+      const langBadge = document.getElementById("hud-lang-badge");
+      langBadge.textContent = c.lang.toUpperCase();
+      langBadge.className = c.lang === "uz"
+        ? "text-[9px] font-extrabold px-1.5 py-[1px] rounded bg-emerald-100 text-emerald-800 border border-emerald-300"
+        : "text-[9px] font-extrabold px-1.5 py-[1px] rounded bg-sky-100 text-sky-800 border border-sky-300";
+
+      const stBadge = document.getElementById("hud-status-badge");
+      if (c.flavor === "cancel_order") {
+        stBadge.textContent = "ВОЗВРАТ ЧЕКА #" + c.targetCancelOrder.checkNumber;
+        stBadge.className = "text-[9px] font-bold px-1.5 py-[1px] rounded bg-rose-100 text-rose-800 border border-rose-300";
+      } else if (!c.hasResolvedQuestion) {
+        stBadge.textContent = "ВОПРОС О СОСТАВЕ";
+        stBadge.className = "text-[9px] font-bold px-1.5 py-[1px] rounded bg-amber-100 text-amber-800 border border-amber-300";
+      } else if (!c.hasRevealedLogistics) {
+        stBadge.textContent = "УТОЧНИТЬ ЗАЛ / ОПЛАТУ";
+        stBadge.className = "text-[9px] font-bold px-1.5 py-[1px] rounded bg-sky-100 text-sky-800 border border-sky-300";
+      } else {
+        stBadge.classList.add("hidden");
+      }
+
+      const speechEl = document.getElementById("hud-client-speech");
+      speechEl.textContent = c.currentSpeech;
+      const bubble = document.getElementById("speech-bubble-box");
+      if (bubble) {
+        bubble.classList.remove("speech-pop");
+        void bubble.offsetWidth;
+        bubble.classList.add("speech-pop");
+      }
+
+      const btnDetroit = document.getElementById("btn-open-detroit");
+      btnDetroit.classList.remove("hidden");
+      if (!c.hasResolvedQuestion || !c.hasRevealedLogistics) {
+        btnDetroit.classList.add("pulse-detroit");
+      } else {
+        btnDetroit.classList.remove("pulse-detroit");
+      }
+
+      updatePatienceBar();
+    }
+
+    function updatePatienceBar() {
+      const c = state.customer;
+      if (!c) return;
+      const pct = Math.max(0, Math.min(100, Math.round((state.patienceLeft / c.patienceSec) * 100)));
+      const bar = document.getElementById("hud-patience-bar");
+      const emoji = document.getElementById("hud-mood-emoji");
+      bar.style.width = pct + "%";
+      if (pct > 60) { bar.className = "h-full bg-emerald-500 transition-all duration-500"; emoji.textContent = "😊"; }
+      else if (pct > 35) { bar.className = "h-full bg-amber-400 transition-all duration-500"; emoji.textContent = "😐"; }
+      else if (pct > 18) { bar.className = "h-full bg-orange-500 transition-all duration-500"; emoji.textContent = "😕"; }
+      else { bar.className = "h-full bg-rose-600 transition-all duration-500"; emoji.textContent = "😠"; }
+    }
+
+    function updateTelemetryHUD() {
+      const prog = document.getElementById("stage-stat-progress");
+      if (state.subMode === "count") {
+        prog.textContent = `Клиент ${Math.min(state.servedCount + 1, state.targetParam)} / ${state.targetParam}`;
+      } else {
+        prog.textContent = `Обслужено: ${state.servedCount}`;
+      }
+      document.getElementById("stage-stat-score").textContent = `Баллы: ${state.score}`;
+      document.getElementById("stage-stat-bonus").textContent = `Бонусы: +${state.bonusPoints}`;
+
+      const timerEl = document.getElementById("stage-stat-timer");
+      if (state.subMode === "timed") {
+        const rem = Math.max(0, state.targetParam * 60 - state.elapsedSec);
+        timerEl.textContent = formatTimeSec(rem);
+        timerEl.className = rem <= 30 ? "font-mono font-bold text-rose-400" : "font-mono font-bold text-white";
+      } else {
+        timerEl.textContent = formatTimeSec(state.elapsedSec);
+        timerEl.className = "font-mono font-bold text-white";
+      }
+    }
+
+    function gameTick() {
+      if (!state.active) return;
+      if (state.posScreen === "login") return;
+
+      state.elapsedSec += 1;
+      if (state.subMode === "timed" && state.elapsedSec >= state.targetParam * 60) {
+        finishSession();
+        return;
+      }
+
+      if (state.customer && state.posScreen !== "close-shift") {
+        state.patienceLeft = Math.max(0, state.patienceLeft - 1);
+        updatePatienceBar();
+        if (state.patienceLeft === 0) {
+          recordMistake("Клиент не дождался и ушёл из очереди", 10);
+          playSound("error");
+          showToast("Клиент потерял терпение и ушёл (−10 б.)", "error");
+          state.servedCount += 1;
+          state.maxScore += 10;
+          state.cleanStreak = 0;
+          if (state.posScreen === "payment") switchPosScreen("order");
+          spawnNextCustomer();
+        }
+      }
+      updateTelemetryHUD();
+    }
+
+    function recordMistake(message, penalty) {
+      state.score = Math.max(0, state.score - penalty);
+      state.cleanStreak = 0;
+      state.mistakes.push({
+        client: state.customer ? state.customer.seqNum : state.servedCount + 1,
+        message,
+        penalty: -penalty
+      });
+      updateTelemetryHUD();
+    }
+
+    /* ==========================================================================
+       8. POS SCREEN NAVIGATION & PIN LOGIN
+       ========================================================================== */
+    function switchPosScreen(name) {
+      state.posScreen = name;
+      ["login", "order", "payment", "service", "orders", "stoplist", "close-shift"].forEach(s => {
+        const el = document.getElementById("screen-" + s);
+        if (!el) return;
+        if (s === name) {
+          el.classList.remove("hidden");
+          el.classList.add("flex");
+        } else {
+          el.classList.add("hidden");
+          el.classList.remove("flex");
+        }
+      });
+      if (name === "order") {
+        renderSubHeaderBar();
+        renderReceipt();
+        renderCategoryColumn();
+        renderQuickGrid();
+      } else if (name === "stoplist") {
+        renderStoplistTable();
+        renderStoplistClassifier();
+      }
+    }
+
+    function lockTerminal() {
+      state.loginPin = "";
+      renderLoginDots();
+      switchPosScreen("login");
+      showToast("Касса заблокирована", "info");
+    }
+
+    function renderLoginDots() {
+      const wrap = document.getElementById("login-pin-dots");
+      if (!wrap) return;
+      let html = "";
+      for (let i = 0; i < 4; i++) {
+        html += i < state.loginPin.length
+          ? `<span class="w-2.5 h-2.5 rounded-full bg-[#ef3124] border border-[#ef3124]"></span>`
+          : `<span class="w-2.5 h-2.5 rounded-full border border-slate-400"></span>`;
+      }
+      wrap.innerHTML = html;
+    }
+
+    function pressLoginPin(d) {
+      if (state.loginPin.length >= 4) return;
+      playSound("beep");
+      state.loginPin += d;
+      document.getElementById("login-error-msg").textContent = "";
+      renderLoginDots();
+      if (state.loginPin.length === 4) {
+        setTimeout(() => {
+          if (state.loginPin === "1234") {
+            playSound("success");
+            state.loginPin = "";
+            switchPosScreen("order");
+            if (!state.customer) spawnNextCustomer();
+          } else {
+            playSound("error");
+            document.getElementById("login-error-msg").textContent = "Неверный ПИН (используйте 1234)";
+            state.loginPin = "";
+            renderLoginDots();
+          }
+        }, 120);
+      }
+    }
+
+    function backspaceLoginPin() {
+      state.loginPin = state.loginPin.slice(0, -1);
+      renderLoginDots();
+    }
+
+    /* ==========================================================================
+       9. ORDER SCREEN: RECEIPT, CATEGORIES, QUICK MENU, MODIFIERS
+       ========================================================================== */
+    function renderSubHeaderBar() {
+      const box = document.getElementById("sub-header-left");
+      if (!box) return;
+      if (state.selectedCartIdx >= 0 && state.cart[state.selectedCartIdx]) {
+        box.innerHTML = `
+          <button onclick="openCommentModal(false)" class="iiko-btn px-4 h-full bg-[#dde896] text-slate-900 font-bold text-xs border-r border-slate-300">КОММЕНТ.</button>
+          <button onclick="openCommentModal(true)" class="iiko-btn px-4 h-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs border-r border-slate-300">Комментарий к напиткам</button>
+          <div class="flex-1 flex items-center px-3 text-xs text-slate-500 truncate">${userProfile.branch} • Смена №${state.shiftNumber}</div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="w-full h-full bg-[#fde8e8] px-3 flex items-center justify-between text-xs text-[#9b1c1c]">
+            <span class="truncate">Пустой список участников в мотивационных программах: [Выполнение плана продаж]</span>
+            <span class="hidden sm:inline font-bold ml-2 shrink-0 text-slate-700">${userProfile.branch} • Выручка: ${formatUZS(state.shiftSalesTotal)}</span>
+          </div>
+        `;
+      }
+    }
+
+    function toggleOrderType() {
+      playSound("beep");
+      state.orderType = state.orderType === "dinein" ? "takeaway" : "dinein";
+      renderReceipt();
+    }
+
+    function getCartTotal() {
+      return state.cart.reduce((sum, row) => sum + row.price * row.qty, 0);
+    }
+
+    function renderReceipt() {
+      document.getElementById("receipt-time").textContent = getNowTimeStr();
+      document.getElementById("receipt-check-num").textContent = state.checkCounter;
+      const btnType = document.getElementById("btn-order-type");
+      btnType.textContent = state.orderType === "dinein" ? "Заказ в зал" : "С собой (пакет)";
+
+      const list = document.getElementById("receipt-items-list");
+      if (state.cart.length === 0) {
+        list.innerHTML = `<div class="h-full flex items-center justify-center text-slate-400 text-xs">Чек пуст</div>`;
+      } else {
+        list.innerHTML = state.cart.map((row, idx) => {
+          const sel = idx === state.selectedCartIdx ? "receipt-row-selected" : "hover:bg-slate-50";
+          const modsHtml = row.mods
+            ? `<div class="text-[10px] text-purple-700 font-semibold pl-2">↳ ${row.mods.drink} • ${row.mods.sauce}</div>`
+            : "";
+          const commHtml = row.comment
+            ? `<div class="text-[10px] text-amber-700 italic pl-2">💬 ${row.comment}</div>`
+            : "";
+          return `
+            <div onclick="selectCartRow(${idx})" class="px-2.5 py-2 cursor-pointer ${sel}">
+              <div class="flex items-start justify-between gap-2 text-xs text-slate-900">
+                <div class="font-bold leading-snug">${row.name}</div>
+                <div class="shrink-0 font-bold text-right">${formatUZS(row.price * row.qty)}</div>
+              </div>
+              <div class="flex justify-between text-[10px] text-slate-500 mt-0.5">
+                <span>${row.qty} × ${formatUZS(row.price)}</span>
+              </div>
+              ${modsHtml}${commHtml}
+            </div>
+          `;
+        }).join("");
+      }
+
+      const tot = getCartTotal();
+      document.getElementById("receipt-subtotal").textContent = formatUZS(tot);
+      document.getElementById("receipt-total").textContent = formatUZS(tot);
+      renderSubHeaderBar();
+    }
+
+    function selectCartRow(idx) {
+      state.selectedCartIdx = idx === state.selectedCartIdx ? -1 : idx;
+      renderReceipt();
+    }
+
+    function addItemToCart(itemId) {
+      const item = menuConfig.items.find(i => i.id === itemId);
+      if (!item) return;
+      if (item.stoplist) {
+        playSound("error");
+        showToast(`${item.name} находится в СТОП-ЛИСТЕ!`, "error");
+        return;
+      }
+      playSound("beep");
+      if (item.hasBoxMods) {
+        openBoxModifierModal(item);
+        return;
+      }
+      const existingIdx = state.cart.findIndex(r => r.id === item.id && !r.mods && !r.comment);
+      if (existingIdx >= 0) {
+        state.cart[existingIdx].qty += 1;
+        state.selectedCartIdx = existingIdx;
+      } else {
+        state.cart.push({ id: item.id, name: item.name, price: item.price, qty: 1, mods: null, comment: "" });
+        state.selectedCartIdx = state.cart.length - 1;
+      }
+      renderReceipt();
+    }
+
+    function openBoxModifierModal(item) {
+      let chosenDrink = menuConfig.modifiers.drink[0].name;
+      let chosenSauce = menuConfig.modifiers.sauce[0].name;
+      window._tempBoxItem = item;
+      window._tempBoxDrink = chosenDrink;
+      window._tempBoxSauce = chosenSauce;
+
+      const drinksHtml = menuConfig.modifiers.drink.map((d, i) => `
+        <button onclick="pickBoxMod('drink','${d.name.replace(/'/g, "\\'")}',this)" class="mod-drink-btn iiko-btn p-2 rounded border text-xs font-bold ${i === 0 ? "bg-purple-600 border-purple-300 text-white" : "bg-[#18181f] border-white/15 text-slate-200"}">${d.name}</button>
+      `).join("");
+      const saucesHtml = menuConfig.modifiers.sauce.map((s, i) => `
+        <button onclick="pickBoxMod('sauce','${s.name.replace(/'/g, "\\'")}',this)" class="mod-sauce-btn iiko-btn p-2 rounded border text-xs font-bold ${i === 0 ? "bg-amber-600 border-amber-300 text-white" : "bg-[#18181f] border-white/15 text-slate-200"}">${s.name}</button>
+      `).join("");
+
+      openModal(`
+        <div class="p-4 bg-[#22222a] border-b border-white/10 flex justify-between items-center">
+          <h3 class="font-extrabold text-sm uppercase">Модификаторы: ${item.name}</h3>
+          <button onclick="closeModal()" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        <div class="p-4 space-y-3 text-xs">
+          <div>
+            <div class="font-bold text-slate-300 mb-1.5">1. Выберите напиток:</div>
+            <div class="grid grid-cols-2 gap-1.5">${drinksHtml}</div>
+          </div>
+          <div>
+            <div class="font-bold text-slate-300 mb-1.5">2. Выберите соус:</div>
+            <div class="grid grid-cols-2 gap-1.5">${saucesHtml}</div>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal()" class="iiko-btn flex-1 py-2 rounded bg-slate-600 font-bold">Отмена</button>
+            <button onclick="confirmBoxModifier()" class="iiko-btn flex-1 py-2 rounded bg-emerald-600 hover:bg-emerald-500 font-extrabold">Добавить в чек</button>
+          </div>
+        </div>
+      `, "max-w-md");
+    }
+
+    function pickBoxMod(kind, val, btn) {
+      if (kind === "drink") {
+        window._tempBoxDrink = val;
+        document.querySelectorAll(".mod-drink-btn").forEach(b => b.className = "mod-drink-btn iiko-btn p-2 rounded border text-xs font-bold bg-[#18181f] border-white/15 text-slate-200");
+        btn.className = "mod-drink-btn iiko-btn p-2 rounded border text-xs font-bold bg-purple-600 border-purple-300 text-white";
+      } else {
+        window._tempBoxSauce = val;
+        document.querySelectorAll(".mod-sauce-btn").forEach(b => b.className = "mod-sauce-btn iiko-btn p-2 rounded border text-xs font-bold bg-[#18181f] border-white/15 text-slate-200");
+        btn.className = "mod-sauce-btn iiko-btn p-2 rounded border text-xs font-bold bg-amber-600 border-amber-300 text-white";
+      }
+    }
+
+    function confirmBoxModifier() {
+      const item = window._tempBoxItem;
+      if (!item) return;
+      state.cart.push({
+        id: item.id, name: item.name, price: item.price, qty: 1,
+        mods: { drink: window._tempBoxDrink, sauce: window._tempBoxSauce },
+        comment: ""
+      });
+      state.selectedCartIdx = state.cart.length - 1;
+      closeModal();
+      renderReceipt();
+    }
+
+    function changeSelectedQty(delta) {
+      if (state.selectedCartIdx < 0 || !state.cart[state.selectedCartIdx]) return;
+      playSound("beep");
+      const row = state.cart[state.selectedCartIdx];
+      row.qty += delta;
+      if (row.qty <= 0) {
+        state.cart.splice(state.selectedCartIdx, 1);
+        state.selectedCartIdx = Math.min(state.selectedCartIdx, state.cart.length - 1);
+      }
+      renderReceipt();
+    }
+
+    function openQtyModal() {
+      if (state.selectedCartIdx < 0 || !state.cart[state.selectedCartIdx]) {
+        showToast("Выберите позицию в чеке", "warn");
+        return;
+      }
+      const row = state.cart[state.selectedCartIdx];
+      openModal(`
+        <div class="p-4 bg-[#22222a] border-b border-white/10 font-bold text-sm">Количество: ${row.name}</div>
+        <div class="p-4 space-y-3 text-xs">
+          <input id="qty-modal-inp" type="number" min="1" max="50" value="${row.qty}" class="w-full px-3 py-2 rounded bg-[#18181f] border border-white/20 text-white text-base font-bold" />
+          <div class="flex gap-2">
+            <button onclick="closeModal()" class="iiko-btn flex-1 py-2 rounded bg-slate-600 font-bold">Отмена</button>
+            <button onclick="applyQtyModal()" class="iiko-btn flex-1 py-2 rounded bg-emerald-600 font-bold">Применить</button>
+          </div>
+        </div>
+      `, "max-w-xs");
+    }
+
+    function applyQtyModal() {
+      const val = Math.max(1, parseInt(document.getElementById("qty-modal-inp").value, 10) || 1);
+      if (state.cart[state.selectedCartIdx]) state.cart[state.selectedCartIdx].qty = val;
+      closeModal();
+      renderReceipt();
+    }
+
+    function splitSelectedItem() {
+      if (state.selectedCartIdx < 0 || !state.cart[state.selectedCartIdx]) return;
+      const row = state.cart[state.selectedCartIdx];
+      if (row.qty <= 1) {
+        showToast("Разделить можно позицию с количеством ≥ 2", "info");
+        return;
+      }
+      playSound("beep");
+      row.qty -= 1;
+      state.cart.splice(state.selectedCartIdx + 1, 0, {
+        id: row.id, name: row.name, price: row.price, qty: 1,
+        mods: row.mods ? { ...row.mods } : null, comment: row.comment
+      });
+      state.selectedCartIdx += 1;
+      renderReceipt();
+    }
+
+    function openCommentModal(isDrinkPreset) {
+      if (state.selectedCartIdx < 0 || !state.cart[state.selectedCartIdx]) {
+        showToast("Сначала выберите блюдо в чеке", "warn");
+        return;
+      }
+      const row = state.cart[state.selectedCartIdx];
+      const presets = isDrinkPreset
+        ? ["Без льда", "Тёплый", "С трубочкой"]
+        : ["Без лука", "Без острого", "Порезать пополам", "Отдельно соус"];
+      openModal(`
+        <div class="p-4 bg-[#22222a] border-b border-white/10 font-bold text-sm">Комментарий: ${row.name}</div>
+        <div class="p-4 space-y-3 text-xs">
+          <div class="flex flex-wrap gap-1.5">
+            ${presets.map(p => `<button onclick="document.getElementById('comm-inp').value='${p}'" class="px-2.5 py-1 rounded bg-[#18181f] border border-white/15 hover:border-sky-400">${p}</button>`).join("")}
+          </div>
+          <input id="comm-inp" type="text" value="${(row.comment || "").replace(/"/g, '&quot;')}" placeholder="Введите комментарий..." class="w-full px-3 py-2 rounded bg-[#18181f] border border-white/20 text-white" />
+          <div class="flex gap-2">
+            <button onclick="closeModal()" class="iiko-btn flex-1 py-2 rounded bg-slate-600 font-bold">Отмена</button>
+            <button onclick="saveItemComment()" class="iiko-btn flex-1 py-2 rounded bg-emerald-600 font-bold">Сохранить</button>
+          </div>
+        </div>
+      `, "max-w-sm");
+    }
+
+    function saveItemComment() {
+      if (state.cart[state.selectedCartIdx]) {
+        state.cart[state.selectedCartIdx].comment = document.getElementById("comm-inp").value.trim();
+      }
+      closeModal();
+      renderReceipt();
+    }
+
+    function requestDeleteSelectedItem() {
+      if (state.selectedCartIdx < 0 || !state.cart[state.selectedCartIdx]) return;
+      playSound("beep");
+      state.cart.splice(state.selectedCartIdx, 1);
+      state.selectedCartIdx = Math.min(state.selectedCartIdx, state.cart.length - 1);
+      renderReceipt();
+    }
+
+    /* Category Column & Quick Menu */
+    function catNavHome() { state.categoryPath = []; renderCategoryColumn(); }
+    function catNavBack() { state.categoryPath.pop(); renderCategoryColumn(); }
+    function openCategoryPath(pathArr) { state.categoryPath = [...pathArr]; renderCategoryColumn(); }
+
+    function toggleMenuSearch(forceState) {
+      const box = document.getElementById("menu-search-box");
+      const inp = document.getElementById("menu-search-input");
+      const show = typeof forceState === "boolean" ? forceState : box.classList.contains("hidden");
+      if (show) {
+        box.classList.remove("hidden");
+        inp.focus();
+      } else {
+        box.classList.add("hidden");
+        inp.value = "";
+        renderCategoryColumn();
+      }
+    }
+
+    function renderCategoryColumn() {
+      const grid = document.getElementById("category-grid");
+      const crumb = document.getElementById("cat-breadcrumb");
+      const q = (document.getElementById("menu-search-input").value || "").trim().toLowerCase();
+
+      if (q) {
+        crumb.classList.remove("hidden");
+        crumb.textContent = "ПОИСК: " + q.toUpperCase();
+        const found = menuConfig.items.filter(i => i.name.toLowerCase().includes(q));
+        grid.innerHTML = found.length === 0
+          ? `<div class="col-span-2 p-4 text-center text-xs text-slate-400">Ничего не найдено</div>`
+          : found.map(renderProdTile).join("");
+        return;
+      }
+
+      if (state.categoryPath.length === 0) {
+        crumb.classList.add("hidden");
+        grid.innerHTML = menuConfig.tree.root.map(f => `
+          <button onclick="openCategoryPath(['${f.id}'])" class="folder-tile iiko-btn">${f.label}</button>
+        `).join("");
+        return;
+      }
+
+      const cur = state.categoryPath[state.categoryPath.length - 1];
+      crumb.classList.remove("hidden");
+      crumb.textContent = state.categoryPath.join(" / ");
+
+      if (menuConfig.tree[cur]) {
+        grid.innerHTML = menuConfig.tree[cur].map(f => `
+          <button onclick="openCategoryPath([...state.categoryPath, '${f.id}'])" class="folder-tile iiko-btn">${f.label}</button>
+        `).join("");
+      } else {
+        const prods = menuConfig.items.filter(i => i.category === cur);
+        grid.innerHTML = prods.map(renderProdTile).join("");
+      }
+    }
+
+    function renderProdTile(item) {
+      const stopCls = item.stoplist ? "in-stop" : (item.tint ? "tint-warm" : "");
+      return `
+        <button onclick="addItemToCart('${item.id}')" class="prod-tile iiko-btn ${stopCls}">
+          <span class="text-sm leading-none">${item.icon || "🍽️"}</span>
+          <span class="text-[10px] font-extrabold leading-tight line-clamp-2 px-0.5">${item.name}</span>
+          <span class="text-[9px] text-slate-600 font-semibold">${formatUZS(item.price)}</span>
+          ${item.stoplist ? `<span class="absolute top-0.5 right-0.5 text-[8px] font-black bg-red-600 text-white px-1 rounded">СТОП</span>` : ""}
+        </button>
+      `;
+    }
+
+    function switchMenuTab(tabNum) {
+      state.quickTab = tabNum;
+      [1, 2, 3].forEach(n => {
+        const b = document.getElementById("tab-btn-" + n);
+        if (!b) return;
+        b.className = n === tabNum
+          ? "iiko-btn font-bold text-xs sm:text-sm bg-[#dde896] text-black border-r border-[#2b2b2b]"
+          : "iiko-btn font-bold text-xs sm:text-sm bg-[#3d3d3d] text-white hover:bg-[#4a4a4a] border-r border-[#2b2b2b]";
+      });
+      renderQuickGrid();
+    }
+
+    function renderQuickGrid() {
+      const grid = document.getElementById("quick-grid");
+      const items = menuConfig.items.filter(i => i.quickTab === state.quickTab);
+      let html = items.map(renderProdTile).join("");
+      const minSlots = 18;
+      for (let i = items.length; i < minSlots; i++) {
+        html += `<div class="quick-empty-slot"></div>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    /* ==========================================================================
+       10. DETROIT DIALOGUE SYSTEM
+       ========================================================================== */
+    function getActiveDetroitChoices() {
+      const c = state.customer;
+      if (!c) return [];
+      if (!c.hasResolvedQuestion && c.detroitOptions && c.detroitOptions.length > 0) {
+        return c.detroitOptions;
+      }
+      if (!c.hasRevealedLogistics && c.detailsOptions && c.detailsOptions.length > 0) {
+        return c.detailsOptions;
+      }
+      return c.postOptions || [];
+    }
+
+    function openDetroitDialogue() {
+      const c = state.customer;
+      if (!c) return;
+      const choices = getActiveDetroitChoices();
+      document.getElementById("detroit-client-quote").textContent = c.currentSpeech;
+      const grid = document.getElementById("detroit-choices-grid");
+      grid.innerHTML = choices.map((opt, idx) => `
+        <button onclick="selectDetroitChoice(${idx})" class="detroit-choice text-left p-3 rounded-xl bg-white/5 hover:bg-sky-500/20 border border-sky-400/35 hover:border-sky-300 flex items-start gap-2.5">
+          <span class="shrink-0 w-6 h-6 rounded-md bg-sky-500/20 border border-sky-400/50 flex items-center justify-center text-sky-300 font-black text-xs">${opt.shape || "◆"}</span>
+          <div class="min-w-0">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300 mb-0.5">${opt.label}</div>
+            <div class="text-xs text-slate-100 leading-snug">«${opt.text}»</div>
+          </div>
+        </button>
+      `).join("");
+      document.getElementById("detroit-overlay").classList.remove("hidden");
+    }
+
+    function closeDetroitDialogue() {
+      document.getElementById("detroit-overlay").classList.add("hidden");
+    }
+
+    function selectDetroitChoice(idx) {
+      const c = state.customer;
+      if (!c) return;
+      const choices = getActiveDetroitChoices();
+      const opt = choices[idx];
+      if (!opt) return;
+      closeDetroitDialogue();
+      c.dialogCount += 1;
+
+      if (opt.tone === "rude") {
+        playSound("error");
+        recordMistake("Грубый ответ клиенту в диалоге", 10);
+        c.patienceSec = Math.max(20, c.patienceSec - 25);
+        state.patienceLeft = Math.max(10, state.patienceLeft - 25);
+        showToast("Грубый тон! Штраф −10 баллов", "error");
+        if (!c.hasRevealedLogistics) {
+          c.hasRevealedLogistics = true;
+          c.currentSpeech = c.detailsSpeech;
+        }
+        updateCustomerHUD();
+        return;
+      }
+
+      // 1. Вопрос о составе
+      if (opt.tone === "recipe_quiz") {
+        c.hasResolvedQuestion = true;
+        if (opt.isCorrectRecipe) {
+          playSound("success");
+          state.bonusPoints += 3;
+          unlockAchievement("diplomat");
+          showToast("Верный состав! +3 бонуса", "success");
+          c.currentSpeech = c.clarifiedSpeech;
+          if (c.revealsDetailsSpontaneously) c.hasRevealedLogistics = true;
+        } else {
+          playSound("error");
+          recordMistake("Неверно назван состав блюда", 5);
+          showToast("Ошибка в составе блюда (−5 б.)", "error");
+          c.currentSpeech = c.clarifiedSpeech;
+          if (c.revealsDetailsSpontaneously) c.hasRevealedLogistics = true;
+        }
+        updateCustomerHUD();
+        updateTelemetryHUD();
+        return;
+      }
+
+      // 2. Отмена заказа (безнал)
+      if (opt.tone === "cashless_polite") {
+        playSound("success");
+        state.bonusPoints += 3;
+        unlockAchievement("diplomat");
+        c.hasResolvedQuestion = true;
+        c.currentSpeech = c.clarifiedSpeech;
+        showToast("Идеальное знание регламента безнала! +3 бонуса", "success");
+        updateCustomerHUD();
+        updateTelemetryHUD();
+        return;
+      }
+      if (opt.tone === "cashless_neutral") {
+        playSound("success");
+        state.bonusPoints += 1;
+        c.hasResolvedQuestion = true;
+        c.currentSpeech = c.clarifiedSpeech;
+        showToast("Корректно направили к менеджеру (+1 бонус)", "info");
+        updateCustomerHUD();
+        updateTelemetryHUD();
+        return;
+      }
+      if (opt.tone === "cashless_cash_mistake") {
+        playSound("error");
+        recordMistake("Нарушение регламента: предложил вернуть безнал наличными из кассы", 3);
+        c.hasResolvedQuestion = true;
+        c.currentSpeech = c.clarifiedSpeech;
+        showToast("Нельзя возвращать безнал наличными! (−3 б.)", "error");
+        updateCustomerHUD();
+        return;
+      }
+      if (opt.tone === "cashless_rude") {
+        playSound("error");
+        recordMistake("Грубый отказ при безналичной отмене", 4);
+        c.hasResolvedQuestion = true;
+        c.currentSpeech = c.clarifiedSpeech;
+        showToast("Грубый отказ клиенту (−4 б.)", "error");
+        updateCustomerHUD();
+        return;
+      }
+
+      // 3. Отмена заказа (наличные)
+      if (opt.tone === "persuade_keep") {
+        c.hasResolvedQuestion = true;
+        if (Math.random() < 0.5) {
+          playSound("success");
+          state.bonusPoints += 3;
+          state.score += 10;
+          state.maxScore += 10;
+          state.servedCount += 1;
+          unlockAchievement("diplomat");
+          showToast("Клиент передумал и сохранил заказ! +3 бонуса", "success");
+          spawnNextCustomer();
+        } else {
+          playSound("beep");
+          c.currentSpeech = c.clarifiedSpeech;
+          showToast("Клиент всё равно просит отменить — оформите возврат в «Закрытые заказы»", "info");
+          updateCustomerHUD();
+        }
+        return;
+      }
+
+      // 4. Уточнение деталей заказа / повтор / ожидание
+      if (!c.hasResolvedQuestion) {
+        c.hasResolvedQuestion = true;
+        c.currentSpeech = c.clarifiedSpeech;
+        playSound("success");
+      } else if (!c.hasRevealedLogistics) {
+        c.hasRevealedLogistics = true;
+        c.currentSpeech = c.detailsSpeech;
+        playSound("success");
+        if (opt.tone === "polite") state.bonusPoints += 1;
+      } else if (opt.tone === "repeat") {
+        c.currentSpeech = c.lang === "uz"
+          ? `«Ha, to'g'ri: ${c.fullSummaryBody}»`
+          : `«Да, всё верно: ${c.fullSummaryBody}»`;
+        playSound("beep");
+      } else if (opt.tone === "apologize_wait") {
+        state.patienceLeft = Math.min(c.patienceSec, state.patienceLeft + 15);
+        showToast("Клиент спокойно ждёт (+15 сек)", "info");
+        playSound("beep");
+      }
+      updateCustomerHUD();
+      updateTelemetryHUD();
+    }
+
+    /* ==========================================================================
+       11. PAYMENT SCREEN & CASH HANDED / SHORTAGE LOGIC
+       ========================================================================== */
+    function initCustomerCashHanded(c, due) {
+      if (!c || due <= 0) return;
+      const roll = Math.random();
+      if (roll < 0.30) {
+        // Не хватает небольшой суммы (5 000 или 10 000 сум)
+        const shortBy = due > 20000 ? pickRand([5000, 10000]) : 5000;
+        c.cashHandedAmount = Math.max(1000, due - shortBy);
+      } else if (roll < 0.65) {
+        // Крупная купюра (округление вверх до 50k / 100k / 200k)
+        const roundStep = due <= 50000 ? 50000 : due <= 100000 ? 100000 : 200000;
+        c.cashHandedAmount = Math.ceil(due / roundStep) * roundStep;
+        if (c.cashHandedAmount === due) c.cashHandedAmount = due + 10000;
+      } else {
+        // Ровная сумма
+        c.cashHandedAmount = due;
+      }
+      c.cashHandedInitialized = true;
+      c.cashShortageAsked = false;
+    }
+
+    function goToPaymentScreen() {
+      if (state.cart.length === 0) {
+        playSound("error");
+        showToast("Добавьте позиции в чек перед оплатой!", "warn");
+        return;
+      }
+      playSound("beep");
+      state.payLines = [];
+      state.payInputStr = "";
+      state.payGroup = "cash";
+      state.paySubMethod = "cash";
+
+      const c = state.customer;
+      const due = getCartTotal();
+      if (c && c.payMethod.id === "cash" && !c.cashHandedInitialized) {
+        initCustomerCashHanded(c, due);
+      }
+
+      switchPosScreen("payment");
+      selectPayGroup("cash");
+      renderPaymentScreen();
+    }
+
+    function selectPayGroup(group) {
+      state.payGroup = group;
+      ["cash", "card", "online", "other"].forEach(g => {
+        const b = document.getElementById("ptab-" + g);
+        if (!b) return;
+        b.className = g === group
+          ? "iiko-btn flex flex-col items-center justify-center text-[10px] font-bold bg-[#dde896] text-[#111] border-r border-[#2a2a2a]"
+          : "iiko-btn flex flex-col items-center justify-center text-[10px] font-bold bg-[#6d8597] text-white border-r border-[#2a2a2a]";
+      });
+
+      const subWrap = document.getElementById("pay-submethods");
+      if (group === "card") {
+        subWrap.classList.remove("hidden");
+        subWrap.innerHTML = [
+          { id: "uzcard", label: "💳 UZCARD" },
+          { id: "humo",   label: "💳 HUMO" }
+        ].map(s => `<button id="subpay-${s.id}" onclick="selectSubPayMethod('${s.id}')" class="iiko-btn flex-1 py-1.5 rounded text-xs font-extrabold border border-white/20 bg-[#424f5a] text-white">${s.label}</button>`).join("");
+        selectSubPayMethod("uzcard");
+      } else if (group === "online") {
+        subWrap.classList.remove("hidden");
+        subWrap.innerHTML = [
+          { id: "click", label: "📱 CLICK" },
+          { id: "payme", label: "📱 PAYME" },
+          { id: "uzum",  label: "📱 UZUM" }
+        ].map(s => `<button id="subpay-${s.id}" onclick="selectSubPayMethod('${s.id}')" class="iiko-btn flex-1 py-1.5 rounded text-xs font-extrabold border border-white/20 bg-[#424f5a] text-white">${s.label}</button>`).join("");
+        selectSubPayMethod("click");
+      } else if (group === "other") {
+        subWrap.classList.add("hidden");
+        state.paySubMethod = "other";
+        document.getElementById("pay-active-method-label").textContent = "БЕЗ ВЫРУЧКИ";
+      } else {
+        subWrap.classList.add("hidden");
+        state.paySubMethod = "cash";
+        document.getElementById("pay-active-method-label").textContent = "НАЛИЧНЫЕ";
+      }
+      renderPaymentScreen();
+    }
+
+    function selectSubPayMethod(subId) {
+      state.paySubMethod = subId;
+      document.querySelectorAll("[id^='subpay-']").forEach(btn => {
+        if (btn.id === "subpay-" + subId) {
+          btn.className = "iiko-btn flex-1 py-1.5 rounded text-xs font-extrabold border-2 border-[#dde896] bg-[#dde896] text-black shadow";
+        } else {
+          btn.className = "iiko-btn flex-1 py-1.5 rounded text-xs font-extrabold border border-white/20 bg-[#424f5a] text-white hover:bg-[#526270]";
+        }
+      });
+      const pm = paymentsConfig.find(p => p.id === subId);
+      document.getElementById("pay-active-method-label").textContent = pm ? pm.name.toUpperCase() : subId.toUpperCase();
+    }
+
+    function appendPayDigit(d) {
+      playSound("beep");
+      if (state.payInputStr.length > 9) return;
+      state.payInputStr = (state.payInputStr === "0" ? "" : state.payInputStr) + d;
+      renderPaymentScreen();
+    }
+
+    function addQuickCash(amount) {
+      playSound("beep");
+      const cur = parseInt(state.payInputStr || "0", 10) || 0;
+      state.payInputStr = String(cur + amount);
+      renderPaymentScreen();
+    }
+
+    function clearPayInput() {
+      playSound("beep");
+      state.payInputStr = "";
+      renderPaymentScreen();
+    }
+
+    function setExactRemaining() {
+      playSound("beep");
+      const due = getCartTotal();
+      const paid = state.payLines.reduce((s, l) => s + l.amount, 0);
+      const rem = Math.max(0, due - paid);
+      state.payInputStr = String(rem);
+      renderPaymentScreen();
+    }
+
+    function askCustomerForMissingCash() {
+      const c = state.customer;
+      const due = getCartTotal();
+      if (!c) return;
+      playSound("cash");
+      const diff = Math.max(0, due - c.cashHandedAmount);
+      const extraBill = Math.ceil(diff / 5000) * 5000;
+      c.cashHandedAmount += extraBill;
+      c.cashShortageAsked = true;
+      c.currentSpeech = c.lang === "uz"
+        ? `«Voy uzr, mana yana ${formatUZS(extraBill)} qo'shdim, jami ${formatUZS(c.cashHandedAmount)} bo'ldi.»`
+        : `«Ой, извините! Вот доплачиваю ещё ${formatUZS(extraBill)}, итого дал ${formatUZS(c.cashHandedAmount)}.»`;
+      state.bonusPoints += 1;
+      updateCustomerHUD();
+      updateTelemetryHUD();
+      renderPaymentScreen();
+      showToast("Клиент доплатил недостающую сумму! (+1 бонус)", "success");
+    }
+
+    function renderPaymentScreen() {
+      const due = getCartTotal();
+      document.getElementById("pay-order-num").textContent = state.checkCounter;
+      document.getElementById("pay-order-type-label").textContent = state.orderType === "dinein" ? "Заказ в зал" : "С собой";
+      document.getElementById("pay-subtotal").textContent = formatUZS(due);
+      document.getElementById("pay-total").textContent = formatUZS(due);
+      document.getElementById("pay-due-amount").textContent = formatUZS(due);
+
+      document.getElementById("pay-receipt-list").innerHTML = state.cart.map(r => `
+        <div class="py-1.5 flex justify-between">
+          <div><b>${r.qty} × ${r.name}</b>${r.mods ? `<div class="text-[10px] text-purple-700">${r.mods.drink}, ${r.mods.sauce}</div>` : ""}</div>
+          <div class="font-bold shrink-0">${formatUZS(r.price * r.qty)}</div>
+        </div>
+      `).join("");
+
+      const inputVal = parseInt(state.payInputStr || "0", 10) || 0;
+      document.getElementById("pay-input-display").textContent = formatUZS(inputVal);
+
+      const linesPaid = state.payLines.reduce((s, l) => s + l.amount, 0);
+      const totalPaid = linesPaid + inputVal;
+      const rem = Math.max(0, due - totalPaid);
+      const change = Math.max(0, totalPaid - due);
+
+      document.getElementById("pay-paid-amount").textContent = formatUZS(totalPaid);
+      document.getElementById("pay-rem-amount").textContent = formatUZS(rem);
+      document.getElementById("pay-change-amount").textContent = formatUZS(change);
+
+      document.getElementById("pay-lines-list").innerHTML = state.payLines.map((l, i) => `
+        <div class="bg-[#323232] border border-white/10 rounded px-2.5 py-1.5 flex justify-between items-center text-xs">
+          <span>${l.label}</span>
+          <span class="font-bold">${formatUZS(l.amount)}</span>
+        </div>
+      `).join("");
+
+      // Плашка наличных и кнопка «Попросить доплатить»
+      const helper = document.getElementById("pay-cash-helper-badge");
+      const c = state.customer;
+      if (c && c.payMethod.id === "cash") {
+        if (!c.cashHandedInitialized || c.cashHandedAmount <= 0) {
+          initCustomerCashHanded(c, due);
+        }
+        helper.classList.remove("hidden");
+        if (c.cashHandedAmount < due) {
+          const lack = due - c.cashHandedAmount;
+          helper.className = "text-xs font-bold px-3 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300 flex items-center gap-2";
+          helper.innerHTML = `
+            <span>💵 Клиент дал: <b>${formatUZS(c.cashHandedAmount)}</b> (не хватает ${formatUZS(lack)})</span>
+            <button onclick="askCustomerForMissingCash()" class="iiko-btn px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-extrabold">Попросить доплатить</button>
+          `;
+        } else {
+          helper.className = "text-xs font-bold px-3 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-2";
+          helper.innerHTML = `<span>💵 Клиент передал наличными: <b>${formatUZS(c.cashHandedAmount)}</b></span>`;
+        }
+      } else {
+        helper.classList.add("hidden");
+      }
+    }
+
+    function finalizePaymentAndPrint() {
+      const c = state.customer;
+      const due = getCartTotal();
+      if (!c) return;
+
+      // Если клиент хочет переключить способ оплаты в последний момент (например, с Payme на Наличные)
+      if (c.switchPayMethod && !c.switchedPaymentDone) {
+        c.switchedPaymentDone = true;
+        c.payMethod = c.switchPayMethod;
+        if (c.payMethod.id === "cash") {
+          initCustomerCashHanded(c, due);
+          c.currentSpeech = c.lang === "uz"
+            ? `«Uzr, ilovada muammo chiqdi, naqd pul bilan to'layman! Mana ${formatUZS(c.cashHandedAmount)} berdim.»`
+            : `«Извините, приложение не проходит, оплачу наличными! Вот ${formatUZS(c.cashHandedAmount)}.»`;
+        } else {
+          c.currentSpeech = c.lang === "uz"
+            ? `«Uzr, to'lovni ${c.payMethod.uzName} orqali qilaman, almashtirib bering.»`
+            : `«Извините, передумал — давайте оплачу через ${c.payMethod.name}.»`;
+        }
+        playSound("warn");
+        showToast(`Клиент сменил оплату на: ${c.payMethod.name}!`, "warn");
+        updateCustomerHUD();
+        renderPaymentScreen();
+        return;
+      }
+
+      const entered = parseInt(state.payInputStr || "0", 10) || 0;
+      const paidTotal = state.payLines.reduce((s, l) => s + l.amount, 0) + entered;
+
+      // Проверка достаточности наличных у клиента
+      if (c.payMethod.id === "cash" && c.cashHandedAmount < due) {
+        playSound("error");
+        showToast("У клиента не хватает наличных! Нажмите «Попросить доплатить».", "error");
+        return;
+      }
+
+      // Проверка правильности выбранного способа оплаты
+      if (state.paySubMethod !== c.payMethod.id) {
+        playSound("error");
+        c.wrongPayStrikes += 1;
+        recordMistake(`Неверный тип оплаты (выбрано ${state.paySubMethod.toUpperCase()}, нужно ${c.payMethod.name})`, 4);
+        showToast(`Клиент оплачивает через ${c.payMethod.name}! (−4 б.)`, "error");
+        return;
+      }
+
+      if (paidTotal < due) {
+        playSound("error");
+        showToast("Внесённая сумма меньше суммы чека! Нажмите «ТОЧНАЯ СУММА» или введите купюру.", "warn");
+        return;
+      }
+
+      // Сверка состава заказа, типа (зал/с собой) и суммы сдачи
+      let clientMax = 10;
+      let clientEarned = 10;
+
+      if (state.orderType !== c.orderType) {
+        recordMistake(`Неверный тип заказа (пробито «${state.orderType === "dinein" ? "В зал" : "С собой"}», нужно «${c.typeRu}»)`, 2);
+        clientEarned -= 2;
+      }
+
+      const expectedMap = {};
+      c.wantedItems.forEach(w => { expectedMap[w.item.id] = (expectedMap[w.item.id] || 0) + w.qty; });
+      const actualMap = {};
+      state.cart.forEach(r => { actualMap[r.id] = (actualMap[r.id] || 0) + r.qty; });
+
+      let itemsMismatch = false;
+      Object.keys(expectedMap).forEach(k => { if (actualMap[k] !== expectedMap[k]) itemsMismatch = true; });
+      Object.keys(actualMap).forEach(k => { if (expectedMap[k] !== actualMap[k]) itemsMismatch = true; });
+
+      if (itemsMismatch) {
+        recordMistake("Неверный состав или количество позиций в чеке", 5);
+        clientEarned -= 5;
+      }
+
+      if (c.payMethod.id === "cash" && entered !== c.cashHandedAmount && entered !== due) {
+        recordMistake(`Неверно введена сумма наличных (клиент дал ${formatUZS(c.cashHandedAmount)}, введено ${formatUZS(entered)})`, 2);
+        clientEarned -= 2;
+      }
+
+      state.maxScore += clientMax;
+      state.score += Math.max(0, clientEarned);
+      state.servedCount += 1;
+      state.shiftSalesTotal += due;
+      state.shiftChecksCount += 1;
+      if (c.payMethod.isCash) state.cashDrawerBalance += due;
+
+      if (clientEarned === clientMax) {
+        state.cleanStreak += 1;
+        if (state.cleanStreak >= 5) unlockAchievement("cash_master");
+      } else {
+        state.cleanStreak = 0;
+      }
+
+      // Сохраняем чек в закрытые заказы
+      const closedObj = {
+        checkNumber: state.checkCounter,
+        time: getNowTimeStr(),
+        total: due,
+        items: state.cart.map(r => ({ ...r })),
+        payId: c.payMethod.id,
+        payName: c.payMethod.name,
+        isCash: c.payMethod.isCash,
+        lang: c.lang,
+        customerProfile: c.profile,
+        cancelled: false
+      };
+      state.closedOrders.unshift(closedObj);
+
+      userProfile.totalClients += 1;
+      if (userProfile.totalClients >= 1) unlockAchievement("first_check");
+      if (userProfile.totalClients >= 10) unlockAchievement("ten_clients");
+      saveProfile();
+
+      playSound("cash");
+      const change = Math.max(0, paidTotal - due);
+      showToast(change > 0 ? `Чек #${state.checkCounter} пробит! Сдача: ${formatUZS(change)}` : `Чек #${state.checkCounter} успешно оплачен!`, "success");
+
+      switchPosScreen("order");
+      spawnNextCustomer();
+    }
+
+    /* ==========================================================================
+       12. SERVICE MENU: ORDERS, REFUNDS (0000), STOPLIST, X-REPORT, CASH IN/OUT
+       ========================================================================== */
+    function openOrdersScreen(tab) {
+      state.ordersTab = tab || "closed";
+      switchPosScreen("orders");
+      switchOrdersTab(state.ordersTab);
+    }
+
+    function switchOrdersTab(tab) {
+      state.ordersTab = tab;
+      ["docs", "open", "closed"].forEach(t => {
+        const b = document.getElementById("otab-" + t);
+        if (!b) return;
+        b.className = t === tab
+          ? "px-4 text-xs font-bold border-r border-slate-200 bg-[#7992a3] text-white"
+          : "px-4 text-xs font-bold border-r border-slate-200 bg-slate-100 text-slate-600";
+      });
+      document.getElementById("ocnt-docs").textContent = state.docsLog.length;
+      document.getElementById("ocnt-open").textContent = state.openOrders.length;
+      document.getElementById("ocnt-closed").textContent = state.closedOrders.length;
+
+      const tbody = document.getElementById("orders-table-body");
+      if (tab === "closed") {
+        if (state.closedOrders.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">Закрытых заказов пока нет</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = state.closedOrders.map((o, idx) => `
+          <tr class="${o.cancelled ? "bg-rose-50 line-through opacity-65" : "hover:bg-slate-50"}">
+            <td class="py-2.5 px-3 text-center font-bold">#${o.checkNumber}</td>
+            <td class="py-2.5 px-3">${o.time}</td>
+            <td class="py-2.5 px-3 font-bold">${formatUZS(o.total)}</td>
+            <td class="py-2.5 px-3">
+              <div class="font-semibold">${o.items.map(i => `${i.qty}× ${i.name}`).join(", ")}</div>
+              <div class="text-[10px] text-slate-500">Оплата: ${o.payName} ${o.cancelled ? "• ВОЗВРАТ ОФОРМЛЕН" : ""}</div>
+            </td>
+            <td class="py-2.5 px-3 text-right">
+              ${o.cancelled
+                ? `<span class="text-[10px] font-bold text-rose-600">Отменён</span>`
+                : `<button onclick="promptRefundOrder(${idx})" class="iiko-btn px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold">Возврат чека</button>`
+              }
+            </td>
+          </tr>
+        `).join("");
+      } else if (tab === "docs") {
+        tbody.innerHTML = state.docsLog.length === 0
+          ? `<tr><td colspan="5" class="py-8 text-center text-slate-400">Документов нет</td></tr>`
+          : state.docsLog.map((d, i) => `
+              <tr>
+                <td class="py-2 px-3 text-center font-bold">${i + 1}</td>
+                <td class="py-2 px-3">${d.time}</td>
+                <td class="py-2 px-3 font-bold">${formatUZS(d.amount)}</td>
+                <td class="py-2 px-3" colspan="2">${d.title}</td>
+              </tr>
+            `).join("");
+      } else {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">Открытых отложенных заказов нет</td></tr>`;
+      }
+    }
+
+    function promptRefundOrder(idx) {
+      const o = state.closedOrders[idx];
+      if (!o || o.cancelled) return;
+      openModal(`
+        <div class="p-4 bg-[#22222a] border-b border-white/10 font-bold text-sm text-rose-300">Возврат чека #${o.checkNumber} (${formatUZS(o.total)})</div>
+        <div class="p-4 space-y-3 text-xs">
+          <p class="text-slate-300">Введите ПИН-код менеджера (<b>0000</b>) для подтверждения отмены чека:</p>
+          <input id="refund-pin-inp" type="password" maxlength="4" placeholder="0000" class="w-full px-3 py-2 rounded bg-[#18181f] border border-white/20 text-white text-center text-lg tracking-widest font-bold" />
+          <div class="flex gap-2">
+            <button onclick="closeModal()" class="iiko-btn flex-1 py-2 rounded bg-slate-600 font-bold">Отмена</button>
+            <button onclick="executeRefundOrder(${idx})" class="iiko-btn flex-1 py-2 rounded bg-rose-600 hover:bg-rose-500 font-bold">Подтвердить возврат</button>
+          </div>
+        </div>
+      `, "max-w-xs");
+    }
+
+    function executeRefundOrder(idx) {
+      const pin = (document.getElementById("refund-pin-inp").value || "").trim();
+      if (pin !== "0000") {
+        playSound("error");
+        showToast("Неверный ПИН менеджера! (Нужно 0000)", "error");
+        return;
+      }
+      const o = state.closedOrders[idx];
+      if (!o) return;
+      o.cancelled = true;
+      state.shiftRefundsTotal += o.total;
+      state.shiftRefundsCount += 1;
+      state.shiftSalesTotal = Math.max(0, state.shiftSalesTotal - o.total);
+      if (o.isCash) state.cashDrawerBalance = Math.max(0, state.cashDrawerBalance - o.total);
+      state.docsLog.unshift({ time: getNowTimeStr(), amount: o.total, title: `Возврат чека #${o.checkNumber} (${o.payName})` });
+      closeModal();
+      playSound("success");
+      showToast(`Возврат по чеку #${o.checkNumber} оформлен!`, "success");
+      switchOrdersTab("closed");
+
+      if (state.customer && state.customer.flavor === "cancel_order" && state.customer.targetCancelOrder.checkNumber === o.checkNumber) {
+        state.score += 10;
+        state.maxScore += 10;
+        state.servedCount += 1;
+        switchPosScreen("order");
+        spawnNextCustomer();
+      }
+    }
+
+    /* Stoplist */
+    function stopNavHome() { state.stopCatPath = []; renderStoplistClassifier(); }
+    function stopNavBack() { state.stopCatPath.pop(); renderStoplistClassifier(); }
+    function toggleStopSearch() {
+      const bar = document.getElementById("stop-search-bar");
+      bar.classList.toggle("hidden");
+      if (!bar.classList.contains("hidden")) document.getElementById("stop-search-input").focus();
+    }
+
+    function renderStoplistTable() {
+      const body = document.getElementById("stoplist-table-body");
+      const stopped = menuConfig.items.filter(i => i.stoplist);
+      if (stopped.length === 0) {
+        body.innerHTML = `<div class="p-6 text-center text-slate-400">Стоп-лист пуст</div>`;
+        return;
+      }
+      body.innerHTML = stopped.map(i => `
+        <div class="grid grid-cols-12 items-center text-slate-800 hover:bg-slate-50">
+          <div class="col-span-4 px-3 py-2 font-bold truncate">${i.name}</div>
+          <div class="col-span-2 px-2 py-2 truncate text-[11px]">${userProfile.name}</div>
+          <div class="col-span-2 px-2 py-2 text-[11px]">${i.stopTime || getNowTimeStr()}</div>
+          <div class="col-span-2 px-2 py-2 font-bold text-rose-600">0</div>
+          <div class="col-span-2 px-2 py-1 text-right">
+            <button onclick="toggleItemStoplist('${i.id}')" class="iiko-btn px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold">Снять</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderStoplistClassifier() {
+      const grid = document.getElementById("stoplist-classifier-grid");
+      const q = (document.getElementById("stop-search-input").value || "").trim().toLowerCase();
+      if (q) {
+        const found = menuConfig.items.filter(i => i.name.toLowerCase().includes(q));
+        grid.innerHTML = found.map(i => `<button onclick="toggleItemStoplist('${i.id}')" class="prod-tile iiko-btn ${i.stoplist ? "in-stop" : ""}">${i.name}</button>`).join("");
+        return;
+      }
+      if (state.stopCatPath.length === 0) {
+        grid.innerHTML = menuConfig.tree.root.map(f => `<button onclick="state.stopCatPath=['${f.id}'];renderStoplistClassifier()" class="folder-tile iiko-btn">${f.label}</button>`).join("");
+        return;
+      }
+      const cur = state.stopCatPath[state.stopCatPath.length - 1];
+      if (menuConfig.tree[cur]) {
+        grid.innerHTML = menuConfig.tree[cur].map(f => `<button onclick="state.stopCatPath.push('${f.id}');renderStoplistClassifier()" class="folder-tile iiko-btn">${f.label}</button>`).join("");
+      } else {
+        const prods = menuConfig.items.filter(i => i.category === cur);
+        grid.innerHTML = prods.map(i => `<button onclick="toggleItemStoplist('${i.id}')" class="prod-tile iiko-btn ${i.stoplist ? "in-stop" : ""}"><span class="text-[10px] font-bold">${i.name}</span><span class="text-[9px] text-slate-500">${i.stoplist ? "В СТОПЕ" : "В продаже"}</span></button>`).join("");
+      }
+    }
+
+    function toggleItemStoplist(id) {
+      const it = menuConfig.items.find(i => i.id === id);
+      if (!it) return;
+      it.stoplist = !it.stoplist;
+      it.stopTime = getNowTimeStr();
+      playSound("beep");
+      renderStoplistTable();
+      renderStoplistClassifier();
+    }
+
+    function clearEntireStoplist() {
+      menuConfig.items.forEach(i => { i.stoplist = false; });
+      renderStoplistTable();
+      renderStoplistClassifier();
+      showToast("Стоп-лист очищен", "success");
+    }
+
+    function cashInOutPrompt(kind) {
+      const title = kind === "in" ? "Внесение наличных в кассу" : "Изъятие наличных из кассы";
+      openModal(`
+        <div class="p-4 bg-[#22222a] border-b border-white/10 font-bold text-sm">${title}</div>
+        <div class="p-4 space-y-3 text-xs">
+          <div class="text-slate-300">Текущий остаток в ящике: <b class="text-white">${formatUZS(state.cashDrawerBalance)}</b></div>
+          <input id="cash-io-inp" type="number" min="1000" step="1000" placeholder="Сумма (Сум)" class="w-full px-3 py-2 rounded bg-[#18181f] border border-white/20 text-white font-bold" />
+          <div class="flex gap-2">
+            <button onclick="closeModal()" class="iiko-btn flex-1 py-2 rounded bg-slate-600 font-bold">Отмена</button>
+            <button onclick="executeCashInOut('${kind}')" class="iiko-btn flex-1 py-2 rounded bg-emerald-600 font-bold">Провести</button>
+          </div>
+        </div>
+      `, "max-w-xs");
+    }
+
+    function executeCashInOut(kind) {
+      const val = Math.max(0, parseInt(document.getElementById("cash-io-inp").value, 10) || 0);
+      if (val <= 0) return;
+      if (kind === "in") {
+        state.cashDrawerBalance += val;
+        state.docsLog.unshift({ time: getNowTimeStr(), amount: val, title: "Внесение наличных в кассу" });
+      } else {
+        state.cashDrawerBalance = Math.max(0, state.cashDrawerBalance - val);
+        state.docsLog.unshift({ time: getNowTimeStr(), amount: val, title: "Изъятие наличных из кассы" });
+      }
+      closeModal();
+      playSound("cash");
+      showToast(`${kind === "in" ? "Внесено" : "Изъято"}: ${formatUZS(val)}`, "success");
+    }
+
+    function openXReportModal() {
+      openModal(`
+        <div class="p-4 bg-[#22222a] border-b border-white/10 flex justify-between items-center">
+          <h3 class="font-bold text-sm uppercase">X-отчёт (без гашения)</h3>
+          <button onclick="closeModal()" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        <div class="p-4 flex justify-center bg-[#1c1c22]">
+          <div class="thermal-paper w-full max-w-xs p-4 text-[11px] leading-relaxed">
+            <div class="text-center font-bold text-sm">MAXWAY • ${userProfile.branch}</div>
+            <div class="text-center border-b border-dashed border-slate-400 pb-2 mb-2">X-ОТЧЁТ • СМЕНА №${state.shiftNumber}</div>
+            <div class="flex justify-between"><span>Кассир:</span><b>${userProfile.name}</b></div>
+            <div class="flex justify-between"><span>Время:</span><span>${getNowTimeStr()}</span></div>
+            <div class="flex justify-between"><span>Чеков пробито:</span><b>${state.shiftChecksCount}</b></div>
+            <div class="flex justify-between"><span>Выручка:</span><b>${formatUZS(state.shiftSalesTotal)}</b></div>
+            <div class="flex justify-between"><span>Возвратов (${state.shiftRefundsCount}):</span><span>${formatUZS(state.shiftRefundsTotal)}</span></div>
+            <div class="flex justify-between border-t border-dashed border-slate-400 pt-2 mt-2"><span>Наличных в кассе:</span><b>${formatUZS(state.cashDrawerBalance)}</b></div>
+          </div>
+        </div>
+        <div class="p-3 bg-[#22222a] text-right">
+          <button onclick="closeModal()" class="iiko-btn px-4 py-1.5 rounded bg-emerald-600 text-xs font-bold">Закрыть</button>
+        </div>
+      `, "max-w-sm");
+    }
+
+    /* ==========================================================================
+       13. 4-STEP SHIFT CLOSING WIZARD + Z-REPORT
+       ========================================================================== */
+    function startCloseShiftWizard() {
+      state.closeShiftStep = 1;
+      state.closeShiftCashCounted = String(state.cashDrawerBalance);
+      switchPosScreen("close-shift");
+      renderCloseShiftStep();
+    }
+
+    function renderCloseShiftStep() {
+      const body = document.getElementById("close-shift-body");
+      const footer = document.getElementById("close-shift-footer");
+      const step = state.closeShiftStep;
+
+      if (step === 1) {
+        body.innerHTML = `
+          <div class="w-full max-w-xl space-y-4">
+            <div class="text-lg font-extrabold text-slate-900">Шаг 1 из 3: Проверка открытых заказов и смены</div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+              ✅ Все заказы закрыты. Открытых столов: <b>0</b>. Можно переходить к пересчёту наличных.
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 text-slate-700">
+              <div>Филиал: <b>${userProfile.branch}</b></div>
+              <div>Смена №<b>${state.shiftNumber}</b> • Кассир: <b>${userProfile.name}</b></div>
+              <div>Обслужено чеков: <b>${state.shiftChecksCount}</b> • Выручка: <b>${formatUZS(state.shiftSalesTotal)}</b></div>
+            </div>
+          </div>
+        `;
+        footer.innerHTML = `
+          <button onclick="switchPosScreen('service')" class="iiko-btn px-4 py-1.5 rounded bg-slate-700 text-xs font-bold">← Отмена</button>
+          <button onclick="state.closeShiftStep=2;renderCloseShiftStep()" class="iiko-btn px-6 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold uppercase">Далее →</button>
+        `;
+      } else if (step === 2) {
+        body.innerHTML = `
+          <div class="w-full max-w-xl space-y-4">
+            <div class="text-lg font-extrabold text-slate-900">Шаг 2 из 3: Пересчёт наличных в кассе</div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+              Ожидаемый остаток по системе: <b class="text-slate-900 text-sm">${formatUZS(state.cashDrawerBalance)}</b>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Фактически в денежном ящике (Сум):</label>
+              <input id="z-cash-inp" type="number" value="${state.closeShiftCashCounted}" oninput="state.closeShiftCashCounted=this.value" class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-300 text-slate-900 font-extrabold text-lg" />
+            </div>
+          </div>
+        `;
+        footer.innerHTML = `
+          <button onclick="state.closeShiftStep=1;renderCloseShiftStep()" class="iiko-btn px-4 py-1.5 rounded bg-slate-700 text-xs font-bold">← Назад</button>
+          <button onclick="state.closeShiftStep=3;renderCloseShiftStep()" class="iiko-btn px-6 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold uppercase">Сформировать Z-отчёт →</button>
+        `;
+      } else {
+        const counted = parseInt(state.closeShiftCashCounted || "0", 10) || 0;
+        const diff = counted - state.cashDrawerBalance;
+        body.innerHTML = `
+          <div class="w-full max-w-md flex flex-col items-center space-y-4">
+            <div class="text-lg font-extrabold text-slate-900">Шаг 3 из 3: Z-отчёт и закрытие смены</div>
+            <div class="thermal-paper w-full p-5 text-xs leading-relaxed">
+              <div class="text-center font-black text-base">MAXWAY</div>
+              <div class="text-center text-[11px] border-b border-dashed border-slate-400 pb-2 mb-2">${userProfile.branch} • Z-ОТЧЁТ • СМЕНА №${state.shiftNumber}</div>
+              <div class="flex justify-between"><span>Кассир:</span><b>${userProfile.name}</b></div>
+              <div class="flex justify-between"><span>Пробито чеков:</span><b>${state.shiftChecksCount}</b></div>
+              <div class="flex justify-between"><span>Итого выручка:</span><b>${formatUZS(state.shiftSalesTotal)}</b></div>
+              <div class="flex justify-between"><span>Возвраты (${state.shiftRefundsCount}):</span><span>${formatUZS(state.shiftRefundsTotal)}</span></div>
+              <div class="flex justify-between border-t border-dashed border-slate-400 pt-2 mt-2"><span>Наличные (система):</span><span>${formatUZS(state.cashDrawerBalance)}</span></div>
+              <div class="flex justify-between"><span>Наличные (факт):</span><b>${formatUZS(counted)}</b></div>
+              <div class="flex justify-between"><span>Расхождение:</span><b class="${diff === 0 ? "text-emerald-700" : "text-rose-700"}">${formatUZS(diff)}</b></div>
+            </div>
+          </div>
+        `;
+        footer.innerHTML = `
+          <button onclick="state.closeShiftStep=2;renderCloseShiftStep()" class="iiko-btn px-4 py-1.5 rounded bg-slate-700 text-xs font-bold">← Назад</button>
+          <button onclick="completeShiftClosing()" class="iiko-btn px-6 py-2 rounded bg-rose-600 hover:bg-rose-500 text-xs font-extrabold uppercase tracking-wide">ЗАКРЫТЬ СМЕНУ И ЗАВЕРШИТЬ</button>
+        `;
+      }
+    }
+
     function completeShiftClosing() {
       playSound("success");
+      unlockAchievement("shift_close");
       state.shiftNumber += 1;
       state.cashDrawerBalance = 250000;
       state.closedOrders = [];
@@ -1262,20 +3386,156 @@
       state.shiftRefundsCount = 0;
       updateBranchAndShiftLabels();
       switchPosScreen("login");
-      showToast(`Смена закрыта! Открыта подготовка к смене №${state.shiftNumber}`, "success");
+      showToast(`Смена закрыта! Подготовлена смена №${state.shiftNumber}`, "success");
       finishSession();
     }
 
     /* ==========================================================================
-// ... existing code ... -->
+       14. SESSION SUMMARY, GOOGLE SHEETS EXAM SUBMISSION & TELEGRAM SENDDATA
+       ========================================================================== */
+    async function submitExamResultToSheet(payload) {
+      const statusEl = document.getElementById("exam-upload-status");
+      if (!EXAM_API_URL || !EXAM_API_URL.includes("/exec")) {
+        if (statusEl) statusEl.textContent = "⚠️ EXAM_API_URL не указан.";
+        return;
+      }
+      try {
+        await fetch(EXAM_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (statusEl) {
+          statusEl.textContent = "✅ Результат отправлен в Google Таблицу (iSpring)!";
+          statusEl.className = "text-center text-emerald-400 font-bold text-xs";
+        }
+      } catch (e) {
+        if (statusEl) {
+          statusEl.textContent = "⚠️ Не удалось отправить результат. Проверьте интернет.";
+          statusEl.className = "text-center text-amber-300 font-bold text-xs";
+        }
+      }
+    }
+
+    function finishSession() {
+      clearInterval(state.timerHandle);
+      state.active = false;
+      closeDetroitDialogue();
+
+      const isExam = state.mode === "exam";
+      const pct = state.maxScore > 0 ? Math.min(100, Math.round((state.score / state.maxScore) * 100)) : (state.servedCount > 0 ? 100 : 0);
+      const passLimit = (isExam && state.examMeta) ? state.examMeta.passPercent : 80;
+      const passed = pct >= passLimit;
+
+      userProfile.totalShifts += 1;
+      if (state.servedCount > 0 && state.mistakes.length === 0) unlockAchievement("clean_shift");
+      if (isExam && passed) unlockAchievement("exam_pass");
+      if (state.servedCount > 0 && (userProfile.bestScore === null || pct > userProfile.bestScore)) {
+        userProfile.bestScore = pct;
+      }
+
+      const modeLabel = isExam
+        ? `Экзамен (${state.subMode === "timed" ? state.targetParam + " мин" : state.targetParam + " кл."})`
+        : `Тренировка (${state.subMode})`;
+
+      userProfile.history.unshift({
+        date: new Date().toLocaleDateString("ru-RU") + " " + getNowTimeStr(),
+        mode: modeLabel,
+        served: state.servedCount,
+        mistakes: state.mistakes.length,
+        percent: pct,
+        bonus: state.bonusPoints,
+        timeSec: state.elapsedSec
+      });
+      userProfile.history = userProfile.history.slice(0, 30);
+      saveProfile();
+
+      const mistakesText = state.mistakes.length === 0
+        ? "Ошибок нет"
+        : state.mistakes.map(m => `Клиент #${m.client}: ${m.message} (${m.penalty})`).join(" | ");
+
+      openModal(`
+        <div class="p-4 bg-[#22222a] border-b border-white/10 flex justify-between items-center">
+          <h3 class="font-extrabold text-sm uppercase">${isExam ? "🎓 Итоги экзамена" : "📊 Итоги смены"}</h3>
+          <span class="px-2 py-0.5 rounded text-[11px] font-extrabold ${passed ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">${passed ? "СДАЛ" : "НУЖНА ПРАКТИКА"}</span>
+        </div>
+        <div class="p-4 space-y-3 text-xs">
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-[#18181f] p-2.5 rounded-lg border border-white/10">
+              <div class="text-slate-400 text-[10px]">Результат</div>
+              <div class="text-lg font-black ${passed ? "text-emerald-400" : "text-amber-300"}">${pct}%</div>
+            </div>
+            <div class="bg-[#18181f] p-2.5 rounded-lg border border-white/10">
+              <div class="text-slate-400 text-[10px]">Клиентов</div>
+              <div class="text-lg font-black text-white">${state.servedCount}</div>
+            </div>
+            <div class="bg-[#18181f] p-2.5 rounded-lg border border-white/10">
+              <div class="text-slate-400 text-[10px]">Бонусы</div>
+              <div class="text-lg font-black text-purple-300">+${state.bonusPoints}</div>
+            </div>
+          </div>
+
+          ${isExam ? `<div id="exam-upload-status" class="text-center text-sky-300 font-semibold text-xs">⏳ Отправка результата в Google Таблицу...</div>` : ""}
+
           <div class="bg-[#1a1a22] p-2.5 rounded-lg max-h-32 overflow-y-auto space-y-1">
             <div class="font-bold text-slate-300 text-[10px] uppercase">Замечания (${state.mistakes.length}):</div>
             ${state.mistakes.length === 0 ? `<div class="text-emerald-400">Ошибок нет!</div>` : state.mistakes.map(m => `<div class="text-red-300">• Клиент #${m.client}: ${m.message} (${m.penalty} б.)</div>`).join("")}
           </div>
+
           <div class="flex gap-2">
-            ${!isExam ? `<button onclick="closeModal();launchSelectedMode('training')" class="iiko-btn flex-1 py-2.5 rounded bg-sky-600 hover:bg-sky-500 font-bold uppercase text-white">🔄 Новая смена</button>` : ''}
+            ${!isExam ? `<button onclick="closeModal();launchSelectedMode('training')" class="iiko-btn flex-1 py-2.5 rounded bg-sky-600 hover:bg-sky-500 font-bold uppercase text-white">🔄 Новая смена</button>` : ""}
             <button onclick="returnToLobby()" class="iiko-btn flex-1 py-2.5 rounded bg-emerald-600 hover:bg-emerald-500 font-bold uppercase text-white">🏠 В главное меню</button>
           </div>
         </div>
       `, "max-w-md");
-// ... existing code ... -->
+
+      if (isExam && state.examMeta) {
+        const payload = {
+          id: state.examMeta.id,
+          fio: state.examMeta.fio,
+          branch: state.examMeta.branch,
+          modeLabel,
+          score: state.score,
+          maxScore: state.maxScore,
+          bonusPoints: state.bonusPoints,
+          percent: pct,
+          served: state.servedCount,
+          timeSec: state.elapsedSec,
+          mistakesText
+        };
+        submitExamResultToSheet(payload);
+
+        try {
+          if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.sendData === "function") {
+            window.Telegram.WebApp.sendData(JSON.stringify(payload));
+          }
+        } catch (e) {}
+      }
+    }
+
+    /* ==========================================================================
+       15. BOOTSTRAP & SYSTEM CLOCK
+       ========================================================================== */
+    function updateSysClock() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yy = String(now.getFullYear()).slice(-2);
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mi = String(now.getMinutes()).padStart(2, "0");
+      const el = document.getElementById("iiko-sys-datetime");
+      if (el) el.innerHTML = `${dd}.${mm}.${yy} &nbsp; ${hh}:${mi}`;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadProfile();
+      renderLobbyProfile();
+      updateBranchAndShiftLabels();
+      updateSysClock();
+      setInterval(updateSysClock, 15000);
+      selectTrainType("infinite");
+    });
+  </script>
+</body>
+</html>
