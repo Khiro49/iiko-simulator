@@ -3101,6 +3101,21 @@
     /* ==========================================================================
        11. AUTHENTIC IIKO PAYMENT SCREEN, CHANGE VALIDATION & COMPLETION
        ========================================================================== */
+    function initCustomerCashHanded(c, due) {
+      if (!c || c.payMethod.id !== "cash" || c.cashHandedInitialized) return "";
+      c.cashHandedInitialized = true;
+      const bills = [10000, 20000, 50000, 100000, 200000];
+      if (Math.random() < 0.25 && due > 15000) {
+        c.cashHandedAmount = Math.max(5000, Math.floor((due * 0.75) / 5000) * 5000);
+      } else {
+        c.cashHandedAmount = bills.find(b => b > due) || (Math.ceil((due + 5000) / 10000) * 10000);
+      }
+      const diff = due - c.cashHandedAmount;
+      return diff > 0
+        ? (c.lang === "uz" ? `Mana ${formatUZS(c.cashHandedAmount)} naqd pul.` : `Вот ${formatUZS(c.cashHandedAmount)} наличными.`)
+        : (c.lang === "uz" ? `Mana ${formatUZS(c.cashHandedAmount)} naqd pul, qaytimini berasiz.` : `Вот ${formatUZS(c.cashHandedAmount)} наличными, дайте сдачу.`);
+    }
+
     function goToPaymentScreen() {
       if (state.items.length === 0) return showToast("Добавьте хотя бы одно блюдо в чек!", "warn");
       playSound("click");
@@ -3111,19 +3126,11 @@
 
       const c = state.activeCustomer;
       if (c && c.payMethod.id === "cash" && !c.cashHandedInitialized) {
-        c.cashHandedInitialized = true;
-        const due = getReceiptTotal();
-        const bills = [10000, 20000, 50000, 100000, 200000];
-        if (Math.random() < 0.25 && due > 15000) {
-          c.cashHandedAmount = Math.max(5000, Math.floor((due * 0.75) / 5000) * 5000);
-        } else {
-          c.cashHandedAmount = bills.find(b => b > due) || (Math.ceil((due + 5000) / 10000) * 10000);
+        const cashPhrase = initCustomerCashHanded(c, getReceiptTotal());
+        if (cashPhrase) {
+          c.currentSpeech = `«${cashPhrase}»`;
+          updateCustomerHUD(true);
         }
-        const diff = due - c.cashHandedAmount;
-        c.currentSpeech = diff > 0
-          ? (c.lang === "uz" ? `«Mana ${formatUZS(c.cashHandedAmount)} naqd pul.»` : `«Вот ${formatUZS(c.cashHandedAmount)} наличными.»`)
-          : (c.lang === "uz" ? `«Mana ${formatUZS(c.cashHandedAmount)} naqd pul, qaytimini berasiz.»` : `«Вот ${formatUZS(c.cashHandedAmount)} наличными, дайте сдачу.»`);
-        updateCustomerHUD(true);
       }
       switchPosScreen("payment");
     }
@@ -3246,6 +3253,9 @@
 
       const badge = document.getElementById("pay-cash-helper-badge");
       const c = state.activeCustomer;
+      if (c && c.payMethod.id === "cash" && !c.cashHandedInitialized && due > 0) {
+        initCustomerCashHanded(c, due);
+      }
       if (c && c.payMethod.id === "cash" && c.cashHandedAmount > 0) {
         const shortage = due - c.cashHandedAmount;
         badge.classList.remove("hidden");
@@ -3309,9 +3319,14 @@
           c.payMethod = c.switchPayMethod;
           state.paymentLines = [];
           state.payInputStr = "0";
-          c.currentSpeech = c.lang === "uz"
-            ? `«Iye, ${oldName} ishlamay qoldi! ${c.payMethod.uzName} orqali to'lasam bo'ladimi?»`
-            : `«Ой, через ${oldName} не проходит! Можно оплатить через ${c.payMethod.name}?»`;
+          let switchText = c.lang === "uz"
+            ? `Iye, ${oldName} ishlamay qoldi! ${c.payMethod.uzName} orqali to'lasam bo'ladimi?`
+            : `Ой, через ${oldName} не проходит! Можно оплатить через ${c.payMethod.name}?`;
+          if (c.payMethod.id === "cash") {
+            const cashPhrase = initCustomerCashHanded(c, due);
+            if (cashPhrase) switchText += " " + cashPhrase;
+          }
+          c.currentSpeech = `«${switchText}»`;
           updateCustomerHUD(true);
           renderPaymentScreen();
           return showToast(`⚠️ Сбой ${oldName}! Переключите на ${c.payMethod.name}`, "warn");
